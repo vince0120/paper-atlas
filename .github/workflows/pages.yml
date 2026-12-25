@@ -1,4 +1,4 @@
-name: PaperAtlas Pages
+name: VZ Research Studio Pages
 
 on:
   push:
@@ -16,7 +16,7 @@ on:
 permissions: {}
 
 concurrency:
-  group: paperatlas-pages
+  group: vz-research-pages
   cancel-in-progress: false
 
 jobs:

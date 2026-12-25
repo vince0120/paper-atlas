@@ -5,24 +5,25 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="按图号、实验设计、研究问题与写作目的检索 AI 顶会论文，建立可回溯的本地研究资料库。">
-<title>PaperAtlas · AI 顶会论文图表与科研项目 · Vince Zhao</title>
-<meta property="og:title" content="PaperAtlas · Your first AI research project">
-<meta property="og:description" content="Build a research project with papers from 11 top AI venues. 从一张图到你的第一个科研项目。">
+<title>VZ 研造所 · 论文设计与顶会研究资料库</title>
+<meta property="og:title" content="VZ Research Studio · Design your AI paper">
+<meta property="og:description" content="Plan your paper in six stages with research from 11 AI venues. 从一个好问题到一篇完整的论文。">
 <meta property="og:image" content="https://vince0120.github.io/paper-atlas/hero.png">
 <meta property="og:type" content="website">
 <link rel="icon" href="v.svg">
 <link rel="preload" href="hero.webp" as="image" type="image/webp">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=1.1.0">
+<link rel="stylesheet" href="planner.css?v=1.1.0">
 </head>
 <body>
 <header><div class="wrap top">
-<a href="#" id="home" class="brand"><img src="vz.svg" alt="" width="54" height="36"><span>Vince Zhao</span></a>
+<a href="#" id="home" class="brand" aria-label="VZ 研造所 · VZ Research Studio"><img src="vz.svg" alt="" width="54" height="36"><span id="brandName">研造所</span></a>
 <nav id="nav" aria-label="主导航"></nav>
-<div class="tools"><a id="getStarted" class="startLink" href="start/index.html">科研入门</a><a class="repoLink" title="Star PaperAtlas on GitHub" aria-label="Star PaperAtlas on GitHub" href="https://github.com/vince0120/paper-atlas" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m12 2 3 6.4 7 .9-5.1 5 1.3 6.8-6.2-3.3-6.2 3.3 1.3-6.8-5.1-5 7-.9z"/></svg><span>Star</span></a><button id="sync" title="数据来源与更新"></button><button id="language" aria-label="Language">EN</button><button id="theme" class="icon" aria-label="切换主题"></button><button id="help" class="icon" aria-label="帮助与快捷键"></button></div>
+<div class="tools"><a id="getStarted" class="startLink" href="start/index.html">科研入门</a><a class="repoLink" title="Star VZ Research Studio on GitHub" aria-label="Star VZ Research Studio on GitHub" href="https://github.com/vince0120/paper-atlas" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m12 2 3 6.4 7 .9-5.1 5 1.3 6.8-6.2-3.3-6.2 3.3 1.3-6.8-5.1-5 7-.9z"/></svg><span>Star</span></a><button id="sync" title="数据来源与更新"></button><button id="language" aria-label="Language">EN</button><button id="theme" class="icon" aria-label="切换主题"></button><button id="help" class="icon" aria-label="帮助与快捷键"></button></div>
 </div></header>
 <main class="wrap">
 <section class="intro"><div class="cinema" aria-hidden="true"></div>
-<div class="heroContent"><div class="kicker"><i></i> PAPER ATLAS <span> / </span> RESEARCH ARCHIVE</div><h1 id="heading">论文素材库</h1><p id="intro">读取本地索引…</p></div>
+<div class="heroContent"><div class="kicker"><i></i> VZ RESEARCH STUDIO <span> / </span> RESEARCH ARCHIVE</div><h1 id="heading">论文素材库</h1><p id="intro">读取本地索引…</p></div>
 <div class="searchWrap">
 <form id="search" role="search"><span id="searchIcon"></span><input id="q" autocomplete="off" aria-label="搜索论文与素材" placeholder="搜索标题、作者、研究方向或图注…"><button id="clear" type="button" class="icon" aria-label="清除搜索" hidden></button><kbd>/</kbd></form>
 <div id="suggest" hidden></div>
@@ -33,7 +34,7 @@
 <div id="context"></div>
 <section aria-label="检索结果" id="results"></section>
 <div id="more"></div>
-<footer><span>Vince Zhao · PaperAtlas · 论文与图表权利归原作者及出版方</span><a href="start/index.html" data-native>科研入门 · Start here</a><a href="https://github.com/vince0120/paper-atlas" target="_blank" rel="noopener noreferrer">GitHub ↗</a><button data-act="sources">来源、范围与更新</button><button data-act="help">检索帮助</button></footer>
+<footer><span>Vince Zhao · VZ Research Studio · 论文与图表权利归原作者及出版方</span><a href="start/index.html" data-native>科研入门 · Start here</a><a href="https://github.com/vince0120/paper-atlas" target="_blank" rel="noopener noreferrer">GitHub ↗</a><button data-act="sources">来源、范围与更新</button><button data-act="help">检索帮助</button></footer>
 </main>
 <button id="back" class="icon" aria-label="回到顶部" hidden></button>
 <dialog id="modal"></dialog><dialog id="sheet"></dialog><dialog id="zoom"></dialog>
@@ -44,7 +45,8 @@
 <script src="data/writing-en.js"></script>
 <script src="data/notes-en.js"></script>
 <script src="topics-en.js"></script>
-<script src="i18n.js"></script>
-<script src="projects.js"></script>
-<script src="app.js"></script>
+<script src="i18n.js?v=1.1.0"></script>
+<script src="planner.js?v=1.1.0"></script>
+<script src="projects.js?v=1.1.0"></script>
+<script src="app.js?v=1.1.0"></script>
 </body></html>

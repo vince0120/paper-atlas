@@ -97,6 +97,7 @@ async function readText(p){
  const slug=p.id.slice(0,2);try{await(chunkPromises[slug]??=script((A.public?'data/public/':'data/local/')+'abstracts/'+slug+'.js'));return abstracts.get(p.id)||''}catch{return '此摘要分片未能读取。'}
 }
 const synonyms={
+ '多智能体':['multi-agent','multiagent','multi agent','agent teams','agent groups','多智能体'],'多智能体协作':['multi-agent','multiagent','multi agent','agent teams','agent groups'],'智能体记忆':['agent memory','agentic memory','memory for agents'],'投票':['voting','vote','self-consistency'],'世界模型':['world model','world models'],'工具调用':['tool use','tool calling','function calling'],
  '推理分割':['reasoning segmentation','reasonseg','reasoning segment','推理分割'],'潜在推理':['latent reasoning','latent visual','latent thought','continuous thought','latent multimodal','潜在推理'],'视觉推理':['visual reasoning','vision reasoning','multimodal reasoning','视觉推理','thinking with'],'图像分割':['segmentation','mask prediction','segment anything'],'分割':['segment','mask prediction','分割'],'推理':['reason','thinking','chain of thought','推理'],'蒸馏':['distill','蒸馏'],'对齐':['align','对齐'],'消融':['ablat','w/o','消融'],'定位':['grounding','localization','referring','定位'],'视觉':['visual','vision','视觉'],'可视化':['visualization','qualitative','可视化'],'多模态':['multimodal','multi-modal','vision-language','vlm','多模态'],'幻觉':['hallucin','幻觉'],'机器人':['robot','embodied','机器人'],'强化学习':['reinforcement learning','grpo','强化学习'],'思维链':['chain of thought','chain-of-thought','cot','思维链'],'智能体':['agent','智能体'],'生成':['generat','synthesis','生成'],'扩散':['diffusion','扩散'],'注意力':['attention','注意力'],'因果':['causal','因果'],'长视频':['long video','long-video','长视频'],'大模型':['large language','llm','foundation model','大模型'],'线索':['cue','evidence','线索'],'数据集':['dataset','benchmark','数据集'],'失败案例':['failure cases','failure case','失败案例'],'大语言模型':['large language model','llm'],'空间推理':['spatial reasoning','空间推理'],'折线图':['折线图','line plot','curves'],'散点图':['散点图','scatter'],'主表':['实验主表','main results'],'vlm':['vlm','vision-language','vision language'],'llm':['llm','large language model'],'nips':['neurips'],'acmmm':['acm multimedia'],'acm mm':['acm multimedia']
 };
 function matcher(q){
@@ -121,7 +122,7 @@ function chromeUI(){
  const gal=st.tab==='gallery',writing=st.tab==='writing',fav=st.tab==='saved';
  $('#heading').textContent=({gallery:'论文图表库',papers:'论文与灵感',writing:'写作手册',projects:'我的项目',saved:'我的收藏'})[st.tab];
  $('#intro').innerHTML=writing?`<b>${new Set(W.map(w=>w.section)).size}</b> 个章节 · <b>${W.length}</b> 组写作框架 · <b>${W.reduce((a,w)=>a+w.templates.length,0)}</b> 条英文句式`:fav?'收藏和笔记保存在当前浏览器，可导出备份。':gal?`<b>${nf(C.art)}</b> 张图表　·　<b>${nf(C.illustrated)}</b> 篇配图论文　·　<b>${nf(C.accepted)}</b> 篇录用索引`:`<b>${nf(C.index)}</b> 条论文记录　·　含 ICLR 2027 投稿及评审分数`;
- $('#q').placeholder=writing?'搜索写作意图、中英文词组或句式…':fav?'搜索收藏、笔记或论文…':'搜索标题、作者、方向或图注，如「视觉推理」';
+ $('#q').placeholder=writing?'搜索写作意图、中英文词组或句式…':fav?'搜索收藏、笔记或论文…':'搜索标题、作者、方向或图注，如「多智能体」';
  $('#q').value=st.q;$('#clear').hidden=!st.q;$('#search kbd').hidden=!!st.q;
  const opts=gal?Object.entries(kinds).map(([k,[s,i]])=>[k,s,i,k==='all'?C.art:C.types[k]]):writing?[['all','全部章节','book'],...[...new Set(W.map(w=>w.section))].map(s=>[s,s])]:fav?[['all','全部','save'],['paper','论文'],['art','图表'],['writing','写作'],['notes','有笔记']]:[['all','全部论文','book'],['curated','双语精读','spark',C.ideas.curated],['idea','一句话 Idea','pen'],['direction','研究方向','layers'],['scored','ICLR 2027 评分','chart'],['art','配有图表','image']];
  $('#kinds').innerHTML=opts.map(([k,s,i,n])=>`<button class="${k===st.kind?'on':''}" data-act="kind" data-val="${esc(k)}">${icon(i)}${esc(s)}${n?`<em>${nf(n)}</em>`:''}</button>`).join('');
@@ -193,12 +194,10 @@ function hitsFor(){
   }
  }
  if(!st.sort&&st.tab==='gallery'&&!st.q&&!st.venue&&!st.year&&!st.topic&&all){
-  const pin=A.public?['f3cc9f109dce311c/figure1','c1d78e591adc1214/figure1','a0e1ea7fe0331324/figure2','07de17a0b3e512f8/figure2','08c0e9c55a22157d/figure1','ef5e9f3f85028d37/figure1'].map(n=>'assets/papers/'+n+'.webp').concat(A.featured||[]):A.featured||[];
-  const ordered=[],venuesSeen=new Set(),priority=pin.map(f=>out.find(x=>x.a.f===f)||more.find(x=>x.a.f===f)).filter(Boolean);
-  for(const x of [...priority,...out])if(!venuesSeen.has(x.p.v)){ordered.push(x);venuesSeen.add(x.p.v)}
-  for(const x of priority)if(!ordered.includes(x)&&!ordered.some(y=>y.p===x.p))ordered.push(x);
-  const set=new Set(ordered.map(x=>x.p.id));
-  if(ordered.length)out=ordered.concat(out.filter(x=>!set.has(x.p.id)),out.filter(x=>set.has(x.p.id)&&!ordered.includes(x))),more=more.filter(x=>!ordered.includes(x))
+  const pin=['228e12e4a8036a63/figure1','6ff3cd6214d2af92/figure6','2e458f8cbe2810f0/figure1','5f3d1c4089ea62db/figure1','7e87dd3f24ee8ed2/figure1','34e6f790014404c4/figure1','2b5969f3bd1483d1/figure2','4e7b982dbd3d3805/figure1','28b28962f9ea0bc6/figure1','1eab76824685520d/figure1','d3e20c29b27bfdcb/figure1','511d08748ca5f090/figure1'].map(n=>'assets/papers/'+n+'.webp');
+  const allItems=out.concat(more),lookup=new Map(allItems.map(x=>[x.a.f,x]));
+  const pinned=new Set(pin.map(f=>lookup.get(f)).filter(Boolean));
+  out=[...pinned,...allItems.filter(x=>!pinned.has(x))];more=[]
  }
  out=out.concat(more);
  if(A.public&&st.tab==='gallery'&&!st.sort&&st.kind==='all'&&!st.venue&&!st.year&&!st.q&&!st.topic){
@@ -271,7 +270,7 @@ function paint(){
 function hideSuggest(){$('#suggest').hidden=true}
 function suggestions(){
  if(st.q)return;
- const list=EN?(st.tab==='writing'?['ablation','evidence','limitations','baseline','caption']:['visual reasoning','latent reasoning','segmentation','multimodal','agent','distillation','vision | grounding']):st.tab==='writing'?['消融','evidence','局限','baseline','图注']:['视觉推理','潜在推理','分割','多模态','Agent','蒸馏','视觉 | grounding'];
+ const list=EN?(st.tab==='writing'?['ablation','evidence','limitations','baseline','caption']:['multi-agent','agent memory','tool use','RAG','world model','reasoning','distillation']):st.tab==='writing'?['消融','evidence','局限','baseline','图注']:['多智能体','智能体记忆','工具调用','世界模型','RAG','推理','蒸馏'];
  $('#suggest').innerHTML=`<b>常用检索</b><div class="actions">${list.map(q=>btn('q','',q,q)).join('')}</div><small>空格同时匹配 · | 任一匹配 · -video 排除 · " " 精确短语</small>`;$('#suggest').hidden=false
 }
 function setQuery(q){clearTimeout(saveTimer);st.q=q.trim();render()}
@@ -363,7 +362,7 @@ function evidence({p,a},i=0){
 }
 const tasks={
  '找新想法':'归纳各文的瓶颈与解决办法，再提出三条能被实验否证的新假设。对每条说明与已知工作的差别、最低成本验证和否证条件。未检索更广文献前不要声称首次提出。',
- '设计对照实验':'按假设列出最小实验矩阵，固定数据划分、骨干、分辨率、训练步数、优化器和推理预算。安排原生基线、等算力基线、逐项消融、随机或错配证据负对照。区分感知与推理收益，说明逐样本配对统计和可能的数据泄漏。',
+ '设计对照实验':'按假设列出最小实验矩阵，固定数据划分、基础模型、训练步数和推理预算。安排原生基线、等算力对照、逐项消融与负对照。区分方法本身和额外算力的影响，说明逐样本配对统计和可能的数据泄漏。',
  '规划论文图表':'只借鉴信息组织。给出 Fig. 1 的动机与失败对照、Fig. 2 的模块和张量流、主表与消融表的列结构、机制图的横纵坐标和干预条件。说明每张图允许支持的结论，不复制他人的图或虚构数值。',
  '论文写作':'先列主张、对应证据和证据缺口，再用学术英文写一段草稿并附中文解释。相关性和因果性分开，不可比的设置分开叙述。未知数字一律保留 [待填]。',
  '复核证据':'逐条检查每个结论的证据。辨别未匹配的算力、额外监督、评测污染和选择性报告，列出还需核对的表格、页码与脚注。'
@@ -376,7 +375,7 @@ function aiText(){
 }
 function ai(items){
  if(!items.length)return toast('请先收藏或选取材料');
- bundle=items;sheet('给 AI 的研究材料',`<p>选择目标后，可复制带论文出处、图注和笔记的提示词。文本中不嵌入图片，做读图任务时请同时附上原图。</p><div class="row"><select id="goal" class="btn">${Object.keys(tasks).map(t=>`<option>${t}</option>`).join('')}</select><small>已选 ${items.length} 条</small></div><h4>你的研究设定</h4><textarea id="project" rows="3" placeholder="如：用视觉证据监督四个隐状态，如何排除额外训练数据带来的收益？">${esc(load('project',''))}</textarea><h4>提示词预览</h4><textarea readonly id="prompt" rows="10"></textarea><div class="actions" style="margin-top:12px">${btn('copyAI','copy','复制提示词','','primary')}${btn('exportAI','download','导出 Markdown')}</div><small>仅本机生成，不会自动调用模型或发送数据。</small>`);
+ bundle=items;sheet('给 AI 的研究材料',`<p>选择目标后，可复制带论文出处、图注和笔记的提示词。文本中不嵌入图片，做读图任务时请同时附上原图。</p><div class="row"><select id="goal" class="btn">${Object.keys(tasks).map(t=>`<option>${t}</option>`).join('')}</select><small>已选 ${items.length} 条</small></div><h4>你的研究设定</h4><textarea id="project" rows="3" placeholder="如：多智能体讨论的收益，会不会只来自额外算力？">${esc(load('project',''))}</textarea><h4>提示词预览</h4><textarea readonly id="prompt" rows="10"></textarea><div class="actions" style="margin-top:12px">${btn('copyAI','copy','复制提示词','','primary')}${btn('exportAI','download','导出 Markdown')}</div><small>仅本机生成，不会自动调用模型或发送数据。</small>`);
  const refresh=()=>{$('#prompt').value=aiText();persist('project',$('#project').value)};
  $('#goal').onchange=$('#project').oninput=refresh;refresh()
 }
@@ -402,12 +401,12 @@ function exportMenu(){
 function importBackup(){
  const input=document.createElement('input');input.type='file';input.accept='.json';input.onchange=async()=>{
   try{
-   const b=JSON.parse(await input.files[0].text());if(b.format!=='PaperAtlas/1'||!b.saved||!b.notes)throw Error();
+   const b=JSON.parse(await input.files[0].text());if(!['VZResearch/1','PaperAtlas/1'].includes(b.format)||!b.saved||!b.notes)throw Error();
    let n=0;
    for(let [id,t] of Object.entries(b.saved))if(Number.isFinite(t)&&getPair(id)){saved[id]=t;n++}
    for(let [id,note] of Object.entries(b.notes))if(pool.has(id)&&typeof note==='string'&&!notes[id])notes[id]=note;
    persist('notes',notes);persist('saved',saved);render();toast('已合并 '+n+' 条收藏，保留已有笔记')
-  }catch{toast('未能读取此备份，请使用 PaperAtlas JSON 文件')}
+  }catch{toast('未能读取此备份，请使用 VZ Research Studio JSON 文件')}
  };input.click()
 }
 function sources(){
@@ -425,9 +424,9 @@ function sources(){
 }
 function help(){
  if(EN)return englishHelp();
- sheet('检索与使用',`<h4>从一张图到一组实验</h4><p>选图表类别，按会议、年份和方向筛选。点开卡片查看同篇图表、图注和原文。点击“对比”并排查看最多四项，或生成带出处的 AI 材料。</p>
+ sheet('检索与使用',`<h4>从选题到成稿</h4><p>选图表类别，按会议、年份和方向筛选。点开卡片查看同篇图表、图注和原文。点击“对比”并排查看最多四项，或生成带出处的 AI 材料。在「我的项目」打开「论文设计稿」，按六个阶段整理想法、查阅已收集的素材并导出 Markdown。</p>
  <h4>组合检索</h4><p>可检索题目、作者、摘要选句、中文精读、图注及常用领域词。空格表示同时匹配，竖线 | 表示任选一项，减号排除，引号匹配连续短语。“论文与灵感”可启用完整摘要检索，首次打开会读取额外的索引文件。</p>
- <div class="actions">${['推理分割 | reasoning segmentation','latent reasoning -video','NIPS distillation','"visual reasoning" | VQA','MM segmentation','ICME'].map(s=>btn('example','search',s,s)).join('')}</div><h4>按项目组织</h4><p>每张卡片上的文件夹用于加入项目，书签用于收藏。同一张图可分别加入多个项目，并填写不同用途与笔记。在「我的项目」内拖动卡片排序。分享发送的是独立快照，默认不附私人笔记。</p><h4>键盘</h4><p><kbd>/</kbd> 聚焦搜索　<kbd>←</kbd> <kbd>→</kbd> 切换条目　<kbd>Esc</kbd> 关闭弹窗</p><p>放大图表后用滚轮缩放、拖动平移。双击可切换两倍缩放。收藏与笔记绑定当前浏览器和站点，移动文件夹前请先导出 JSON 备份。</p>${btn('sources','book','数据范围与来源')}`)
+ <div class="actions">${['多智能体 | multi-agent','agent memory -video','NIPS distillation','"tool use" | RAG','MM agent','ICME'].map(s=>btn('example','search',s,s)).join('')}</div><h4>按项目组织</h4><p>每张卡片上的文件夹用于加入项目，书签用于收藏。同一张图可分别加入多个项目，并填写不同用途与笔记。在「我的项目」内拖动卡片排序。分享发送的是独立快照，默认不附私人笔记。</p><h4>键盘</h4><p><kbd>/</kbd> 聚焦搜索　<kbd>←</kbd> <kbd>→</kbd> 切换条目　<kbd>Esc</kbd> 关闭弹窗</p><p>放大图表后用滚轮缩放、拖动平移。双击可切换两倍缩放。收藏与笔记绑定当前浏览器和站点，移动文件夹前请先导出 JSON 备份。</p>${btn('sources','book','数据范围与来源')}`)
 }
 function action(k,v,el){
  if(k.startsWith('project-'))return projectAction(k,v);
@@ -466,13 +465,13 @@ function action(k,v,el){
  if(k==='trayAI')ai(tray.map(getPair));
  if(k==='savedAI')ai(hits);
  if(k==='copyAI')copy(aiText());
- if(k==='exportAI')download('VinceZhao-PaperAtlas-AI.md',aiText());
- if(k==='exportOne')download('VinceZhao-PaperAtlas-'+detail.p.id+'.md',evidence(getPair(v)));
- if(k==='trayExport')download('VinceZhao-PaperAtlas-对照.md',tray.map(getPair).map(evidence).join('\n\n'));
+ if(k==='exportAI')download('VZResearch-AI.md',aiText());
+ if(k==='exportOne')download('VZResearch-'+detail.p.id+'.md',evidence(getPair(v)));
+ if(k==='trayExport')download('VZResearch-对照.md',tray.map(getPair).map(evidence).join('\n\n'));
  if(k==='export')exportMenu();if(k==='import')importBackup();
- if(k==='json')download('VinceZhao-PaperAtlas-backup.json',JSON.stringify({format:'PaperAtlas/1',saved,notes},null,2),'application/json');
- if(k==='markdown')download('VinceZhao-PaperAtlas-阅读笔记.md',collection().map(evidence).join('\n\n'));
- if(k==='bib')download('VinceZhao-PaperAtlas.bib',[...new Set(collection().map(x=>x.p).filter(p=>!p.w))].map(citation).join('\n\n'),'text/plain');
+ if(k==='json')download('VZResearch-backup.json',JSON.stringify({format:'VZResearch/1',saved,notes},null,2),'application/json');
+ if(k==='markdown')download('VZResearch-阅读笔记.md',collection().map(evidence).join('\n\n'));
+ if(k==='bib')download('VZResearch.bib',[...new Set(collection().map(x=>x.p).filter(p=>!p.w))].map(citation).join('\n\n'),'text/plain');
  if(k==='help')help();if(k==='sources')sources();if(k==='refresh')location.reload()
 }
 function boot(){
@@ -514,7 +513,7 @@ function boot(){
    if(launch.get('draft')==='1'){
     try{
      const draft=JSON.parse(sessionStorage.getItem('atlas.starter')||'null');
-     if(draft){$('#pName').value=String(draft.title||'').slice(0,90);$('#pDesc').value=String(draft.plan||'').slice(0,2400);sessionStorage.removeItem('atlas.starter')}
+     if(draft){$('#boardForm').initialPlan=paperPlan.normalize(draft.stages);$('#pName').value=String(draft.title||'').slice(0,90);$('#pDesc').value=String(draft.plan||'').slice(0,2400);sessionStorage.removeItem('atlas.starter')}
     }catch{}
    }
    return

@@ -76,7 +76,7 @@ const phrasebook=`科研入门|Start here
 含 ICLR 2027 投稿及评审分数|including ICLR 2027 submissions and reviews
 搜索写作意图、中英文词组或句式…|Search writing goals, phrases or sentence patterns…
 搜索收藏、笔记或论文…|Search saved items, notes or papers…
-搜索标题、作者、方向或图注，如「视觉推理」|Search titles, authors, topics or captions…
+搜索标题、作者、方向或图注，如「多智能体」|Search titles, authors, topics or captions…
 搜索标题、作者、研究方向或图注…|Search titles, authors, topics or captions…
 全部章节|All sections
 全部|All
@@ -255,7 +255,7 @@ PDF 第|PDF p.
 选择目标后，可复制带论文出处、图注和笔记的提示词。文本中不嵌入图片，做读图任务时请同时附上原图。|Choose a task and copy the prompt with sources, captions and notes. Attach the images separately for visual analysis.
 已选|Selected
 你的研究设定|Your research setup
-如：用视觉证据监督四个隐状态，如何排除额外训练数据带来的收益？|Example: How can we isolate the effect of visual supervision on four latent states?
+如：多智能体讨论的收益，会不会只来自额外算力？|Example: How do we separate feedback gains from extra compute?
 提示词预览|Prompt preview
 复制提示词|Copy prompt
 仅本机生成，不会自动调用模型或发送数据。|Built locally. No model calls or automatic uploads.
@@ -282,7 +282,7 @@ PDF 第|PDF p.
 根据现有题录生成，投稿前请复核作者顺序及最终出版信息。|Generated from indexed metadata. Check final publication details before submission.
 已合并|Merged
 条收藏，保留已有笔记|saved items. Existing notes were kept.
-未能读取此备份，请使用 PaperAtlas JSON 文件|Use a PaperAtlas JSON backup.
+未能读取此备份，请使用 VZ Research Studio JSON 文件|Use a VZ Research Studio JSON backup.
 数据来源与更新|Sources and updates
 公开发布版|Public edition
 本机离线版|Offline edition
@@ -360,7 +360,7 @@ PDF 第|PDF p.
 去图表画廊|Browse figures
 新建论文项目|New paper project
 项目名称|Project name
-如：视觉证据引导的推理分割|Example: Visually grounded reasoning segmentation
+如：多智能体协作与独立投票|Example: Team discussion vs. independent voting
 研究问题与计划|Research question and plan
 目标会议、研究假设、准备补充的证据…|Target venue, hypothesis and evidence to collect…
 保存修改|Save changes
@@ -400,7 +400,7 @@ PDF 第|PDF p.
 请先向项目加入素材|Add items to this project first
 分享项目快照|Share a project snapshot
 将当前项目复制给另一位读者。对方可自行导入，后续编辑互不影响。链接包含项目名称、题录与用途，任何拿到链接的人都可以读取。|Anyone with the link can read the project name, citations and sections. Importing creates an independent copy.
-一并分享研究计划和借鉴笔记|Include research plan and notes
+一并分享论文设计稿、研究计划和借鉴笔记|Include paper plan, research brief and notes
 复制项目口令|Copy project code
 复制分享链接|Copy share link
 离线版可通过「导入项目」粘贴口令。发布到 GitHub Pages 后可生成在线链接。|Paste the code in Import. A hosted copy can generate a web link.
@@ -450,9 +450,10 @@ function setupLanguage(){
  toggle.onclick=()=>{const lang=EN?'zh':'en';try{localStorage.setItem('atlas.lang',lang)}catch{}const url=new URL(location.href);url.searchParams.set('lang',lang);location.assign(url.href)};
  document.documentElement.lang=EN?'en':'zh-CN';
  try{if(new URLSearchParams(location.search).has('lang'))localStorage.setItem('atlas.lang',EN?'en':'zh')}catch{}
+ document.getElementById('brandName').textContent=EN?'Research Studio':'研造所';
  document.getElementById('getStarted').href='start/index.html?lang='+(EN?'en':'zh');
  if(!EN)return;
- document.title='Vince Zhao · PaperAtlas · AI Research Library';
+ document.title='VZ Research Studio · Research Library';
  window.ATLAS.topics=window.TOPICS_EN;
  window.WRITING=window.WRITING.map((w,i)=>{
   let e=window.WRITING_EN[i];lex.set(w.section,e.section);
@@ -475,7 +476,7 @@ if(window.ATLAS){setupLanguage();localizePapers()}
 function englishPrompt(){
  const aims=[
  'Summarize the bottleneck and intervention in each source. Propose three falsifiable hypotheses. Give the closest prior work, cheapest pilot and a rejection criterion for each. Reserve novelty claims until a broader literature search.',
- 'Make a minimal experimental matrix per hypothesis. Match splits, backbone, resolution, training steps, optimizer and inference budget. Include native and compute-matched baselines, individual ablations and shuffled evidence. Separate perception from reasoning. Specify paired statistics and leakage checks.',
+ 'Make a minimal experimental matrix per hypothesis. Match splits, base model, training steps and inference budget. Include native and compute-matched baselines, individual ablations and negative controls. Separate method gains from extra compute. Specify paired statistics and leakage checks.',
  'Outline an original figure plan. Include a failure contrast in Fig. 1, module and tensor flow in Fig. 2, columns for the main and ablation tables, and axes and interventions for the mechanism plot. Specify the claims each plot can support. Do not copy images or invent numbers.',
  'Map each claim to its evidence and list gaps. Draft a paragraph in academic English. Distinguish association from causation and discuss incomparable settings separately. Use [TBD] for missing numbers.',
  'Audit each conclusion against the cited evidence. Identify unmatched compute, extra supervision, evaluation contamination and selective reporting. List tables, pages and footnotes to check.'
@@ -487,9 +488,9 @@ function englishEvidence(p,a,i){
  return [`### [${i+1}] ${p.t}`,`${p.v} ${p.y} · ${p.s} ${p.k||''} · ${p.u}`,p.a,p.r?`Ratings (1–4) · initial ${p.r0?.join('/')||'unavailable'} → post-decision ${p.r.join('/')}`:'',p.i?`${tr(basis[p.mode])} · ${p.i}`:'Metadata only. Verify method details.',a?`${tr(a.n)}${a.p?' · PDF p.'+a.p:''} · ${pageURL(p,a)}\n${a.cap||'No original caption in index.'}`:'',a?.cx?'Excerpt · '+a.cx:'',p.d?'Proposed direction · '+p.d:'Topic question · '+direction(p),p.control?'Suggested experiment · '+p.control:'',notes[p.id]?'My notes · '+notes[p.id]:''].filter(Boolean).join('\n\n')
 }
 function englishHelp(){
- sheet('Search and workflow',`<h4>From a figure to a testable idea</h4><p>Choose a category, venue, year and topic. Open a figure for related assets, caption and source. Compare up to four items or prepare a prompt with citations. Attach the actual images separately when asking a model to read them.</p>
+ sheet('Search and workflow',`<h4>From question to manuscript</h4><p>Open Paper plan from Projects to draft six sections, check your references and export Markdown. Search by category, venue, year and topic. Open a figure for related assets, caption and source. Compare up to four items or prepare a prompt with citations. Attach the actual images separately when asking a model to read them.</p>
  <h4>Advanced search</h4><p>Search titles, authors, selected abstract sentences, research notes and captions. Spaces require all terms. Use | for alternatives, a minus sign to exclude and quotes for exact phrases. Enable full abstracts in Papers &amp; Ideas to load a larger search index.</p>
- <div class="actions">${['reasoning segmentation','latent reasoning -video','NIPS distillation','"visual reasoning" | VQA','MM segmentation','ICME'].map(s=>btn('example','search',s,s)).join('')}</div><h4>Project boards</h4><p>Use the folder on a card to add it to a project. You can annotate it differently in each project. Drag cards to reorder. Snapshots create independent copies and omit notes by default. Bookmarks save individual references.</p><h4>Shortcuts</h4><p><kbd>/</kbd> Search　<kbd>←</kbd> <kbd>→</kbd> Browse　<kbd>Esc</kbd> Close</p><p>On a large image, scroll to zoom, drag to pan and double-click to toggle 2×. Projects, notes and saved items live in this browser. Back up as JSON before switching browsers or moving the site.</p>${btn('sources','book','Sources and coverage')}`)
+ <div class="actions">${['multi-agent | agents','agent memory -video','NIPS distillation','"tool use" | RAG','MM agent','ICME'].map(s=>btn('example','search',s,s)).join('')}</div><h4>Project boards</h4><p>Use the folder on a card to add it to a project. You can annotate it differently in each project. Drag cards to reorder. Snapshots create independent copies and omit notes by default. Bookmarks save individual references.</p><h4>Shortcuts</h4><p><kbd>/</kbd> Search　<kbd>←</kbd> <kbd>→</kbd> Browse　<kbd>Esc</kbd> Close</p><p>On a large image, scroll to zoom, drag to pan and double-click to toggle 2×. Projects, notes and saved items live in this browser. Back up as JSON before switching browsers or moving the site.</p>${btn('sources','book','Sources and coverage')}`)
 }
 function englishSources(){
  const m=A.review;

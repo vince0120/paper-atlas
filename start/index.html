@@ -4,22 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<title>PaperAtlas · 从第一篇论文到第一个 AI 科研项目</title>
-<meta name="description" content="从 11 个顶会的图表入手，练习选题、对照实验、机制分析和英文写作。Build your first AI research project with real figures, experiments and writing examples.">
-<meta property="og:title" content="PaperAtlas · From your first paper to your first AI research project">
-<meta property="og:description" content="11 top venues. An interactive walkthrough. Your own research board. 从一张图，开始你的第一个 AI 科研项目。">
+<title>VZ 研造所 · 从选题到成稿的 AI 论文设计工作台</title>
+<meta name="description" content="从选题、相关工作和方法设计，到实验、图表、成稿。Build an AI paper from question to manuscript with VZ Research Studio.">
+<meta property="og:title" content="VZ 研造所 · VZ Research Studio">
+<meta property="og:description" content="从一个好问题，到一篇完整的论文。Plan your paper with research from 11 AI venues.">
 <meta property="og:image" content="https://vince0120.github.io/paper-atlas/hero.png">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://vince0120.github.io/paper-atlas/start/">
 <link rel="canonical" href="https://vince0120.github.io/paper-atlas/start/">
 <link rel="icon" href="../v.svg">
 <link rel="preload" href="../hero.webp" as="image" type="image/webp">
-<link rel="stylesheet" href="landing.css">
-<script defer src="landing.js"></script>
+<link rel="stylesheet" href="landing.css?v=1.1.0">
+<script defer src="landing.js?v=1.1.0"></script>
 </head>
 <body id="top">
 <header><nav class="wrap">
-<a class="brand" href="#top"><img src="../vz.svg" alt="VZ">Paper<span>Atlas</span></a>
+<a class="brand" href="#top" aria-label="VZ 研造所 · VZ Research Studio"><img src="../vz.svg" alt="VZ"><span class="wordmark" data-en="Research Studio">研造所</span></a>
 <a class="navlink" href="#guide" data-en="Walkthrough">入门示例</a>
 <a class="navlink" href="#build" data-en="Start a project">构建项目</a>
 <a class="navlink" data-app href="../index.html" data-en="Library ↗">资料库 ↗</a>
@@ -29,10 +29,10 @@
 <main>
 <section class="hero">
 <div class="wrap">
-<div class="eyebrow"><i></i>AI RESEARCH FIELD GUIDE</div>
-<h1><span data-en="From your first paper">从第一篇顶会论文</span><br><span data-en="to your first ">到你的第一个</span><em data-en="AI project">科研项目</em></h1>
-<p data-en="Explore figures from 11 top AI venues. Turn a puzzling result into a testable question, an experiment and a paper outline you can share with your advisor.">从 11 个顶会的图表里找灵感。把读论文时的一个疑问，变成能验证的假设、能执行的实验和能带去组会的写作提纲。</p>
-<div class="buttons"><a class="primary" href="#guide"><span data-en="Try the walkthrough">跟着案例做一次</span> <b>↓</b></a><a class="secondary" data-app href="../index.html"><span data-en="Explore the library">进入资料库</span> <b>↗</b></a></div>
+<div class="eyebrow"><i></i>VZ RESEARCH STUDIO &nbsp; / &nbsp; BY VINCE ZHAO</div>
+<h1><span data-en="From a question">从一个好问题</span><br><span data-en="to a ">到一篇</span><em data-en="complete paper">完整的论文</em></h1>
+<p data-en="Find your question in work from 11 top AI venues. Map the literature, design a method and experiments, then connect every figure and claim in your draft to its evidence.">从 11 个顶会里找灵感。梳理相关工作，设计方法和实验，组织图表与论证。把每一步的决策和依据，留在自己的论文项目里。</p>
+<div class="buttons"><a class="primary" href="#guide"><span data-en="Try all six steps">体验六步论文设计</span> <b>↓</b></a><a class="secondary" href="#build"><span data-en="Start a project">构建我的项目</span> <b>↗</b></a></div>
 <div class="quiet" data-en="Free · No sign-up · Your notes stay in your browser">免费使用　·　无需注册　·　笔记保存在自己的浏览器</div>
 </div></section>
 <div class="stats"><div class="wrap">
@@ -42,25 +42,25 @@
 <a data-app href="../index.html#tab=writing"><strong>38</strong><small data-en="writing frameworks">分章节写作框架</small></a>
 </div></div>
 <section id="guide" class="wrap part">
-<div class="eyebrow"><i></i>01 &nbsp; / &nbsp; GUIDED EXAMPLE</div>
-<h2 data-en="Wrong object or rough boundary?">模型选错了杯子，还是画错了边界？</h2>
-<p class="lede" data-en="A single score can hide two different failures. Follow these four steps to turn a segmentation error into a small research project.">分割得分低，背后可能是两种不同的错误。跟着四步练习，把一个失败案例拆成可以检验的研究问题。</p>
+<div class="eyebrow"><i></i>01 &nbsp; / &nbsp; MULTI-AGENT AI</div>
+<h2 data-en="Can three AI agents beat three solo attempts?">3 个 AI 组队，能赢过 1 个 AI 答 3 次吗？</h2>
+<p class="lede" data-en="What if the team simply used more tokens? Follow one question through six stages of a paper. The figures come from real papers. The proposed comparison is yours to test.">也许组队赢了，只是因为多用了 token。跟着同一个问题走完六步，看看怎样用顶会论文设计自己的研究。图表来自真实论文，下面的对照方案还需要实验验证。</p>
 <div id="tabs" class="tabs" role="group" aria-label="Research steps"></div>
 <div class="stage">
-<figure><a id="view" data-app href="../index.html"><img id="asset" alt="SegCompass Figure 1" src="../assets/papers/f3cc9f109dce311c/figure1.webp"><span class="open" data-en="View figure ↗">查看图表 ↗</span></a><figcaption><a id="credit" target="_blank" rel="noopener noreferrer"></a><span><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> · <span data-en="cropped">裁切</span></span></figcaption></figure>
+<figure><a id="view" data-app href="../index.html"><img id="asset" alt="Hetero-Designer Figure 1" src="../assets/papers/228e12e4a8036a63/figure1.webp"><span class="open" data-en="View figure ↗">查看图表 ↗</span></a><figcaption><a id="credit" target="_blank" rel="noopener noreferrer"></a><span><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> · <span data-en="cropped">裁切</span></span></figcaption></figure>
 <article aria-live="polite">
 <div id="label"></div><h3 id="question"></h3><p id="explain"></p>
 <div class="exercise"><small data-en="TRY THIS">动手试试</small><p id="try"></p></div>
 <button class="next" id="next"></button>
 </article></div>
 <div class="example"><div><strong data-en="Want the complete research board?">想看看整理好的项目是什么样？</strong>
-<p data-en="Open 11 annotated references. Make a copy and edit the notes for your study.">打开 11 条附有借鉴说明的参考素材，复制后就能改成自己的项目。</p></div>
+<p data-en="Explore a six-part paper plan with 11 annotated references. Make your own copy.">六步论文设计稿与 11 条参考素材一并给你，复制后可直接编辑。</p></div>
 <a class="secondary" data-app href="../index.html#tab=projects&example=1"><span data-en="Preview example project">预览示例项目</span> ↗</a></div>
 </section>
 <section class="workspace" id="build"><div class="wrap part split">
 <div><div class="eyebrow"><i></i>02 &nbsp; / &nbsp; YOUR PROJECT</div>
 <h2 data-en="What would you test?">换成你自己的问题。</h2>
-<p class="lede" data-en="Start with one sentence. You can change the question later. Save figures, tables, papers and writing patterns to the same project with the folder button.">先写一句话，之后随时能改。找到喜欢的图片、表格、论文或写作句式，点卡片上的文件夹，就能收进同一个项目。</p>
+<p class="lede" data-en="Begin with a question. Open Paper plan in your project to work through six stages. Attach a paper, figure or writing example with the folder icon.">写下想验证的问题，建好项目后打开「论文设计稿」。六个环节可以反复修改，看到有用的论文、图表和句式，点文件夹就能收进来。</p>
 <ol>
 <li><b data-en="Collect">收集</b><span data-en="Write down which comparison or design you want to learn from.">在每条素材旁记下想借鉴的对照或设计。</span></li>
 <li><b data-en="Check">核对</b><span data-en="Compare up to four sources. Follow the links back to captions and papers.">最多四项并排对比，回到图注和原文核实。</span></li>
@@ -68,7 +68,7 @@
 </ol></div>
 <form id="starter">
 <div class="panelhead"><b data-en="Research brief">我的开题草稿</b><button type="button" id="fill" data-en="Fill with example">填入示例</button></div>
-<label for="name" data-en="Project name">项目名称</label><input id="name" maxlength="90" required placeholder="例如，视觉线索与推理分割">
+<label for="name" data-en="Project name">项目名称</label><input id="name" maxlength="90" required placeholder="例如，多智能体协作与独立投票">
 <label for="idea" data-en="What do you want to test?">你想验证什么？</label><textarea rows="3" id="idea" maxlength="900" placeholder="如果改变……，模型是否还会……？"></textarea>
 <label for="control" data-en="What stays fixed? What changes?">固定什么？改变什么？</label><textarea id="control" rows="2" maxlength="950" placeholder="数据、模型、计算预算、对照条件……"></textarea>
 <button type="submit" class="primary"><span data-en="Continue to project">带着草稿建项目</span> →</button>
@@ -77,7 +77,7 @@
 </div></section>
 <section class="wrap part toolkit"><div class="eyebrow"><i></i>03 &nbsp; / &nbsp; AI ASSISTED RESEARCH</div>
 <h2 data-en="Give AI the evidence behind your question.">把出处和问题一起交给 AI。</h2>
-<p class="lede" data-en="In Projects, choose AI brief to build a prompt from selected sources and notes. Copy it into the model you use. PaperAtlas never calls a model or uploads your project. Attach figures separately for visual tasks.">在「我的项目」里点「给 AI 的材料」，将出处、图注和笔记整理成提示词，再复制给你常用的模型。网站不调用模型，也不上传项目。需要读图时，请另附原图。</p>
+<p class="lede" data-en="In Projects, choose AI brief to build a prompt from selected sources and notes. Copy it into the model you use. VZ Research Studio never calls a model or uploads your project. Attach figures separately for visual tasks.">在「我的项目」里点「给 AI 的材料」，将出处、图注和笔记整理成提示词，再复制给你常用的模型。网站不调用模型，也不上传项目。需要读图时，请另附原图。</p>
 <div class="prompt"><div><div class="eyebrow">PROMPT &nbsp; / &nbsp; 01</div><h3 data-en="Before you run the experiment">实验开始前，先找漏洞。</h3></div><div><p id="textPrompt" data-en="For each claim, identify the supporting figure or table and the evidence still missing. Propose a minimal comparison with matched compute. Name one result that would rule out my hypothesis. Mark missing values as unknown.">请把每个主张拆成三部分：支持它的原文图表、还缺的证据、等计算预算下最小的对照实验。再写出一种能推翻我假设的结果。没有看到的数值标成待核实。</p>
 <button class="next" id="copy" data-en="Copy prompt">复制提示词</button></div></div>
 <div class="paths">
@@ -85,10 +85,10 @@
 <a data-app href="../index.html#kind=ablation"><span data-en="Design controls">做实验</span><b data-en="Explore ablation tables">浏览消融实验表格</b>↗</a>
 <a data-app href="../index.html#tab=writing"><span data-en="Write">写论文</span><b data-en="Browse section outlines">按章节查词和句式</b>↗</a>
 </div></section>
-<section class="end"><div class="wrap"><h2 data-en="Keep PaperAtlas in your research toolkit.">下次读论文，从这里继续。</h2>
-<p data-en="If a figure helped you design an experiment, star PaperAtlas on GitHub so you can find it again.">如果一张图帮你想清了一个实验，欢迎在 GitHub 点一颗 Star，方便下次回来。</p>
+<section class="end"><div class="wrap"><h2 data-en="Keep VZ Research Studio in your research toolkit.">下次读论文，从这里继续。</h2>
+<p data-en="If this helped you plan a paper, star VZ Research Studio on GitHub so you can find it again.">如果它帮你把选题变成了论文计划，欢迎在 GitHub 点一颗 Star，方便下次回来。</p>
 <div class="buttons"><a class="star" href="https://github.com/vince0120/paper-atlas" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="m12 2 3 6.4 7 .9-5.1 5 1.3 6.8-6.2-3.3-6.2 3.3 1.3-6.8-5.1-5 7-.9z"/></svg>Star on GitHub ↗</a>
 <a href="https://github.com/vince0120/paper-atlas/archive/refs/heads/main.zip" data-en="Download ZIP ↓">下载项目 ZIP ↓</a></div></div></section>
 </main>
-<footer class="wrap"><strong>PaperAtlas · Vince Zhao</strong><span data-en="2025–26 + ICLR 2027 submissions · Figures include external links">2025–2026 及 ICLR 2027 投稿 · 部分图表需联网</span><a href="https://github.com/vince0120/paper-atlas/blob/main/docs/guide.md#attribution" data-en="Sources & credits ↗">数据来源与署名 ↗</a></footer>
+<footer class="wrap"><strong>VZ Research Studio · Vince Zhao</strong><span data-en="2025–26 + ICLR 2027 submissions · Figures include external links">2025–2026 及 ICLR 2027 投稿 · 部分图表需联网</span><a href="https://github.com/vince0120/paper-atlas/blob/main/docs/guide.md#attribution" data-en="Sources & credits ↗">数据来源与署名 ↗</a></footer>
 </body></html>

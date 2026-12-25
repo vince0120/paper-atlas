@@ -35,7 +35,7 @@ function renderBoard(){
   res.innerHTML=`<div class="empty welcome">${icon('folder')}<h2>为一篇论文建立项目</h2><p>把参考图、实验表格、论文和英文句式放在一起，记录每项素材准备怎么用。</p>${btn('project-new','plus','新建第一个项目','','primary')} ${btn('project-example','book',EN?'Explore example':'查看示例')}</div>`;
   return
  }
- $('#bar').innerHTML=`<div class="boardTitle"><h2>${esc(b.name)}</h2><small>${b.items.length} 条素材 · ${new Set(b.items.map(i=>i.ref.split('~')[0])).size} 个条目</small></div><div class="actions push">${btn('project-edit','pen','编辑项目')}${btn('project-ai','spark','给 AI 的材料')}${btn('project-share','link','分享')}${btn('project-export','download','导出')}</div>`;
+ $('#bar').innerHTML=`<div class="boardTitle"><h2>${esc(b.name)}</h2><small>${b.items.length} 条素材 · ${new Set(b.items.map(i=>i.ref.split('~')[0])).size} 个条目</small></div><div class="actions push">${paperPlan.button(b)}${btn('project-edit','pen','编辑项目')}${btn('project-ai','spark','给 AI 的材料')}${btn('project-share','link','分享')}${btn('project-export','download','导出')}</div>`;
  const list=groups.filter(g=>b.items.some(x=>x.group===g));
  if(!list.includes(projectFilter))projectFilter='';
  $('#context').innerHTML=`${b.desc?`<p class="desc">${esc(b.desc)}</p>`:''}<div class="actions boardBar">${btn('project-pick','plus','选取图表','gallery','primary')}${btn('project-pick','pen','选取写作素材','writing')}${btn('project-pick','book','选取论文','papers')}${btn('project-pick','save','从收藏选取','saved')}${list.length?`<select class="btn" id="purpose"><option value="">全部用途</option>${list.map(g=>`<option ${g===projectFilter?'selected':''}>${esc(g)}</option>`).join('')}</select>`:''}</div>`;
@@ -73,12 +73,12 @@ function renderBoard(){
 }
 function projectEditor(b=null,ref=''){
  pendingRef=ref;
- sheet(b?'编辑项目':'新建论文项目',`<form id="boardForm"><label class="field">项目名称<input required maxlength="90" id="pName" value="${esc(b?.name)}" placeholder="如：视觉证据引导的推理分割"></label><label class="field">研究问题与计划<textarea id="pDesc" maxlength="2400" rows="3" placeholder="目标会议、研究假设、准备补充的证据…">${esc(b?.desc)}</textarea></label><div class="pair"><button type="submit" class="btn primary">${b?'保存修改':ref?'创建并选择用途':'创建项目'}</button>${b?btn('project-delete','','删除项目',b.id,'danger'):''}</div></form>`);
+ sheet(b?'编辑项目':'新建论文项目',`<form id="boardForm"><label class="field">项目名称<input required maxlength="90" id="pName" value="${esc(b?.name)}" placeholder="如：多智能体协作与独立投票"></label><label class="field">研究问题与计划<textarea id="pDesc" maxlength="2400" rows="3" placeholder="目标会议、研究假设、准备补充的证据…">${esc(b?.desc)}</textarea></label><div class="pair"><button type="submit" class="btn primary">${b?'保存修改':ref?'创建并选择用途':'创建项目'}</button>${b?btn('project-delete','','删除项目',b.id,'danger'):''}</div></form>`);
  $('#pName').focus();
  $('#boardForm').onsubmit=e=>{
   e.preventDefault();const name=$('#pName').value.trim(),desc=$('#pDesc').value.trim();
   if(!name||boards.some(x=>x!==b&&x.name===name))return toast('请输入不同的项目名称');
-  if(!b){b={id:uid(),items:[]};boards.unshift(b)}
+  if(!b){b={id:uid(),items:[],plan:paperPlan.normalize($('#boardForm').initialPlan)};boards.unshift(b)}
   Object.assign(b,{name,desc});current=b.id;storeBoards();projectFilter='';
   if(ref)pickProject(ref);else{$('#sheet').close();section('projects')}
  }
@@ -98,7 +98,7 @@ function refreshProjectButtons(){
  if($('#collecting'))$('#collecting').textContent=currentBoard()?.name||''
 }
 function projectText(b){
- let rows=[`# ${b.name}`,b.desc,'Vince Zhao · PaperAtlas'];
+ let rows=[`# ${b.name}`,b.desc,'Vince Zhao · VZ Research Studio',paperPlan.markdown(b)];
  for(const group of groups){
   const part=b.items.filter(i=>i.group===group);if(!part.length)continue;rows.push('## '+tr(group));
   for(const i of part){
@@ -109,16 +109,16 @@ function projectText(b){
  return rows.filter(Boolean).join('\n\n')
 }
 function restoreBoard(b){
- if(b?.format!=='PaperAtlasProject/1'||!b.name?.trim()||!Array.isArray(b.items)||b.items.length>5000)throw Error('invalid');
+ if(!['VZResearchProject/1','PaperAtlasProject/1'].includes(b?.format)||!b.name?.trim()||!Array.isArray(b.items)||b.items.length>5000)throw Error('invalid');
  const list=new Set();
  const items=b.items.map(i=>{
   if(typeof i.ref!=='string'||i.ref.length>500||list.has(i.ref)||!groups.includes(i.group))throw Error('invalid');
   list.add(i.ref);return {ref:i.ref,group:i.group,title:String(i.title).slice(0,1000),label:String(i.label).slice(0,150),url:safe(i.url)==='#'?'':i.url,memo:String(i.memo||'').slice(0,2400)}
  });
- return {name:b.name.trim().slice(0,90),desc:String(b.desc||'').slice(0,2400),id:uid(),items}
+ return {name:b.name.trim().slice(0,90),desc:String(b.desc||'').slice(0,2400),id:uid(),items,plan:paperPlan.normalize(b.plan)}
 }
 function shareBoard(b,notes=true){
- return {format:'PaperAtlasProject/1',name:b.name,desc:notes?b.desc:'',items:b.items.map(i=>({...i,memo:notes?i.memo:''}))}
+ return {format:'VZResearchProject/1',name:b.name,desc:notes?b.desc:'',plan:notes?paperPlan.normalize(b.plan):[],items:b.items.map(i=>({...i,memo:notes?i.memo:''}))}
 }
 function importBoardPanel(b){
  sharedBoard=restoreBoard(b);
@@ -135,6 +135,7 @@ function projectAction(k,v){
  const b=currentBoard(),i=b?.items.find(i=>i.ref===v);
  if(k==='project-example')return exampleProject();
  if(k==='project-new')return projectEditor(null,v);
+ if(k==='project-plan'&&b)return paperPlan.open(b);
  if(k==='project-edit')return projectEditor(b);
  if(k==='project-select'){current=v;storeBoards();projectFilter='';section('projects');return}
  if(k==='project-add')return pickProject(v);
@@ -165,8 +166,8 @@ function projectAction(k,v){
   storeBoards();$('#sheet').close();render();return
  }
  if(k==='project-export')sheet('导出项目',`<p>${esc(b.name)} · ${b.items.length} 条参考素材</p><div class="actions">${btn('project-json','download','项目 JSON','','primary')}${btn('project-md','download','写作清单 Markdown')}${btn('project-bib','download','引文 BibTeX')}${btn('project-print','image','打印图文清单')}</div><p><small>JSON 备份可在另一设备导入。导出文件包含项目备注，图片按出处引用。</small></p>`);
- if(k==='project-json')download('VinceZhao-Project.json',JSON.stringify(shareBoard(b),null,2),'application/json');
- if(k==='project-md')download('VinceZhao-Project.md',projectText(b));
+ if(k==='project-json')download('VZResearch-Project.json',JSON.stringify(shareBoard(b),null,2),'application/json');
+ if(k==='project-md')download('VZResearch-Project.md',projectText(b));
  if(k==='project-print'){
   $('#sheet').close();st.q='';projectFilter='';renderBoard();
   const imgs=$$('.boardCard img');imgs.forEach(im=>im.loading='eager');
@@ -175,15 +176,15 @@ function projectAction(k,v){
  if(k==='project-bib'){
   const papers=[...new Set(b.items.map(i=>getPair(i.ref)?.p).filter(p=>p&&!p.w))];
   if(!papers.length)return toast('需要至少一条论文或图表');
-  download('VinceZhao-Project.bib',papers.map(citation).join('\n\n'),'text/plain')
+  download('VZResearch-Project.bib',papers.map(citation).join('\n\n'),'text/plain')
  }
  if(k==='project-ai'){
   const items=b.items.filter(i=>(!projectFilter||i.group===projectFilter)&&getPair(i.ref));const pairs=items.map(i=>getPair(i.ref)).filter(Boolean);
   if(!pairs.length)return toast('请先向项目加入素材');
-  ai(pairs);$('#project').value=[b.name,b.desc,...items.map((i,j)=>'['+(j+1)+'] '+tr(i.group)+' · '+i.memo)].filter(Boolean).join('\n');$('#prompt').value=aiText()
+  ai(pairs);$('#project').value=[b.name,b.desc,paperPlan.markdown(b),...items.map((i,j)=>'['+(j+1)+'] '+tr(i.group)+' · '+i.memo)].filter(Boolean).join('\n');$('#prompt').value=aiText()
  }
  if(k==='project-share'){
-  sheet('分享项目快照',`<p>将当前项目复制给另一位读者。对方可自行导入，后续编辑互不影响。链接包含项目名称、题录与用途，任何拿到链接的人都可以读取。</p><label><input id="includeNotes" type="checkbox"> 一并分享研究计划和借鉴笔记</label><div class="actions" style="margin:16px 0">${btn('project-link','link',location.protocol==='file:'?'复制项目口令':'复制分享链接','','primary')}${btn('project-json','download','完整 JSON 备份')}</div><small>${location.protocol==='file:'?'离线版可通过「导入项目」粘贴口令。发布到 GitHub Pages 后可生成在线链接。':'接收方需能打开本网站。过长的项目建议用备份文件传递。'}</small>`)
+  sheet('分享项目快照',`<p>将当前项目复制给另一位读者。对方可自行导入，后续编辑互不影响。链接包含项目名称、题录与用途，任何拿到链接的人都可以读取。</p><label><input id="includeNotes" type="checkbox"> 一并分享论文设计稿、研究计划和借鉴笔记</label><div class="actions" style="margin:16px 0">${btn('project-link','link',location.protocol==='file:'?'复制项目口令':'复制分享链接','','primary')}${btn('project-json','download','完整 JSON 备份')}</div><small>${location.protocol==='file:'?'离线版可通过「导入项目」粘贴口令。发布到 GitHub Pages 后可生成在线链接。':'接收方需能打开本网站。过长的项目建议用备份文件传递。'}</small>`)
  }
  if(k==='project-link'){
   const bytes=new TextEncoder().encode(JSON.stringify(shareBoard(b,$('#includeNotes').checked)));
@@ -204,22 +205,24 @@ function projectAction(k,v){
 
 // A read-only preview. Nothing enters storage until the reader explicitly imports a copy.
 function exampleProject(){
- const title=EN?'Which visual evidence changes the mask?':'哪些视觉证据会改变分割结果？';
- const desc=EN?'Hold the backbone, training data and inference budget fixed. Compare matched, shuffled and missing cues on the same images. Score target choice separately from boundary quality.':'固定骨干、训练数据和推理预算，在同一批图上比较匹配、错配和移除线索，分别评估目标选取与掩码边界。';
- const seg='f0899c5af0162630',anchor='6a8b9c1e6c1be57d',lavit='3e07ccad862047ad';
+ const title=EN?'Can 3 AI agents beat 3 solo attempts?':'3 个 AI 组队，能赢过 1 个 AI 答 3 次吗？';
+ const desc=EN?'Compare independent voting, private revision and peer feedback under the same token cap. Track accuracy, actual tokens and latency. A study proposal, with no assumed outcome.':'比较独立投票、自我复查和同伴讨论。在相同的总 token 上限下，记录准确率、实际用量和延迟。这是一份待验证的研究设计。';
+ const hd='1d9003b6ce73d3b3',team='852a261bde6af5b5',belle='437c8719df774533';
  const refs=[
-  [seg,0,'区分模型读到了什么，以及分割头最终用到了什么。','Distinguish what the model reads from what the mask head uses.'],
-  [seg+'~figure1.webp',1,'用同一张图和同一句指令，对照多个对齐方案，标出第一次选错目标的位置。','Hold image and query fixed across alignment methods. Mark where target selection first goes wrong.'],
-  [seg+'~figure2.webp',2,'沿推理过程、概念表示和分割输入画数据流，注明可替换线索的接口。','Follow reasoning, concept representation and mask input. Mark the interface where a cue can be replaced.'],
-  [anchor+'~table1.webp',3,'参考 ReasonSeg 主表脚注。区分官方引用、复现和微调结果，同时报告 cIoU 与 gIoU。','Use the ReasonSeg footnotes to distinguish published, reproduced and fine-tuned results. Report both cIoU and gIoU.'],
-  [anchor+'~table5.webp',4,'借鉴按组件拆开的列结构。另做等长度错配对照，检查增益能否由更多查询解释。','Use one column per component. Add an equal-length shuffled control to isolate the effect of extra queries.'],
-  [lavit+'~figure2.webp',5,'阈值变化会改变样本集合。每个点标出样本量，另在相同样本上做遮挡干预。','Thresholds change the sample set. Show the count per point and run masking on the same examples.'],
-  ['d7cbec9178175639~figure1.webp',5,'借鉴效率与效果散点图。横轴改为同硬件单图延迟，纵轴用 gIoU，点形区分骨干。','Use an efficiency scatter plot. Put latency on fixed hardware on x, gIoU on y and use marker shapes for backbones.'],
-  [anchor+'~figure2.webp',6,'同一场景并排呈现原图、真值和模型预测，各保留一组目标错误与边界错误。','Align input, ground truth and predictions. Include both a wrong-object case and a boundary error.'],
-  ['w3',8,'先给一个语言条件改变、目标随之改变的案例，再引出要检验的假设。','Start with a pair where a changed language condition changes the target, then state the hypothesis.'],
-  ['w21',4,'明确固定的接口、被替换的证据和相同的计算预算。','Name the fixed interface, replaced evidence and matched compute budget.'],
-  ['w26',6,'仅描述图中可以核实的差异，标注失败类型与样本选择规则。','Describe visible differences and disclose failure types and case-selection criteria.']
+  [hd,0,'把“组队更强”拆成模型差异、通信机制与额外预算三个可能原因。','Separate model choice, communication and extra compute as possible explanations for a team advantage.'],
+  [hd+'~figure1.webp',1,'从角色和连接方式的差异入手，提出“同模型时交换意见是否有帮助”。','Use the differences in roles and connections to ask whether feedback helps with a single base model.'],
+  [belle+'~figure1.webp',9,'对照多跳问答的解题路径，把任务分解与同伴意见分开讨论。','Contrast multi-hop QA approaches. Distinguish task decomposition from peer feedback.'],
+  [hd+'~figure2.webp',2,'借鉴流程图，画清三个初稿、可选通信、独立修订和多数票的顺序。','Show three drafts, optional communication, private revisions and majority voting in order.'],
+  [hd+'~table1.webp',3,'参考主表分组，增加总 token 上限、实际读写用量、延迟与样本量。','Adapt the comparison groups. Add total token cap, actual input and output usage, latency and sample count.'],
+  [hd+'~table2.webp',4,'增加各自复查一轮的对照，隔离单纯多想一次带来的收益。','Include independent revision to isolate gains from an extra pass.'],
+  [hd+'~figure3.webp',5,'借鉴成本与性能散点图，在相近用量下比较策略，并报告不确定性。','Compare strategies at similar cost on a performance scatter plot and report uncertainty.'],
+  [team+'~figure6.webp',13,'区分团队能力指标和单题正确率。说明错转对和对转错各发生多少次。','Separate team intelligence measures from item accuracy. Report corrections and newly introduced errors.'],
+  ['w4',8,'把引言写成一个预算分配问题，让组队的额外开销成为动机。','Frame the introduction as a resource-allocation question.'],
+  ['w15',11,'写清同模型、同题集、输入和输出都计费的预算协议与平票规则。','Specify the shared model, test set, input and output budget and tie-breaker.'],
+  ['w31',13,'只描述实验支持的差异，不把成本相关性写成讨论的因果作用。','State only supported differences. Cost correlations alone cannot establish a causal effect of discussion.']
  ];
+
+
  const items=[];
  for(const [ref,slot,zh,en] of refs){
   const pair=getPair(ref);if(!pair||(ref.includes('~')&&!pair.a))continue;
@@ -227,7 +230,7 @@ function exampleProject(){
   items.push({ref,group:groups[slot],title:p.t,url:p.u,label:p.v+' '+p.y+' · '+(a?shot(a)+' · p. '+a.p:p.w?.section||'论文'),memo:EN?en:zh})
  }
  if(!items.length)return toast(EN?'Example references unavailable':'此版本缺少示例素材');
- sharedBoard=restoreBoard({name:title,desc,format:'PaperAtlasProject/1',items});
- sheet(EN?'Example project':'示例项目',`<h2>${esc(title)}</h2><p>${esc(desc)}</p><div class="actions">${btn('project-accept','plus',EN?'Use this example':'用这个示例建项目','','primary')}<small>${EN?'Creates a separate, editable copy.':'创建独立副本，可随时修改。'}</small></div><div class="sampleList">${items.map(i=>{const {a}=getPair(i.ref);return `<div>${a?`<img src="${esc(a.f)}" alt="">`:icon(i.ref.startsWith('w')?'pen':'book')}<div><small>${esc(i.group)} · ${esc(i.label)}</small><strong>${esc(i.title)}</strong><p>${esc(i.memo)}</p></div></div>`}).join('')}</div>`)
+ sharedBoard=restoreBoard({name:title,desc,plan:paperPlan.demo(),format:'VZResearchProject/1',items});
+ sheet(EN?'Example project':'示例项目',`<h2>${esc(title)}</h2><p>${esc(desc)}</p><div class="actions">${btn('project-accept','plus',EN?'Use this example':'用这个示例建项目','','primary')}<small>${EN?'Includes a six-stage paper plan.':'包含可编辑的六步论文设计稿。'}</small></div><div class="sampleList">${items.map(i=>{const {a}=getPair(i.ref);return `<div>${a?`<img src="${esc(a.f)}" alt="">`:icon(i.ref.startsWith('w')?'pen':'book')}<div><small>${esc(i.group)} · ${esc(i.label)}</small><strong>${esc(i.title)}</strong><p>${esc(i.memo)}</p></div></div>`}).join('')}</div>`)
 }
 

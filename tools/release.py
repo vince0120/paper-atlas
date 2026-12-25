@@ -23,9 +23,9 @@ CROP = re.compile(r"assets/papers/([0-9a-f]{16})/((?:figure|table)\d+\.webp)")
 PRIVATE = re.compile(rb"(?i)(?:\b[a-z]:[\\/]+(?:users|zpm|programdata|windows)[\\/]|"
                      rb"/(?:Users|home)/[^/\s]+/\.codex|file:///[A-Za-z]:/|"
                      rb"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|github_pat_[A-Za-z0-9_]{40,})")
-FRONT = ("app.js projects.js style.css hero.png hero.webp hud.svg vz.svg v.svg "
+FRONT = ("app.js projects.js planner.js planner.css style.css hero.png hero.webp hud.svg vz.svg v.svg "
          "data/writing.js start/index.html start/landing.js start/landing.css").split()
-SCREENSHOTS = ("cover.jpg", "gallery.jpg", "board.jpg")
+SCREENSHOTS = ("cover.jpg", "gallery.jpg", "board.jpg", "plan.jpg")
 SCREEN_HASHES = "docs/release-sha256.json"
 LANG = ("i18n.js topics-en.js data/topics-en.js data/i18n.js data/writing-en.js "
         "data/notes-en.js notes-en.js").split()

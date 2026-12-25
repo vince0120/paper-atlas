@@ -8,10 +8,10 @@ const t=(zh,eng)=>en?eng:zh;
 const app=(hash='')=>'../index.html?lang='+t('zh','en')+hash;
 if(en){
  document.documentElement.lang='en';
- document.title='PaperAtlas · From your first paper to your first AI research project';
+ document.title='VZ Research Studio · From a question to a complete paper';
  for(const el of document.querySelectorAll('[data-en]'))el.textContent=el.dataset.en;
  $('language').textContent='中文';
- $('name').placeholder='Visual cues in reasoning segmentation';
+ $('name').placeholder='Agent debate vs. independent voting';
  $('idea').placeholder='If I change … will the model still …?';
  $('control').placeholder='Inputs, model, compute budget and comparison groups…';
 }
@@ -22,36 +22,55 @@ $('language').onclick=()=>{
  try{localStorage.setItem('atlas.lang',newLang)}catch{}
  const url=new URL(location.href);url.searchParams.set('lang',newLang);url.searchParams.set('step',step+1);location.assign(url.href)
 };
+const design='228e12e4a8036a63',team='6ff3cd6214d2af92',belle='2e458f8cbe2810f0';
+const sources={
+ [design]:['1d9003b6ce73d3b3','Zhiheng Zhang et al. · Hetero-Designer','2026.acl-long.1272','ACL 2026  /  HETERO-DESIGNER'],
+ [team]:['852a261bde6af5b5','Zhilun Zhou et al. · LLM Agent Groups','2026.findings-acl.624','FINDINGS OF ACL 2026  /  AGENT GROUPS'],
+ [belle]:['437c8719df774533','Taolin Zhang et al. · BELLE','2025.acl-long.211','ACL 2025  /  BELLE']
+};
+function source(key,filename,label){
+ const [id,credit,ref,prefix]=sources[key];
+ return {id,credit,source:'https://aclanthology.org/'+ref+'/',file:key+'/'+filename+'.webp',label:prefix+'  ·  '+label}
+}
 const steps=[
  {
-  name:t('寻找问题','Find a question'),label:'CVPR 2026   /   SEGCOMPASS   ·   FIG. 1',
-  file:'f3cc9f109dce311c/figure1.webp',id:'f0899c5af0162630',credit:'Zhenyu Lu et al. · SegCompass',source:'https://arxiv.org/abs/2605.22658',
-  question:t('先看失败发生在哪一步。','Where does the prediction go wrong?'),
-  explain:t('从图左侧的对齐方式看到右侧的定位结果。想象桌上有两只杯子，指令要求选靠近面包的那只。即使轮廓画得很准，选错杯子仍然是一次失败。','Trace the alignment methods on the left to their localization results. Now imagine two cups on a table. The query asks for the cup near the bread. A perfect outline around the other cup still fails the task.'),
-  task:t('把问题写成一句能验证的话。换掉描述位置的线索，模型选对目标的比例会下降吗？','Write a testable question. If you replace the spatial cue, does the model pick the right object less often?')
+  ...source(design,'figure1','FIG. 1'),name:t('选题','Question'),
+  question:t('赢在讨论，还是多答了几次？','Better teamwork or just more attempts?'),
+  explain:t('图中不同模型可以承担不同角色。假如一个团队打败了单个模型，可能是讨论起了作用，也可能只是团队多花了算力。要把两种解释分开，先把问题问窄。','The figure shows different models taking different roles. A team might outperform one model because of communication or because it spends more compute. Design a question that separates the two.'),
+  task:t('限定同一基础模型和相同的总 token 上限。让三个智能体交换意见，会比三次独立作答后投票更准确吗？','Use the same model and total token cap. Does sharing peer answers improve accuracy over voting on three independent attempts?')
  },
  {
-  name:t('设计对照','Design a control'),label:'ACL 2026   /   ANCHORSEG   ·   TABLE 5',
-  file:'07de17a0b3e512f8/table5.webp',id:'6a8b9c1e6c1be57d',credit:'Rui Qian et al. · AnchorSeg',source:'https://aclanthology.org/2026.acl-long.938/',
-  question:t('两行之间究竟改了什么？','What changed between two rows?'),
-  explain:t('在这张消融表里，先找到只差一个组件的两行，再比较对应的指标。借鉴这个比较方法，为你的问题安排三组条件。','Find two rows of this ablation table that differ by a single component. Compare the same metric in both rows. Use that logic to design three conditions for your own question.'),
-  task:t('固定图片、模型和计算预算，分别给出正确线索、打乱的线索和空线索。先记录选对率，再统计选对样本的边界质量。','Fix images, model and compute. Compare correct, shuffled and missing cues. Measure object selection first, then boundary quality on correct selections.')
+  ...source(belle,'figure1','FIG. 1'),name:t('相关工作','Related work'),
+  question:t('最接近的论文，解决了哪一部分？','What does prior work actually test?'),
+  explain:t('BELLE 对比了多跳问答的不同解题路径，Hetero-Designer 研究如何搭配模型、角色和连接方式。读这两篇时，记下它们各自改变了什么。','BELLE compares different ways to tackle multi-hop questions. Hetero-Designer studies the choice of models, roles and connections. Track which variables change in each paper.'),
+  task:t('建一张对照表，列出模型、通信方式、预算和任务。再搜“多智能体讨论”和“自洽投票”，确认已有研究能否直接回答你的问题。','Make columns for model, communication, budget and task. Search for multi-agent debate and self-consistency voting before making a novelty claim.')
  },
  {
-  name:t('核对证据','Check evidence'),label:'ECCV 2026   /   LAVIT   ·   FIG. 2',
-  file:'c1d78e591adc1214/figure2.webp',id:'3e07ccad862047ad',credit:'Linquan Wu et al. · LaViT',source:'https://arxiv.org/abs/2601.10129',
-  question:t('曲线上升，样本变了吗？','A rising curve. The same examples?'),
-  explain:t('这张图按视觉聚焦分数的阈值比较推理准确率。提高阈值可能也会筛掉更难的样本。只看曲线，还不能确定提高聚焦程度就能改善推理。','This figure compares accuracy at different visual focusing thresholds. A higher threshold can exclude harder cases. The curve alone cannot tell us whether increasing visual focus causes better reasoning.'),
-  task:t('每个点都标出样本量。在同一批图片上遮住关键区域和等面积随机区域，比较哪种干预影响更大。','Report the number of examples per point. On the same images, compare masking key regions with masking random regions of the same size.')
+  ...source(design,'figure2','FIG. 2'),name:t('方法设计','Method'),
+  question:t('把“讨论”画成一次可替换的操作。','Turn discussion into a switch.'),
+  explain:t('沿着方法图读输入、角色和信息流。这里提出一个简化方案。给每道题生成三份初稿，一组只能看自己的答案，另一组还能看同伴的两份答案。','Trace the inputs, roles and information flow. For this exercise, generate three initial answers per question. In one condition, agents see only their own draft. In another, each also sees the two peer drafts.'),
+  task:t('两组都修订一轮，再用相同的多数票规则。若三份答案都不同，预先约定按固定顺序取第一份，并记录平票率。','Allow one revision per agent and use the same majority rule. For three different answers, take the first in a fixed order and report the tie rate.')
  },
  {
-  name:t('组织写作','Write it up'),label:'ACL 2026   /   ANCHORSEG   ·   FIG. 2',
-  file:'07de17a0b3e512f8/figure2.webp',id:'6a8b9c1e6c1be57d',credit:'Rui Qian et al. · AnchorSeg',source:'https://aclanthology.org/2026.acl-long.938/',
-  question:t('读者能从图里核实哪句话？','Which claim can a reader verify?'),
-  explain:t('像这张定性对比图一样，把问题、输入、多个模型的预测和真值放在同一行。选一例目标选错、一例边界画错，写清选例规则。','Line up the query, input, model outputs and ground truth, as in this qualitative comparison. Show one object error and one boundary error and disclose how the cases were selected.'),
-  task:t('试写一句图注，把括号留给真实证据。With [input] held fixed, replacing [cue] changes [prediction] from [A] to [B].','Draft a caption with placeholders for evidence. With [input] held fixed, replacing [cue] changes [prediction] from [A] to [B].')
+  ...source(design,'table2','TABLE 2'),name:t('实验','Experiments'),
+  question:t('如果只是多想一轮，也会变好吗？','Would one more self-review work as well?'),
+  explain:t('参考这张消融表拆分组件。A 组直接对三份初稿投票，B 组各自复查后投票，C 组互看初稿后修订再投票。B 与 C 的差异最能检验同伴信息的作用。','Borrow the ablation structure. A votes on three independent drafts. B revises each draft privately before voting. C revises with peer feedback. The B–C contrast is the cleanest test of peer information.'),
+  task:t('三组复用同一批题和初稿，固定模型与总 token 上限。计入读写开销，逐题记录正确率、实际用量、延迟和改错方向。','Reuse questions and drafts across groups. Fix the model and total token cap, counting input and output. Log correctness, actual usage, latency and answer changes per item.')
+ },
+ {
+  ...source(design,'figure3','FIG. 3'),name:t('图表','Figures'),
+  question:t('多花的计算，换来了多少准确率？','How much accuracy did the extra compute buy?'),
+  explain:t('这张 HumanEval 散点图把性能和推理成本放在一起。给你的论文也配一张成本图。先看花费相近的点，再问哪一种策略更准。','This HumanEval scatter plot compares performance with inference cost. For your own study, examine points at similar cost before comparing accuracy.'),
+  task:t('主表列出三组结果、实际 token 和延迟。散点图横轴放每题平均用量，纵轴放准确率，每个点代表一种策略和预算组合。','Report all three groups, actual tokens and latency in the main table. Plot mean tokens per question on x and accuracy on y, one point per strategy and budget.')
+ },
+ {
+  ...source(team,'figure6','FIG. 6'),name:t('成稿','Manuscript'),
+  question:t('把结论写到证据能支持的位置。','Write only what the evidence supports.'),
+  explain:t('这张图比较不同团队的成本和集体智能指标。写作时把你的准确率与论文里的指标分开，说明结论适用的模型、题集和预算。对照还没跑，就保留空位。','This figure compares team cost and a collective intelligence measure. Distinguish that measure from your own accuracy. Scope the conclusion to the models, tasks and budgets you tested. Leave missing values blank.'),
+  task:t('先写一条结果句，再补方法、限制和摘要。例句：在 [题集] 上，相对独立复查，交换意见使准确率改变 [数值] 个百分点，每题用量改变 [数值]。','Draft one result before the abstract. On [dataset], peer feedback changed accuracy by [x] percentage points and usage by [y] tokens per question relative to private revision.')
  }
 ];
+
 let step=0;
 const tabs=steps.map((s,i)=>{
  const b=document.createElement('button'),n=document.createElement('b');n.textContent='0'+(i+1);b.append(n,s.name);b.onclick=()=>show(i);$('tabs').append(b);return b
@@ -63,14 +82,14 @@ function show(index){
  $('asset').src='../assets/papers/'+s.file;$('asset').alt=s.label;
  $('credit').href=s.source;$('credit').textContent=s.credit+' ↗';
  $('view').href=app('#paper='+s.id+'~'+s.file.split('/')[1]);
- $('next').textContent=step===3?t('带着问题建项目 →','Start my project →'):t('下一步 · ','Next · ')+steps[step+1].name+' →'
+ $('next').textContent=step===steps.length-1?t('带着问题建项目 →','Start my project →'):t('下一步 · ','Next · ')+steps[step+1].name+' →'
 }
 $('next').onclick=()=>{
- if(step===3){location.hash='build';$('name').focus({preventScroll:true});return}
+ if(step===steps.length-1){location.hash='build';$('name').focus({preventScroll:true});return}
  show(step+1);
  if(innerWidth<=870)$('tabs').scrollIntoView({block:'start'})
 };
-show([1,2,3,4].includes(Number(query.get('step')))?Number(query.get('step'))-1:0);
+show([1,2,3,4,5,6].includes(Number(query.get('step')))?Number(query.get('step'))-1:0);
 const fields=['name','idea','control'];
 function persistDraft(){
  try{sessionStorage.setItem('atlas.guideFields',JSON.stringify(fields.map(k=>$(k).value)))}catch{}
@@ -79,9 +98,9 @@ try{const values=JSON.parse(sessionStorage.getItem('atlas.guideFields'));if(Arra
 $('starter').oninput=persistDraft;
 $('fill').onclick=()=>{
  if(fields.some(k=>$(k).value.trim())&&!confirm(t('要用示例替换当前草稿吗？','Replace this draft with the example?')))return;
- $('name').value=t('视觉线索与推理分割','Visual cues in reasoning segmentation');
- $('idea').value=t('替换空间线索是否降低目标选对率？在目标选对的样本上，掩码边界质量会改变吗？','Does replacing spatial cues reduce object selection accuracy? Do mask boundaries change when object choice is correct?');
- $('control').value=t('同一批图片、相同模型和计算预算。比较正确、错配和移除线索三组，按样本配对分析，并报告每组分母。','Match images, model and compute. Compare correct, shuffled and missing cues with paired examples. Report the denominator for each condition.');
+ $('name').value=t('多智能体讨论与独立投票','Agent debate vs. independent voting');
+ $('idea').value=t('固定总 token 预算，交换同伴意见能否比三次独立投票更准确？哪些题会被同伴带偏？','Does peer feedback outperform voting on three independent attempts under the same token cap? Which answers get worse?');
+ $('control').value=t('固定模型、题集、初稿和总 token 上限。比较直接投票、自我复查、同伴讨论。记录准确率、用量、延迟、纠错与带偏。','Match the model, questions, drafts and total token cap. Compare direct voting, private revision and peer feedback. Record accuracy, tokens, latency, corrections and regressions.');
  persistDraft()
 };
 $('starter').onsubmit=e=>{
@@ -89,7 +108,7 @@ $('starter').onsubmit=e=>{
  const title=$('name').value.trim();if(!title){$('name').focus();return}
  const plan=[$('idea').value.trim(),$('control').value.trim()].filter(Boolean).join('\n\n');
  try{
-  sessionStorage.setItem('atlas.starter',JSON.stringify({title,plan}));
+  sessionStorage.setItem('atlas.starter',JSON.stringify({title,plan,stages:[$('idea').value.trim(),'','',$('control').value.trim(),'','']}));
   sessionStorage.removeItem('atlas.guideFields');
   location.assign(app('#tab=projects&new=1&draft=1'))
  }catch{

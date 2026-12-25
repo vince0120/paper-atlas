@@ -1,0 +1,86 @@
+.pp-open > span, .pp-label small, .pp-jump span {
+  font: 600 11px/1.3 ui-monospace, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+.pp-open > span {
+  padding: 2px 5px;
+  border-radius: 5px;
+  background: color-mix(in srgb, currentColor 9%, transparent);
+}
+.pp-editor {
+  --pp-edge: color-mix(in srgb, currentColor 16%, transparent);
+  --pp-tint: color-mix(in srgb, currentColor 4%, transparent);
+  --pp-accent: #ee633d;
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+}
+.pp-tools, .pp-label, .pp-ref {display: flex; align-items: center; gap: 10px}
+.pp-tools {flex-wrap: wrap}
+.pp-tools > div {flex: 1 1 200px; min-width: 0}
+.pp-tools strong {font-size: 16px}
+.pp-tools small, .pp-ref small, .pp-empty {display: block; font-size: 12px; opacity: .75}
+.pp-jump {display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; margin-top: 18px}
+.pp-jump button {
+  color: inherit;
+  font-weight: 600;
+  line-height: 1.4;
+  font-family: inherit;
+  font-size: 12px;
+  text-align: left;
+  align-content: start;
+  border: 1px solid var(--pp-edge);
+  border-radius: 8px;
+  background: var(--pp-tint);
+  padding: 9px 10px;
+  cursor: pointer;
+  min-width: 0;
+  white-space: normal;
+}
+.pp-jump span {display: block; opacity: .65; margin-bottom: 4px}
+.pp-jump .pp-filled span {opacity: 1}
+.pp-jump .pp-filled span::after {content: " ✓"; color: var(--pp-accent)}
+.pp-jump button:hover, .pp-jump button:focus-visible {border-color: var(--pp-accent)}
+.pp-editor .pp-part {display: block; scroll-margin-top: 76px; padding: 24px 0 20px; margin: 0}
+.pp-part + .pp-part {border-top: 1px solid var(--pp-edge)}
+.pp-label {justify-content: space-between}
+.pp-label label {font-size: 17px; font-weight: 700; cursor: text}
+.pp-label label span {font: 700 13px/1.4 ui-monospace, Consolas, monospace; margin-right: 10px; color: var(--pp-accent)}
+.pp-label small {opacity: .65}
+.pp-hint {font-size: 13px; opacity: .8; margin: 4px 0 10px}
+.pp-editor textarea {
+  display: block;
+  width: 100%;
+  min-height: 120px;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  margin: 0 0 8px;
+  color: inherit;
+  background: var(--pp-tint);
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.75;
+  resize: vertical;
+  border: 1px solid var(--pp-edge);
+  border-radius: 9px;
+}
+.pp-editor textarea:focus {outline: 2px solid color-mix(in srgb, var(--pp-accent) 20%, transparent); border-color: var(--pp-accent)}
+.pp-refs {font-size: 13px}
+.pp-refs summary {cursor: pointer; font-weight: 600; padding: 4px 0}
+.pp-ref {padding: 12px 0; align-items: flex-start; border-top: 1px solid var(--pp-edge)}
+.pp-ref > div {min-width: 0; flex: 1}
+.pp-ref img {display: block; object-fit: contain; width: clamp(84px, 16vw, 170px); height: 102px; border-radius: 6px; background: white}
+.pp-ref > div a {font-weight: 600; color: inherit; text-underline-offset: 3px}
+.pp-ref > div a:hover {text-decoration: underline}
+.pp-memo {margin-top: 4px; opacity: .8; white-space: pre-wrap}
+@media (max-width: 740px) {
+  .pp-jump {grid-template-columns: repeat(3, minmax(0, 1fr))}
+  .pp-editor textarea {font-size: 16px}
+  .pp-tools > div {flex-basis: 100%}
+  .pp-tools .btn {flex: auto}
+}
+@media (max-width: 460px) {
+  .pp-jump button {padding: 7px}
+  .pp-ref {flex-wrap: wrap}
+  .pp-ref > div {flex-basis: 100%}
+  .pp-ref img {width: min(100%, 220px); height: auto; max-height: 155px}
+}

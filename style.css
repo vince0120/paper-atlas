@@ -248,3 +248,8 @@ html[lang=en] #intro{word-break:normal;line-height:1.55}
 @media(max-width:610px){.top .tools #sync{display:none}.top .repoLink span{display:none}.top .repoLink{padding:0 5px;min-height:25px}.top .startLink{font-size:11px;padding:0 4px}.top .tools .icon{width:26px}.top .brand{font-size:18px}.top .brand img{width:40px}}
 @media(max-width:370px){.top .repoLink{display:none}.top .brand{font-size:17px;gap:2px}.top .brand img{width:33px}}
 
+
+#brandName{font-weight:800;letter-spacing:.06em}html[lang=en] #brandName{font-size:19px;letter-spacing:-.04em}
+@media(max-width:1070px){html[lang=en] #brandName{font-size:16px}}
+@media(max-width:860px){html[lang=en] #brandName{font-size:14px}}
+@media(max-width:420px){html[lang=en] #brandName{font-size:15px}}

@@ -16,7 +16,7 @@ def collect(v,year):
  name=str(year)+' IEEE International Conference on Multimedia and Expo (ICME)' if v=='ICME' else 'Proceedings of the '+('33rd' if year==2025 else '34th')+' ACM International Conference on Multimedia'
  out=Path('work')/f'{v}{year}.json';docs={}
  with requests.Session() as s:
-  s.headers['User-Agent']='PaperAtlas/1.0 (offline conference literature index)'
+  s.headers['User-Agent']='VZResearchStudio/1.1 (offline conference literature index)'
   params={'filter':'container-title:'+name,'rows':1000,'select':'DOI,title,author,container-title,abstract','cursor':'*'}
   for _ in range(8):
    j=fetch(s,params)
