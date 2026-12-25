@@ -1,0 +1,122 @@
+[
+  {
+    "title": "SLGN: Spatiotemporal Language-Guided Graph Network for Referring Video Segmentation",
+    "idea": "SLGN builds a graph of temporal, semantic, and spatial relations among video objects, then links candidate objects to individual words in a second graph.",
+    "direction": "Use changing relationships between objects to distinguish visually similar candidates in the same scene.",
+    "control": "Share the visual backbone, toggle the spatiotemporal and object–word graphs independently, and measure identity switches and segmentation quality in scenes with one or several same-category targets."
+  },
+  {
+    "title": "SAM2-Cap: Segment Anything 2 with using Parts and Object Spatial Hierarchical Relationships for Image Segmentation",
+    "idea": "SAM2-Cap adds a capsule autoencoder to the SAM2 backbone to learn spatial relationships between parts and whole objects, reducing reliance on manual prompts.",
+    "direction": "Use structural priors to segment complex shapes with few or no prompts.",
+    "control": "Match backbone and decoder capacity, then compare standard and capsule autoencoders on boundary quality and mask fragmentation as the number of prompt points decreases."
+  },
+  {
+    "title": "History Tracker: Retrieving Historical Image Embeddings for Efficient Fine-Grained Reasoning in Vision-Language Models",
+    "idea": "History Tracker retrieves and compresses shallow, intermediate, deep, and global visual features into a small set of tokens that supply fine detail to the text decoder.",
+    "direction": "Improve discrimination between closely matched image descriptions with few trainable parameters.",
+    "control": "Match trainable parameter and output token counts, compare final-layer readout, uniform layer sampling, and grouped compression, and evaluate near-duplicate caption ranking and general question answering."
+  },
+  {
+    "title": "Enhancing Multimodal Chain-of-Thought Reasoning with Tree-Searched Self-Training",
+    "idea": "Tree-Searched Self-Training generates reasoning branches step by step, selects promising paths using value estimates, and trains the model on its own best trajectories.",
+    "direction": "Expand limited multimodal annotations into training data that supervise intermediate reasoning.",
+    "control": "Match the total tokens generated and examples retained, then compare single-path sampling, random multipath sampling, and value-guided search on accuracy and consistency across repeated answers."
+  },
+  {
+    "title": "Towards Robust Visual Question Answering via Causal Intervention and Contrastive Learning",
+    "idea": "The method uses causal interventions to reduce shortcuts arising from single-modality dependence and spurious correlations, extending VQA debiasing beyond language priors.",
+    "direction": "Test whether models still use both the image and the question when answer distributions shift between training and evaluation.",
+    "control": "Control question type and answer frequency, independently replace images and paraphrase questions, and compare language-only debiasing with broader interventions under distribution shift."
+  },
+  {
+    "title": "Instruction-Aligned Visual Attention for Mitigating Hallucinations in Large Vision-Language Models",
+    "idea": "IAVA identifies irrelevant visual tokens from attention changes across two instructions, then contrasts predictions from the full image with those from irrelevant tokens to suppress hallucinations.",
+    "direction": "Use instruction changes to identify evidence that supports the current answer and limit false object associations from the background.",
+    "control": "Fix contrastive decoding strength and construct the negative branch using attention shifts, low attention, or random selection, measuring hallucination rates and recall of real objects."
+  },
+  {
+    "title": "Self-ReS: Self-Reflection in Large Vision-Language Models for Long Video Understanding",
+    "idea": "Self-ReS derives reflection tokens from the model’s sparse attention maps and uses the question to reselect relevant video segments in space and time.",
+    "direction": "Allocate a limited viewing budget according to the question when events are unevenly distributed across a long video.",
+    "control": "Match visual token counts and compare uniform sampling with resampling guided by the actual or a mismatched question, reporting retrieval rates and latency by event duration."
+  },
+  {
+    "title": "Localizing Step-by-Step: Multimodal Long Video Temporal Grounding with LLM",
+    "idea": "StepVTG converts visual observations, speech, and task descriptions into prompts, filters noise using global and local context, and constrains predictions to valid time intervals.",
+    "direction": "Separate contextual filtering from boundary refinement to identify when speech can supplement visual evidence in long videos.",
+    "control": "Fix input length and compare direct timestamp prediction, stepwise localization, and stepwise localization with speech, measuring temporal IoU and the fraction of unparseable outputs."
+  },
+  {
+    "title": "Spatial 3D-LLM : Exploring Spatial Awareness in 3D Vision-Language Models",
+    "idea": "Spatial 3D-LLM progressively captures spatial relationships as its receptive field expands and supplies location-enriched scene embeddings to the language model as visual prompts.",
+    "direction": "Use distance measurement and layout editing to test spatial understanding beyond individual object recognition.",
+    "control": "Fix the number of visual prompts and compare whole-scene compression, independent object encoding, and progressive receptive-field expansion on distance error and layout editing accuracy."
+  },
+  {
+    "title": "Multi-Grained Alignment for Visual Grounding",
+    "idea": "The method aligns text with both candidate regions and local image patches so that global referential cues and fine foreground details jointly guide localization.",
+    "direction": "Determine whether local detail helps distinguish candidates with similar global semantics.",
+    "control": "Share encoders and training data, compare region-level, patch-level, and joint alignment, and report localization accuracy by background clutter."
+  },
+  {
+    "title": "ViThinker: Active Vision-Language Reasoning via Dynamic Perceptual Querying",
+    "idea": "ViThinker distills frozen visual experts into the model, then applies a sparsity penalty so query tokens trigger the synthesis of visual features only when needed.",
+    "direction": "Let the model decide when reasoning requires additional visual information without calling external experts at inference.",
+    "control": "Match expert supervision and total query budgets, compare periodic, random, and learned triggering, and plot spatial reasoning accuracy against query count."
+  },
+  {
+    "title": "Robust Visual Reasoning via Corrective Drawing and Anchor Guided Reinforcement",
+    "idea": "The model cycles through thinking, drawing, observing, and correcting, using successful trajectories as anchors to reward useful visual actions even when a solution fails.",
+    "direction": "Reduce reward sparsity in interactive visual reasoning by recognizing productive intermediate actions in incorrect solutions.",
+    "control": "Keep drawing tools and interaction counts fixed, toggle drawing correction and trajectory guidance independently, and measure tool failures, error recovery, and final accuracy."
+  },
+  {
+    "title": "Benchmarking and Improving Abstract Visual Reasoning via Multimodal Self-Refinement",
+    "idea": "A language model, image generator, and multimodal evaluator iteratively revise prompts and inspect generated images for abstract concepts spanning six domains.",
+    "direction": "Extend image generation evaluation to metaphors and cultural concepts and compare human and model interpretations of abstract imagery.",
+    "control": "Give each concept the same number of generations and compare independent resampling with feedback-driven revision using blinded concept identification in cartoon and minimalist styles."
+  },
+  {
+    "title": "Self-Corrective Reinforcement Fine-Tuning for Visual-spatial Reasoning",
+    "idea": "SC-RFT scores visual-spatial reasoning trajectories and adds self-correction guidance only to low-reward paths so that the model can revisit problematic steps.",
+    "direction": "Teach models to identify and repair their own spatial reasoning errors under a limited sampling budget.",
+    "control": "Match total generation length and compare no correction, random trajectory correction, and low-reward trajectory correction on wrong-to-right and right-to-wrong changes and accuracy in unseen scenes."
+  },
+  {
+    "title": "From Extractor to Perceiver: Text-Aware Adapter in CLIP for Zero-Shot Referring Image Segmentation",
+    "idea": "Two training-free adapters inside CLIP’s frozen image encoder use SAM masks for local alignment and preserve robust global scene context.",
+    "direction": "Use text to guide visual feature extraction early enough to improve both local precision and global stability in zero-shot referring segmentation.",
+    "control": "Fix SAM proposals, toggle the local and global adapters independently, and track target selection accuracy and boundary F1 as image quality deteriorates."
+  },
+  {
+    "title": "Camera-Aware Cross-View Alignment for Referring 3D Gaussian Splatting Segmentation",
+    "idea": "CaRF conditions interactions between text and 3D Gaussians on camera geometry and aligns each Gaussian’s grounding scores across calibrated views during training.",
+    "direction": "Keep segmentation of a text-specified 3D target consistent as the camera viewpoint changes.",
+    "control": "Fix views and pseudo-labels, then compare single-view supervision, added camera conditioning, and further cross-view alignment on mask IoU and score discrepancies by viewpoint separation."
+  },
+  {
+    "title": "Debias-VG: Mitigating Visual Saliency and Correlation Biases for Robust Visual Grounding",
+    "idea": "Debias-VG uses a multiview information bottleneck to suppress salient distractors and an information-minimization intervention to mitigate spurious correlations during multimodal fusion.",
+    "direction": "Distinguish localization errors caused by visual salience from errors driven by learned co-occurrence patterns.",
+    "control": "Independently increase distractor salience and replace correlated backgrounds, toggle both debiasing modules, and compare target selection errors for identical instructions."
+  },
+  {
+    "title": "DSVG: A Dual-Stream Framework for Multi-Task Visual Grounding with Decoupled Multimodal Alignment and Visual Perception",
+    "idea": "DSVG uses prompt modulation and noun masking to learn semantic alignment in one stream, guides a second stream to retain visual detail, and fuses both for localization.",
+    "direction": "Preserve fine appearance cues that strong image–text alignment may suppress when distinguishing same-category candidates.",
+    "control": "Match parameter counts and compare a shared encoder, independent streams, and semantically guided streams, reporting localization accuracy by whether the query requires fine-grained attributes."
+  },
+  {
+    "title": "TokTic: Alleviating Multimodal Hallucinations via Token-Intervention Decoding",
+    "idea": "TokTic prunes irrelevant visual and textual tokens during decoding and substitutes nearby embeddings for generated object tokens to reduce hallucinations driven by object co-occurrence.",
+    "direction": "Test whether naming one real object prompts the model to invent a commonly associated object.",
+    "control": "Use images containing only one member of a common object pair, vary pruning and replacement independently, and measure false reports of the absent object and recall of the visible one."
+  },
+  {
+    "title": "TrioCL: Structured Alignment of Geometry and Language for 3D Object Grounding via Progressive Curriculum Framework",
+    "idea": "TrioCL progresses from ground-truth semantic features to raw point clouds and from attribute descriptions to relational queries, adjusting loss weights to data complexity.",
+    "direction": "Study how the order of geometry and language training affects the ability to interpret complex spatial relations.",
+    "control": "Match training examples and update counts, compare mixed, forward, and reversed curricula, and measure convergence and grounding accuracy on attribute and multirelation queries separately."
+  }
+]

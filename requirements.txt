@@ -1,0 +1,5 @@
+duckdb>=1.4.3,<3
+requests>=2.32,<3
+Pillow>=11,<14
+numpy>=1.26,<3
+PyMuPDF>=1.25,<2

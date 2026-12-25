@@ -1,0 +1,242 @@
+[
+  {
+    "title": "SegCompass: Exploring Interpretable Alignment with Sparse Autoencoders for Enhanced Reasoning Segmentation",
+    "idea": "用稀疏自编码器把推理文本和图像词元映射到共享概念空间，再将选出的概念转为多张空间热图引导掩码预测。",
+    "direction": "让推理分割中的语言概念、视觉位置与最终掩码之间的对应关系可以逐项检查。",
+    "control": "冻结分割头，分别抑制高响应概念、同数量随机概念和无关概念，比较目标区域热图变化与掩码 IoU 降幅。"
+  },
+  {
+    "title": "PixDLM: A Dual-Path Multimodal Language Model for UAV Reasoning Segmentation",
+    "idea": "在一万张高分辨率无人机图像上，把推理分割划分为空间、属性和场景三类问题，并以双路径像素级模型建立基线。",
+    "direction": "检验航拍视角和极端目标尺度如何改变不同类型的指代推理难度。",
+    "control": "对同一批图像设置不同下采样倍率，按推理类型与目标像素面积交叉分组，分别统计目标识别率和掩码 IoU。"
+  },
+  {
+    "title": "Reinforcing Video Object Segmentation to Think before it Segments",
+    "idea": "先用结构化推理链连接视频语义与单帧定位，再以空间对齐和时间一致性联合奖励优化关键帧选择及分割。",
+    "direction": "探索视频分割模型能否先推断关键时刻，再沿时间轴稳定锁定被指代的目标。",
+    "control": "交叉开关结构化推理初始化与时间一致性奖励，分别测关键帧定位、单帧边界质量和跨帧身份切换率。"
+  },
+  {
+    "title": "APPO: Attention-guided Perception Policy Optimization for Video Reasoning",
+    "idea": "把不同候选回答中主要关注同一关键帧的词元分组，为这些感知词元提供细粒度的强化学习奖励。",
+    "direction": "在缺少逐帧精细标注时，利用候选答案之间的注意力对应关系改善视频细节感知。",
+    "control": "保持回答采样数与总奖励规模一致，比较序列奖励、按真实关注帧分组及随机分组，分细节题与推理题报告正确率。"
+  },
+  {
+    "title": "EgoProx: Evaluating MLLMs on Egocentric 3D Proximity Reasoning Across a Cognitive Hierarchy",
+    "idea": "围绕第一人称视角下身体与物体的远近关系，按意图、探索、利用和连续动作四个层次设计问题。",
+    "direction": "追踪多模态模型从感知空间距离到利用距离安排动作的能力落差。",
+    "control": "在相同场景上配对单步远近题与多步行动题，加入真值距离提示，检验误差源自距离估计还是动作推演。"
+  },
+  {
+    "title": "Unifying Perception and Action: A Hybrid-Modality Pipeline with Implicit Visual Chain-of-Thought for Robotic Action Generation",
+    "idea": "让一组自回归生成的离散隐词元同时解码为未来画面和机器人动作，使视觉动态直接参与动作规划。",
+    "direction": "用共享的未来状态表示连接视觉预测与运动控制，减少两项训练任务之间的冲突。",
+    "control": "固定骨干、示范数据与总参数量，对比纯动作预测、独立双分支和共享隐词元，统计动作成功率与未来帧预测误差。"
+  },
+  {
+    "title": "ActiveVLA: Injecting Active Perception into Vision-Language-Action Models for Precise 3D Robotic Manipulation",
+    "idea": "先从多视图投影定位关键三维区域，再选择遮挡少且互补的视角，放大区域细节供机器人执行精细操作。",
+    "direction": "让机器人根据当前任务决定下一步观察位置和分辨率。",
+    "control": "统一视角数量和视觉词元预算，比较固定视角、主动选视角与主动选视角加局部放大，按遮挡率报告成功率。"
+  },
+  {
+    "title": "ZOO-Prune: Training-Free Token Pruning via Zeroth-Order Gradient Estimation in Vision-Language Models",
+    "idea": "在轻量投影层施加微小随机扰动，根据输出变化估计各视觉词元的敏感度，据此保留影响较大的词元。",
+    "direction": "无需反向传播或额外训练，以对输入扰动的响应衡量哪些视觉信息值得保留。",
+    "control": "固定保留比例，对比注意力排序、特征多样性和扰动敏感度排序，在细节问答上同时测准确率与包含筛选成本的端到端延迟。"
+  },
+  {
+    "title": "OpenVision 2: A Family of Generative Pretrained Visual Encoders for Multimodal Learning",
+    "idea": "移除独立文本编码器与对比损失，仅用图像描述生成目标预训练视觉编码器。",
+    "direction": "研究纯生成式训练能否用更低的显存和时间成本获得可迁移的视觉表征。",
+    "control": "固定图文数据和视觉骨干，分别按相同样本数与相同 GPU 时长比较纯生成和生成加对比训练，再接入同一语言模型评测。"
+  },
+  {
+    "title": "Re-Align: Structured Reasoning-guided Alignment for In-Context Image Generation and Editing",
+    "idea": "将生成目标的语义描述与多张参考图的对应关系分别写入结构化推理链，再按推理文本与生成图像的一致程度优化模型。",
+    "direction": "减少多参考图生成和编辑中模型理解正确却把属性放错对象的情况。",
+    "control": "固定参考图与提示词，比较自由推理、结构化推理及结构化推理加一致性奖励，分别统计语义遗漏和引用错配。"
+  },
+  {
+    "title": "Molmo2: Open Weights and Data for Vision-Language Models with Video Understanding and Grounding",
+    "idea": "把多图理解、视频问答、点定位和像素跟踪纳入同一开放训练方案，并以视觉双向注意力和词元权重调节联合学习。",
+    "direction": "让视频语言模型给出答案时也能指出画面中的依据，并跟踪目标随时间的变化。",
+    "control": "固定总训练样本数，逐步用点定位与跟踪样本替换普通问答样本，观察视频问答、计数与定位能力如何共同变化。"
+  },
+  {
+    "title": "Spatial-Aware VLA Pretraining through Visual-Physical Alignment from Human Videos",
+    "idea": "从人类示范视频提取三维视觉和动作标注，在学习机器人策略前先对齐二维语义特征与三维物理信息。",
+    "direction": "用大规模人类视频补充机器人示范中稀缺的空间监督，改善视角变化下的动作定位。",
+    "control": "保持视频数量与下游示范一致，比较仅二维预训练、加入三维视觉和再加入三维动作监督，测未见视角下的操作成功率。"
+  },
+  {
+    "title": "AgentDet: A Shared-Blackboard Multi-Agent Framework for Zero-/Few-Shot Object Detection",
+    "idea": "让搜索、定位、整理和判定四个角色通过共享记录协作检测目标，仅训练负责最终判断的视觉编码器和检测头。",
+    "direction": "用可复用的候选与类别知识减少新类目标检测对额外参数更新和标注的依赖。",
+    "control": "在同一小样本划分下，比较共享记录、各角色独立记录及单模型重复判断，匹配调用次数并测新旧类检测精度。"
+  },
+  {
+    "title": "RMIR: A Benchmark Dataset for Reasoning-Intensive Multimodal Image Retrieval",
+    "idea": "设计同时包含图像和文字的查询，让检索系统必须推断物体功能、时间关系或因果联系才能找到目标图片。",
+    "direction": "把检索评测从外观相似性扩展到需要推断隐含关系的图文查询。",
+    "control": "对每个推理查询另写直接描述目标的版本，在同一图库中比较两种查询的召回率差距，并分三种关系报告。"
+  },
+  {
+    "title": "JarvisEvo: Towards a Self-Evolving Photo Editing Agent with Synergistic Editor-Evaluator Optimization",
+    "idea": "让照片编辑器在图文交错的推理过程中反复调用工具和检查结果，并同步优化编辑与评估策略。",
+    "direction": "减少自动修图时误改未指定内容和迎合固定打分器的现象。",
+    "control": "锁定工具及调用预算，对比固定评估器与共同更新的评估器，再用独立盲评和未编辑区域像素差检验是否真正改善。"
+  },
+  {
+    "title": "Beyond Multiple Choice: Verifiable OpenQA for Robust Vision-Language RFT",
+    "idea": "按答案类型将多选题重写成仍可自动验证的开放题，减少模型在强化微调时利用选项猜测答案的机会。",
+    "direction": "分离视觉语言模型靠选项提示获得的分数与独立生成答案的能力。",
+    "control": "在相同题目上训练选择题组和开放题组，再以原选项、打乱选项和无选项三种形式交叉评测。"
+  },
+  {
+    "title": "SAGE: Training Smart Any-Horizon Agents for Long Video Reasoning with Reinforcement Learning",
+    "idea": "用合成数据与强化学习训练调度模型，使其能为简单视频一次作答，为长视频按需多轮浏览和推理。",
+    "direction": "让视频模型依据问题难度和证据分布调整观察轮数与计算开销。",
+    "control": "固定平均解码帧数，比较单轮均匀采样、固定轮数浏览和自适应浏览，按视频时长报告正确率与延迟。"
+  },
+  {
+    "title": "Self-Corrected Image Generation with Explainable Latent Rewards",
+    "idea": "训练轻量修正器，将多模态模型给出的结构化图像评价转为可微的隐空间更新，在生成过程中修正语义和空间错误。",
+    "direction": "把图像生成后的错误诊断变成下一步可以执行的局部修正信号。",
+    "control": "保持初始噪声与模型调用次数相同，比较重新生成、单分数引导和结构化反馈引导，记录关系修复率与无关区域变化。"
+  },
+  {
+    "title": "HERBench: A Benchmark for Multi-Evidence Integration in Video Question Answering",
+    "idea": "要求每道视频问答题至少依赖三个互不重叠的片段，并用答对所需的最小帧集合衡量整合证据的难度。",
+    "direction": "分别诊断长视频模型漏找关键帧和找到证据后仍无法整合的错误。",
+    "control": "给同一问题分别提供模型选帧、全部真值证据帧和缺一条线索的证据帧，比较三组正确率与错误类型。"
+  },
+  {
+    "title": "ZoomEarth: Active Perception for Ultra-High-Resolution Geospatial Vision-Language Tasks",
+    "idea": "用区域级奖励训练模型在超高分辨率遥感图上自主裁剪和放大，按问题需要重访信息密集的位置。",
+    "direction": "让有限的视觉计算预算优先用于对当前遥感任务有用的细节。",
+    "control": "固定输入总像素量，比较均匀切块、随机放大与主动放大，按全局、区域和小目标问题统计正确率及裁剪命中率。"
+  },
+  {
+    "title": "HyperSeg: Hybrid Segmentation Assistant with Fine-grained Visual Perceiver",
+    "idea": "将混合实体识别、细粒度视觉感知与时序适配器接入同一视觉语言模型，统一处理图像与视频中的常规分割和推理分割。",
+    "direction": "探索如何让通用分割模型兼顾复杂指令理解、精细边界定位和跨帧一致性。",
+    "control": "冻结语言骨干，分别去掉实体识别、细粒度感知和时间适配器，在推理图像与视频分割上对照语义误选和边界误差。"
+  },
+  {
+    "title": "TSAM: Temporal SAM Augmented with Multimodal Prompts for Referring Audio-Visual Segmentation",
+    "idea": "给 SAM 图像编码器增加时序分支，并从音频、画面与文本共同生成稀疏和稠密提示，定位动态场景中的被指代对象。",
+    "direction": "让视频分割模型借助声音和时间线索区分画面中外观相似的发声目标。",
+    "control": "固定视频和文字，依次输入原音轨、静音和时间错位音轨，按同类目标数比较掩码质量及对象误选率。"
+  },
+  {
+    "title": "Feat2GS: Probing Visual Foundation Models with Gaussian Splatting",
+    "idea": "从无相机位姿标注的图像特征中读出三维高斯的几何和纹理参数，用新视角合成分别检验两类表征。",
+    "direction": "在缺少三维真值的情况下，比较不同二维视觉基础模型保留的空间与外观信息。",
+    "control": "固定读出头与训练图像，分别替换几何分支和纹理分支的输入特征，在相同新视角下比较结构误差与外观保真度。"
+  },
+  {
+    "title": "Prompt-CAM: Making Vision Transformers Interpretable for Fine-Grained Analysis",
+    "idea": "为每个细粒度类别学习独立提示，让该类别提示对应的多头注意力图显示区分近似物种或型号的局部特征。",
+    "direction": "把分类解释精细到能够区分相似类别的具体部位。",
+    "control": "在同一冻结骨干上对照类别提示图和梯度热图，遮挡等面积的高响应区域，测正确类别相对近邻类别的置信度降幅。"
+  },
+  {
+    "title": "Scaling up Image Segmentation across Data and Tasks",
+    "idea": "通过交叉注意力动态融合不同类型的分割查询，并用合成掩码和描述共同扩大像素级及开放词表训练数据。",
+    "direction": "研究扩大样本量和扩大任务种类分别能为开放场景分割带来多少泛化收益。",
+    "control": "按相同训练步数设置单任务增量、多任务等量和多任务增量三组，再比较静态拼接与动态查询融合在未见类别上的表现。"
+  },
+  {
+    "title": "Lifting the Veil on Visual Information Flow in MLLMs: Unlocking Pathways to Faster Inference",
+    "idea": "依据浅层图文交互与深层视觉内部聚合的差异，在不同层动态裁去冗余图像词元。",
+    "direction": "通过定位视觉信息进入语言表征的时机，确定什么时候压缩图像对答案影响最小。",
+    "control": "匹配总计算量，比较入口一次裁剪、逐层等比裁剪与依据信息流分层裁剪，测文字识别和空间问答的准确率。"
+  },
+  {
+    "title": "GENMANIP: LLM-driven Simulation for Generalizable Instruction-Following Manipulation",
+    "idea": "由语言模型生成面向操作任务的场景图，结合三维物体资产构建多样桌面场景，在同一仿真环境比较不同机器人策略。",
+    "direction": "系统拆分物体、布局与指令变化对机器人操作泛化的影响。",
+    "control": "保持目标动作不变，分别替换物体外观、改变布局和改写指令，在相同初始状态下比较模块化与端到端策略。"
+  },
+  {
+    "title": "Tracktention: Leveraging Point Tracking to Attend Videos Faster and Better",
+    "idea": "沿跨帧跟踪得到的对应点轨迹计算时间注意力，让移动物体的特征在不同帧之间保持对齐。",
+    "direction": "使视频模型能在物体大幅移动时持续聚合同一位置的历史信息。",
+    "control": "统一注意力采样点数，比较固定坐标、真实轨迹及打乱轨迹，按运动幅度统计跨帧预测抖动与计算耗时。"
+  },
+  {
+    "title": "GREAT: Geometry-Intention Collaborative Inference for Open-Vocabulary 3D Object Affordance Grounding",
+    "idea": "结合物体稳定的几何属性与对潜在交互场景的类比推理，定位三维物体上允许执行指定动作的区域。",
+    "direction": "用几何与操作意图的共同约束把功能区域定位推广到未见物体和新指令。",
+    "control": "对同一物体更换动作指令，再对同一动作更换物体，比较仅几何、仅意图和联合推理的区域命中率。"
+  },
+  {
+    "title": "Document Haystacks:  Vision-Language Reasoning Over Piles of 1000+ Documents",
+    "idea": "让多个各有所长的视觉编码器协同检索上千份图像文档，再用问题与文档相关性模块筛选供问答模型阅读的证据。",
+    "direction": "分离海量文档中的视觉检索难度与找到相关文档后的理解难度。",
+    "control": "固定问题和正确文档，逐级增加相似干扰页，对比单编码器、多编码器及直接提供正确页，分别记录首位召回和答案正确率。"
+  },
+  {
+    "title": "DGSeg: Dynamic Gating of Semantic-Spatial Guided Predictions for Reasoning Segmentation",
+    "idea": "用语义和空间线索分别生成掩码，再以两个分支的相对质量监督轻量门控模块，融合各自可靠的区域。",
+    "direction": "把提示冲突定位到具体区域，减少一条错误线索对整张分割结果的影响。",
+    "control": "分别扰动语义描述和定位框，对比联合提示、分支平均与动态门控，在冲突区域测 IoU 及门控权重变化。"
+  },
+  {
+    "title": "STAC: Selective Spatiotemporal Aggregation and Compression for Video Reasoning Segmentation",
+    "idea": "用状态空间模型先沿空间双向扫描、沿时间因果扫描，再依据递归状态中的冗余度分层压缩视频词元。",
+    "direction": "使长视频分割模型在决定丢弃哪些细节前，先以较低开销了解跨帧变化。",
+    "control": "匹配压缩率，比较编码后立即压缩、时序扫描后压缩和随机压缩，按视频时长与目标运动幅度统计掩码质量和延迟。"
+  },
+  {
+    "title": "ProLaViT: Learning Progressive Latent Visual Thoughts in Structured Latent Space",
+    "idea": "用模型自身的视觉编码器监督隐状态，为空间问题安排从全局到局部的路径，为逻辑问题引入反事实核验。",
+    "direction": "让隐式视觉推理的组织方式随任务变化，并避免不同步骤退化成相近表示。",
+    "control": "统一隐状态数量，在空间题与逻辑题上交换两种推理路径，另设无多样性损失组，比较正确率和步间特征相似度。"
+  },
+  {
+    "title": "Latent Visual Diffusion Reasoning with Monte Carlo Tree Search",
+    "idea": "用动作关键点引导蒙特卡洛树搜索，在扩散隐空间寻找能够说明技能评分依据的视觉推理序列。",
+    "direction": "让动作质量评估能够展示哪些动作片段和身体部位影响了最终评分。",
+    "control": "匹配搜索节点数，对比真实关键点、随机关键点与无引导搜索，遮挡高贡献片段并测评分变化及其与人工评分的相关性。"
+  },
+  {
+    "title": "LaViT: Aligning Latent Visual Thoughts for Multi-modal Reasoning",
+    "idea": "让学生在生成答案前先自回归重建教师的视觉语义与注意力轨迹，并逐步调整感知门控以减少语言捷径。",
+    "direction": "诊断师生答案一致时是否也在使用相同图像证据，并把视觉关注过程纳入蒸馏。",
+    "control": "固定师生模型与训练样本，对比仅蒸馏文本、加视觉语义和再加轨迹监督，测试关键区域遮挡后的答案变化与师生一致性。"
+  },
+  {
+    "title": "GEAR-Seg: A Grounded Explainable Agent for Reasoning Segmentation and Data Engine",
+    "idea": "先生成类别无关的候选掩码，再将区域属性写成文字供语言模型推断目标，并把该流程用于自动生成问答与掩码配对数据。",
+    "direction": "让推理分割的候选生成、属性理解和逻辑筛选可以分别检查和复用。",
+    "control": "固定候选掩码集合，比较类别名、完整属性描述与属性打乱三组，再提供真值候选以测量候选召回对结果的限制。"
+  },
+  {
+    "title": "Contrastive-Guided Self-Supervised Latent Visual Reasoning for Hallucination Mitigation",
+    "idea": "通过视觉对比自动发现关键区域，再用强化学习使生成的视觉隐词元与这些区域对齐，减少对辅助图标注的依赖。",
+    "direction": "研究自监督提取的局部证据能否抑制模型凭语言先验虚构图像内容。",
+    "control": "锁定训练题目、奖励规模及隐词元数，比较真实对比区域、等面积随机区域和跨图错配区域，报告幻觉率及正常问答准确率。"
+  },
+  {
+    "title": "Exploring Efficient Reasoning Segmentation with Small Language Models",
+    "idea": "让小语言模型用寄存器词元汇集受文本条件约束的空间特征，再将其写回视觉序列，并让推理和分割共享视觉编码器。",
+    "direction": "在小模型中用更有效的空间信息传递弥补语言容量受限，降低像素级推理的部署成本。",
+    "control": "交叉开关寄存器词元和视觉编码器共享，固定解码头与训练数据，同时测分割 IoU、峰值显存和单图延迟。"
+  },
+  {
+    "title": "LatentPilot: Scene-Aware Vision-and-Language Navigation by Dreaming Ahead with Latent Visual Reasoning",
+    "idea": "训练时利用真实后续观测学习动作引起的视觉变化，执行时跨步传递视觉隐状态，预测转向或移动后可能看到的场景。",
+    "direction": "把导航策略从回顾历史扩展到预测动作后果，同时保持部署时只访问当前及过去的观测。",
+    "control": "训练时比较真实后续帧、轨迹内打乱的后续帧与无未来监督，测试时统一隐藏未来帧，分别统计转弯决策与全程导航成功率。"
+  },
+  {
+    "title": "Where to Look Matters: Learning Influential Views for VLM-based 3D Visual Grounding",
+    "idea": "根据推理模型反馈训练轻量视角选择器，为每个候选物体挑出最能区分当前指代的观察角度，再由冻结模型比较候选。",
+    "direction": "在三维定位中区分看得最清楚的视角和最能排除相似干扰物的视角。",
+    "control": "固定每个候选可用视角数，对比最大可见面积、随机选取和问题条件选取，在同类多实例场景测定位准确率。"
+  }
+]

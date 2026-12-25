@@ -1,0 +1,284 @@
+[
+  {
+    "title": "DepLatent: Visual Dependency-Guided Latent Multimodal Reasoning",
+    "idea": "沿显式推理链逐区遮图，依据推理词对各区域的依赖变化划分步骤，再用对应视觉特征和文本片段共同监督隐状态。",
+    "direction": "用遮挡干预追踪每一步推理所需的视觉证据，让压缩后的隐状态保留证据切换顺序。",
+    "control": "固定隐状态数量和训练样本，对比依赖变化分段、等长分段和区域权重随机置换，分别测多步正确率与关键区遮挡降幅。"
+  },
+  {
+    "title": "Reason Through the Latent! Making Latent Visual Reasoning Necessary",
+    "idea": "让问题隐状态反复读取固定的图像证据，解码前移除图像和原多模态缓存，使答案只能通过最终递归状态获得视觉信息。",
+    "direction": "区分隐状态中能读出的视觉信息与模型作答时实际使用的信息。",
+    "control": "固定问题，在不同图片之间交换末步隐状态，并分别保留和移除原视觉缓存，统计预测随状态切换的比例。"
+  },
+  {
+    "title": "Retrieve, Integrate, and Synthesize: Spatial-Semantic Grounded Latent Visual Reasoning",
+    "idea": "用逐步标注的边界框和区域描述约束隐状态，逐渐限制解码器的旁路注意力，再用语言过渡词把隐状态接回词表。",
+    "direction": "研究怎样在视觉证据进入隐空间后，维持与预训练语言解码器的兼容性。",
+    "control": "在相同数据和步数下分别去掉空间监督、区域描述和语言过渡词，对比细节辨识率及替换隐状态后的答案变化。"
+  },
+  {
+    "title": "Think in Rows and Columns: Decoupled Latent Visual Reasoning for Multimodal Tables",
+    "idea": "按行、列、子表组织隐式计算，将表格结构与单元格语义分开监督，再按干预潜在成分后的预测变化分配奖励。",
+    "direction": "把表格的二维结构编码进中间推理过程，减少跨行、跨列检索时的错配。",
+    "control": "匹配隐状态总数，对比无结构序列、行列分阶段和加入干预奖励三组，按单元格读取与跨列计算分项计分。"
+  },
+  {
+    "title": "H3D-LVR: Hierarchical 3D Latent Visual Reasoning for Multi-View VLMs",
+    "idea": "训练时分别用场景布局、关键物体和输入视角特征监督三段隐状态，推理时仅用多视图和问题生成这些状态。",
+    "direction": "将三维空间知识按粒度蒸馏进多视图模型，减少部署时对外部几何模型的依赖。",
+    "control": "保持监督特征总量不变，比较分层、混合和错配监督，再按物体定位与视角变换题分别统计准确率。"
+  },
+  {
+    "title": "Memory-Grounded Video Latent Reasoning",
+    "idea": "交替执行文本与隐式视频推理，让各步从自适应记忆中提取关键帧细节，并以反事实记忆下的答案支持度作为奖励参照。",
+    "direction": "让长视频模型跨越相隔较远的时刻，持续找回解题所需的稀疏视觉线索。",
+    "control": "固定记忆容量与采样帧，对比均匀压缩、自适应记忆及加入反事实奖励，按证据间隔绘制准确率曲线。"
+  },
+  {
+    "title": "Beyond Uniform Soft Thinking: Adaptive Gating and Calibration of Soft Tokens for Latent Reasoning",
+    "idea": "用输出熵和前两名词元的概率差决定何时混合词嵌入，再根据局部分布的有效候选数设置混合范围。",
+    "direction": "把连续推理的计算量集中到模型存在多个合理续写选择的时刻。",
+    "control": "保持总混合词元数相同，交叉比较固定与动态触发、固定与动态候选宽度，报告正确率及解码开销。"
+  },
+  {
+    "title": "Structural Process Supervision for Latent Chain-of-Thought Reasoning",
+    "idea": "让隐状态和显式推理词共享可学习原型，在原型空间进行多对多软对齐，并随训练逐渐放松位置约束。",
+    "direction": "为长度差异较大的显式推理链和压缩隐状态建立可学习的步骤对应关系。",
+    "control": "锁定压缩率，对比固定位置对齐、仅共享原型和逐步放松位置先验，测正确率与不同隐位置的表示相似度。"
+  },
+  {
+    "title": "Coconut Tree: Adaptive Branching for Continuous Latent Reasoning",
+    "idea": "分开保存可能走向不同答案的隐轨迹，并根据输出词元分布的碰撞概率决定每道题还需探索多少分支。",
+    "direction": "在连续推理中为不同难度的题自适应分配并行搜索宽度。",
+    "control": "固定总路径数，比较等宽分支、随机分配和按碰撞概率分配，统计候选答案覆盖率、最终准确率和耗时。"
+  },
+  {
+    "title": "DIA-RS$^{2}$：Decoupled Information Alignment for Remote Sensing Reasoning Segmentation",
+    "idea": "让独立的概念词元先查询遥感图像中的相关证据，再将检索结果注入分割词元生成掩码。",
+    "direction": "研究密集场景中把目标语义检索和掩码构造拆开能否减少空间定位偏移。",
+    "control": "匹配参数量，对比单分割词元、双词元和双词元加证据融合，按场景目标密度统计响应中心偏移与掩码 IoU。"
+  },
+  {
+    "title": "Referential Recalibration for Fine-Grained Referring Expression Segmentation",
+    "idea": "先把主体物体转换成寻找目标部件的定位线索，再用部件内部证据与结构相似性补全漏检区域并抑制漂移。",
+    "direction": "探索如何在无需新增部件标注的条件下，把指代焦点从整件物体转移到局部。",
+    "control": "冻结模型，逐项启用主体引导与双向校正，分别统计误分整件物体的比例、部件召回率和背景误检率。"
+  },
+  {
+    "title": "Tarot-SAM3: Training-free SAM3 for Any Referring Expression Segmentation",
+    "idea": "将隐含指代拆成多类提示，先在同类候选中寻求一致，再用 DINOv3 的反馈调整点提示以修补 SAM3 掩码。",
+    "direction": "让语言理解与掩码修正各自承担一轮验证，降低错误定位提示向分割结果传播的风险。",
+    "control": "给各组相同的 SAM3 调用次数，对比单提示、多提示投票、投票加迭代修正，按显式和隐式指代分别统计过分割与欠分割。"
+  },
+  {
+    "title": "Let the Scene Decide: Retrieval-Augmented 3D Reasoning Segmentation",
+    "idea": "把候选类别的检索图片转换为点云，放进待分割的三维场景共同编码，再以背景对比和图像复核筛选候选掩码。",
+    "direction": "通过检索补充训练词表之外的物体外观，让功能描述也能定位到陌生的三维目标。",
+    "control": "固定语言模型给出的类别列表，比较无检索、独立编码样例和场景内编码样例，分别测已见与未见类别的 IoU。"
+  },
+  {
+    "title": "CER-RVS: Contrastive Evidence Reflection for Agentic Referring Video Object Segmentation",
+    "idea": "由两个智能体分别寻找支持和排除候选轨迹的证据，交给第三方裁决，再用可靠的锚帧掩码双向修正轨迹。",
+    "direction": "把视频指代中的证据冲突和跟踪误差拆开处理，减少外观相似目标间的身份切换。",
+    "control": "统一候选轨迹与模型调用预算，交叉开关正反证据裁决和锚帧修正，分别记录选对目标的比例与轨迹质量。"
+  },
+  {
+    "title": "What Attention Aggregation Hides: Attention Entropy Routing for Referring Segmentation",
+    "idea": "将多尺度注意力熵作为额外的空间线索，用局部熵选择语言调制向量，用全局熵控制跨尺度特征融合。",
+    "direction": "研究注意力分布的集中程度能否补充聚合特征丢失的定位信息。",
+    "control": "冻结视觉骨干，在同一组特征上比较无熵、真实熵和空间打乱的熵图，按邻近干扰物数量统计 IoU。"
+  },
+  {
+    "title": "OneSEG: Improving Generalized Referring Segmentation  with Semantic-Instance Decomposition",
+    "idea": "用单个分割词元表达所有候选的共同语义，交由解码器结合视觉证据拆成多个实例查询，再逐一核验空间支持。",
+    "direction": "让多目标分割在解码阶段判断实例数，同时保留语言模型的指代推理能力。",
+    "control": "固定视觉骨干与训练数据，对比逐实例生成词元、单词元分解及分解加核验，分零目标、单目标和多目标统计漏检与重复率。"
+  },
+  {
+    "title": "Diagnosing Target Preservation for Reliable MLLM-Based Referring Video Object Segmentation",
+    "idea": "把视频目标识别、参考帧掩码生成和跨帧传播分开诊断，证据不足时先不输出候选，再用额外观测尝试恢复。",
+    "direction": "检验视频分割模型能否始终跟对目标，以及何时应暂缓预测。",
+    "control": "依次提供正确目标身份和真值参考掩码，测各环节替换后的增益，并随拒答阈值绘制覆盖率与掩码质量曲线。"
+  },
+  {
+    "title": "ContourVLA: A Closed-Loop Perception-Action Contour Policy for Generalized Referring Expression Segmentation",
+    "idea": "把可编辑轮廓作为策略状态，每轮根据当前边界重新采样视觉特征，用几何动作逐步修正轮廓。",
+    "direction": "将一次性掩码预测扩展为可反复观测和修正的多实例边界决策过程。",
+    "control": "固定轮廓更新次数，比较静态特征与随轮廓重采样的特征，逐轮报告边界 F1、目标漏检率和推理耗时。"
+  },
+  {
+    "title": "Boosting MLLM-SAM2 Referring Video Object Segmentation via Temporal Memory Reading",
+    "idea": "从投影前的多模态状态生成时序查询，读取多帧 SAM2 特征，并在传播过程中持续调节记忆注意力。",
+    "direction": "追踪动作顺序信息经过提示投影后丢失的位置，提升同类目标的跨帧区分能力。",
+    "control": "匹配更新参数量，分别从投影前、投影后及打乱帧序的状态生成查询，在依赖时序和静态外观两类表达上比较同掩码误判率。"
+  },
+  {
+    "title": "GroundingPI: A Grounding Foundation Model towards Physical Intelligence with Visual Primitives",
+    "idea": "用统一离散坐标词表同时预测点和框，将经过密集定位训练的模型作为机器人和自动驾驶任务的视觉骨干。",
+    "direction": "检验细粒度定位能力能否转化为杂乱环境与分布变化下的动作泛化能力。",
+    "control": "固定骨干规模、预训练总量和下游示范数，改变密集定位样本占比，比较小物体定位与未见场景操作成功率。"
+  },
+  {
+    "title": "Who Does What, and When? Synchronized Conjunctive Reasoning for Image-Disambiguated Video Temporal Grounding",
+    "idea": "逐帧分开估计指定人物与指定行为的证据并取乘积，再用人物和行为分别替换形成的四种组合训练时间定位。",
+    "direction": "让视频检索只在目标实体与目标事件同时成立的时段给出高分。",
+    "control": "构造人物正确但动作错误、动作正确但人物错误等四种组合，对比加法融合与乘法融合的误命中率。"
+  },
+  {
+    "title": "When Delimiters Mislead: Visual-Text Regrounding for Multi-Image Hallucination Mitigation",
+    "idea": "在不改模型参数的情况下纠正视觉词元的图像归属，并把被分隔符吸走的文本注意力重新导向相应图像证据。",
+    "direction": "定位多图输入中不同图像证据相互串扰的来源，减少把一张图的细节归到另一张图的现象。",
+    "control": "保持图像集合不变并轮换输入顺序，分别开关图像归属校正和证据重定向，统计对象跨图错配率。"
+  },
+  {
+    "title": "Distilling Reasoning Chain and Chain-Local Experiences for Few-Shot Multimodal In-Context Learning",
+    "idea": "在整组示例上共同搜索一条任务推理链，再为关键步骤提炼能区分答案的属性和容易误读的细节。",
+    "direction": "让少样本示例同时传递可复用的解题顺序和每步应检查的视觉线索。",
+    "control": "固定示例集合与提示长度，对比逐例推理、共享推理链和共享链加局部经验，重复打乱示例顺序测结果方差。"
+  },
+  {
+    "title": "VisualTrust: Video Reasoning under On-Screen Claim Framing",
+    "idea": "给同一段视频分别加上正确陈述、单一事实被篡改的陈述或不加陈述，用成对测试定位屏幕文字诱发的错误。",
+    "direction": "衡量视频模型读懂屏幕文字后，是否还能在文字和画面冲突时判断哪一方更可信。",
+    "control": "只看原先答对的样本，对比直接作答与先独立核验证据再作答，统计改选误导选项的比例和无文字时的准确率。"
+  },
+  {
+    "title": "Seeing Before Believing:  Mitigating Hallucinations in Multimodal Reasoning via Visually-Anchored Latent Rectification",
+    "idea": "在候选隐状态中融合匹配的图像证据，依据视觉信息带来的置信度变化筛选后续推理状态。",
+    "direction": "辨别长链推理中的高置信度来自真实视觉支持还是容易预测的语言续写。",
+    "control": "统一候选数，比较按原始置信度、真实视觉增益及错配图像增益选状态，测高置信错误率和视觉问答正确率。"
+  },
+  {
+    "title": "GazeVLM: Active Vision via Internal Attention Control for Multimodal Reasoning",
+    "idea": "训练时用带坐标的注视指令暂时压低区域外注意力，部署时移除外部偏置，让模型自行切换局部观察与全局理解。",
+    "direction": "探索无需裁图和重复编码的主动视觉推理，按题目需要在高分辨率图中寻找细节。",
+    "control": "在相同视觉词元预算下，对比仅生成坐标、训练时加入注意力偏置及训练时随机坐标三组，部署时统一移除偏置。"
+  },
+  {
+    "title": "Interlude: Reasoning Between Tokens in Vision-Language Models",
+    "idea": "在可读的文本推理链之间插入短段不解码的递归计算，用语言读出监督与几何约束同时保留语义和视觉细节。",
+    "direction": "寻找符号推理与连续视觉判断各自合适的表达方式，使二者能在一条推理链中协作。",
+    "control": "按总前向计算量匹配纯文本、纯隐式和交错推理，分别比较细节判断题、符号关系题和混合题的正确率。"
+  },
+  {
+    "title": "Seeing while Reasoning: Advancing Visual Faithfulness in Small Multi-modal Language Models with Verifiable Perception-aware Intermediate Process Optimization",
+    "idea": "将四阶段推理过程奖励与两类视觉核验结合，分别检验图像改变后描述是否更新，以及推理中提及的对象是否指向正确区域。",
+    "direction": "把视觉忠实性检查从最终答案延伸到中间描述和推理步骤。",
+    "control": "固定答案奖励与训练步数，交叉开关描述敏感性和区域核验奖励，测中间步骤得分及编辑图像上的正确率。"
+  },
+  {
+    "title": "Scaffolding Minds: Optimizing Latent Visual Target Representations for Multimodal Reasoning",
+    "idea": "为辅助图像学习专用编码器来产生监督目标，并让强化学习阶段的隐状态采样器同时学习均值和方差。",
+    "direction": "让视觉辅助监督与隐轨迹探索共同适配任务，尤其关注难度增加时的泛化。",
+    "control": "对固定或学习的辅助图编码器、固定或学习的采样方差做四组组合实验，按地图尺寸比较成功率与轨迹多样性。"
+  },
+  {
+    "title": "REMAP: RESTORING THE PERCEPTUAL CYCLE WITH REASONING-TIME LATENT VISUAL MEMORY",
+    "idea": "保留按问题构建的全局视觉记忆，按当前推理状态动态取回局部区域，再学习何时读取哪种记忆。",
+    "direction": "让长链推理按需回看图像，在不丢失全局关系的前提下补充局部细节。",
+    "control": "统一回看次数与返回的视觉词元数，对比固定时刻、随机时刻和策略选择时刻，并分别关闭全局或局部记忆。"
+  },
+  {
+    "title": "CausalMem: Counterfactually Validated Memory for Training-Free Visual Reasoning Agents",
+    "idea": "把候选经验写入长期记忆前，分别编辑干扰因素与关键证据，只保留对前者稳定且会随后者变化的规则。",
+    "direction": "让视觉智能体从过往经验中筛出可迁移的判别依据，减少背景和风格捷径的累积。",
+    "control": "冻结模型并匹配记忆容量，对比直接写入、仅测试背景替换和双重反事实验证，在跨场景测试集上记录错误迁移率。"
+  },
+  {
+    "title": "DyCo-RL: Dynamic Cross-Modal Coordination for Visual Reasoning",
+    "idea": "根据模态内部注意力分布的变化推断每个词元偏向看图还是读文，再用实际注意力与预期角色的一致性重加权策略优势。",
+    "direction": "逐词判断模型何时需要提取视觉证据、何时需要依靠上下文推演。",
+    "control": "固定基础强化学习算法和采样预算，比较统一优势、真实角色加权及随机角色加权，分视觉题与数学题报告收益。"
+  },
+  {
+    "title": "DynamicKV: Predictive and Reversible KV-Cache Precision Allocation for Agentic LLM Inference",
+    "idea": "根据下一阶段的注意力需求和降精度损失给历史缓存分配位宽，并在主机端保留残差，供旧信息重新重要时恢复精度。",
+    "direction": "在有限显存下让长任务智能体反复调用一度被冷落的历史信息。",
+    "control": "固定显存字节预算，比较静态量化、只降不升与双向调精度，按历史信息再次被调用的间隔统计成功率和传输开销。"
+  },
+  {
+    "title": "OSWorld 2.0: Benchmarking Computer Use Agents on Long-Horizon Real-World Tasks",
+    "idea": "将真实输入文件、持续变化的用户状态和执行中新增的信息组合成跨应用长任务，同时记录完整交付与部分完成情况。",
+    "direction": "用端到端工作流测量计算机智能体在长时间执行中保持约束、补齐信息和核验结果的能力。",
+    "control": "在同一任务中分别提前提供、执行中提供或隐藏关键条件，统一操作上限，比较完整成功率、遗漏约束数和主动询问次数。"
+  },
+  {
+    "title": "LongPuzzleBench: Evaluating GUI Agents on Long-Horizon Visual Puzzles",
+    "idea": "用可能在数步后才暴露死局的长程视觉谜题，检验智能体的每次界面操作能否保留未来的可行解。",
+    "direction": "分离界面操作熟练度与长程规划能力，识别只追求眼前进展造成的失败。",
+    "control": "在相同关卡与动作预算下，比较直接选步、显式预估后续选项和仅提供规则提示三组，记录首次进入不可解状态的步数。"
+  },
+  {
+    "title": "Beyond Validation Loss: Coverage and Reliability Dynamics in Robot Policy Pretraining",
+    "idea": "从同一初始状态重复运行机器人策略，用一次成功率和多次尝试中至少成功一次的概率共同选择预训练检查点。",
+    "direction": "在机器人预训练中同时衡量单次执行的可靠性和后训练仍可挖掘的成功路径。",
+    "control": "选取单次成功率相近但多次成功覆盖率不同的检查点，施加相同后训练预算，比较最终成功率与提升幅度。"
+  },
+  {
+    "title": "RoboBranch: Branching Exploration as a New Scaling Axis for Robot-Use Agents",
+    "idea": "复制同一仿真决策状态，并行执行多个候选动作，利用所有分支的成功和失败结果更新机器人任务指南。",
+    "direction": "将同一状态下可比较的动作后果转化为无参数更新的机器人学习信号。",
+    "control": "固定仿真动作总数，比较独立轨迹、共享起点分支及仅学习最优分支，记录新任务成功率与实际运行时间。"
+  },
+  {
+    "title": "Do Robotic World Models Really Follow Actions? Diagnosing and Aligning Action-Conditioned Generation for Policy Learning",
+    "idea": "用视频完整性和末端执行器位姿轨迹检验生成结果是否服从动作，再以动作干预引起的真实变化监督世界模型。",
+    "direction": "让机器人世界模型在偏离专家示范的有效动作上也能给出可信的未来预测。",
+    "control": "从相同初始场景分别执行示范动作与逐级偏离的动作，比较各组视频有效率、轨迹误差以及下游策略收益。"
+  },
+  {
+    "title": "Parallel Decoding Distillation for Fast Image and Video Generation",
+    "idea": "把连续多步去噪轨迹蒸馏成一次网络调用可并行预测的多个更新，使扩散与流匹配模型能以不同调用次数采样。",
+    "direction": "在压缩图像和视频采样步数的同时，保留运动幅度和不同随机种子产生的内容差异。",
+    "control": "固定教师模型、提示集和网络调用次数，对比串行与并行蒸馏，联合报告画质、运动强度、跨种子多样性和延迟。"
+  },
+  {
+    "title": "RefTree: Scaling Reference-to-Image Generation via Hierarchical Image Decomposition",
+    "idea": "将目标图递归拆成视觉概念树，逐项抽取并核验参考图，再从叶节点向上合并成带有层级关系的生成提示。",
+    "direction": "让多参考图生成模型学习人物、物体和属性之间的归属关系，降低多条件组合时的混淆。",
+    "control": "匹配训练样本数与参考图总量，对比扁平描述和树状组合描述，随参考图数量增加统计属性串扰和指令遵循率。"
+  },
+  {
+    "title": "Think Before You Paint: Recursive Latent Reasoning for Diffusion Models",
+    "idea": "在每个去噪步中用小型递归网络反复更新隐状态，再经 ControlNet 引导冻结的扩散模型，仅用像素重建损失学习解题。",
+    "direction": "让受约束的图像生成过程在逐步绘制时自行发现并修正空间或逻辑冲突。",
+    "control": "统一去噪步数与计算量，在数独或迷宫中注入不同比例的错误，比较递归网络与前馈适配器的纠错率和整题成功率。"
+  },
+  {
+    "title": "Judging RLVR Boundary Comparisons Against Their Own Measured Noise",
+    "idea": "从同一模型重复采样估计评测噪声，再判断基础模型与强化学习模型在有限采样预算下的差距是否足够大。",
+    "direction": "检验推理能力提升的结论对采样温度、判分规则和随机波动有多敏感。",
+    "control": "固定模型与题集，交叉改变温度和判分规则，加入同一模型两次采样的空白对照，标出差距落在噪声范围内的设置。"
+  },
+  {
+    "title": "LaDi-RL: Latent Diffusion Reasoning Prevents Diversity Collapse in Reinforcement Learning",
+    "idea": "用扩散模型生成连续推理轨迹，从每条轨迹解码多个答案，以平均奖励估计轨迹本身的质量。",
+    "direction": "分清推理方向的优劣与文本解码的偶然性，在强化学习中保留多种可行解法。",
+    "control": "固定总解码数，对比每条隐轨迹解码一次与多次取均值，跟踪训练前后的单次成功率、多次覆盖率和解法多样性。"
+  },
+  {
+    "title": "Diversifying RLVR Rollouts via First-Token Exploration",
+    "idea": "从首个词元的高概率候选中均匀抽样并平分生成次数，后续词元继续沿用原有的采样策略。",
+    "direction": "利用极少的解码改动提升强化学习中同一问题的解题路径多样性。",
+    "control": "保持总生成量和后续温度不变，对比原始采样、仅首词均匀采样和仅第二词均匀采样，统计解法重复率与正确率。"
+  },
+  {
+    "title": "Carve VFM: Carving Specialists out of Generalists, Automatic Task-Specific Compression of Vision Foundation Models",
+    "idea": "按任务敏感度搜索各层保留容量，同时估计剪掉特征后的可恢复程度，再将低秩补偿合并到剩余权重中。",
+    "direction": "在紧凑视觉模型的选层与剪枝过程中，提前考虑剩余网络能否补回丢失的功能。",
+    "control": "在相同参数预算和校准集下，比较均匀剪枝、只按重要性剪枝和考虑补偿能力的剪枝，报告不同压缩率下的精度与吞吐量。"
+  },
+  {
+    "title": "Do We Really Need KL Divergence for On-Policy Distillation of Large Language Models?",
+    "idea": "用教师和学生在采样词元上的概率差符号给出正负奖励，检验师生分歧最大的少量词元能否主导在线蒸馏。",
+    "direction": "识别蒸馏中真正影响学习的词元，并区分更新方向和更新幅度的贡献。",
+    "control": "复用相同学生采样轨迹，比较反向 KL、全词元符号奖励、仅高分歧词元奖励和等量随机词元奖励。"
+  },
+  {
+    "title": "Context Language Models",
+    "idea": "把上下文当作模型能主动编辑的文件，让单个或多个智能体在任务执行中自主决定保存、改写与删除哪些内容。",
+    "direction": "将长任务中的上下文管理变成可通过指令或强化学习改进的模型能力。",
+    "control": "固定基础模型、任务和计算预算，对比滑动窗口、外部摘要与模型自主编辑，记录任务完成率及关键约束被遗忘的次数。"
+  }
+]

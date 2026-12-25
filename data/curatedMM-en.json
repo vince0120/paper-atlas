@@ -1,0 +1,122 @@
+[
+  {
+    "title": "Evolving, Not Training: Training-Free Reasoning Segmentation via Evolutionary Prompting",
+    "idea": "An evolutionary search repeatedly generates, evaluates, and rewrites prompts, using geometric and semantic cues to select promising candidates for reasoning segmentation without parameter updates.",
+    "direction": "Which segmentation errors respond to changes in relation words or spatial prompts, and can the error type guide the next revision?",
+    "control": "Fix the number of candidates and segmentation calls. Compare target hit rates for random rewrites, relation-only edits, spatial-only edits, and adaptive rewrites."
+  },
+  {
+    "title": "Unlocking Motion in Expressions: Temporal Calibration for Referring Video Object Segmentation",
+    "idea": "The method extracts motion cues from referring expressions and calibrates their influence on segmentation during the relevant phases of a video.",
+    "direction": "Can a model switch targets when action words change while responding consistently to appearance descriptions in the same video?",
+    "control": "Select videos with similar objects moving in different directions and pair instructions that differ only in action words. Measure correct target switches with and without motion calibration."
+  },
+  {
+    "title": "BiRIS: A Parameter-Efficient Bidirectional Cross-Modal Alignment Framework for Referring Image Segmentation",
+    "idea": "BiRIS connects layers of a frozen vision-language backbone through compact bidirectional interactions, then uses sentence semantics to modulate local visual features for segmentation.",
+    "direction": "Can bidirectional alignment reduce attribute mismatches among same-class objects, and which layer is most sensitive to fine-grained attributes?",
+    "control": "Match trainable parameter counts. Compare one-way, bidirectional, and layer-misaligned interactions on examples with swapped attributes, measuring target hit rates and boundary precision."
+  },
+  {
+    "title": "WorldVLM: Distilling World Model Imagination into VLMs for Dynamic Spatial Reasoning",
+    "idea": "A world model synthesizes future views along camera trajectories, training a vision-language model to predict outcomes from actions and infer actions from outcomes.",
+    "direction": "Can a model recombine familiar camera motions into novel sequences and predict changes in occlusion in real scenes?",
+    "control": "Split training and test data by motion combination. Match sample counts and compare forward, inverse, and bidirectional supervision on synthetic and real scenes separately."
+  },
+  {
+    "title": "ADROIT: Adaptive Decision for Reasoning-Optimized Interleaved Thought in Multimodal Reasoning",
+    "idea": "ADROIT checks whether visual information is sufficient to decide when to insert images into a reasoning trace, then uses optimal transport to select compact, relevant evidence.",
+    "direction": "Can a model detect missing visual evidence before an error and distinguish useful revisits from interruptions that disrupt reasoning?",
+    "control": "Fix the number of insertions and visual tokens per question. Cross insertion timing with evidence selection strategies and measure both incorrect-to-correct and correct-to-incorrect answer changes."
+  },
+  {
+    "title": "Explaining Chain-of-Thought Reasoning in Vision-Language Models via Interactions",
+    "idea": "The method decomposes a vision-language model’s output score into interactions among prompt variables and examines their complexity, proximity, and cross-modal variation to characterize reasoning.",
+    "direction": "Do high-interaction reasoning steps depend on critical image objects after accounting for the proximity of words in the text?",
+    "control": "Match high- and low-interaction spans by length and word distance. Mask relevant regions and equal-area background regions separately, then compare changes in answer probability."
+  },
+  {
+    "title": "StateTrace: An Object-Centric Framework for Hidden-State Spatiotemporal Reasoning in Long Videos",
+    "idea": "StateTrace stores object tracks, relationships, and state changes in spatiotemporal memory and retrieves relevant events to infer the states of unseen objects in long videos.",
+    "direction": "Which interactions after an object disappears justify revising its remembered state?",
+    "control": "Match occlusion duration and retain, remove, or shuffle critical interactions. Compare accuracy on questions involving persistent states and changed states."
+  },
+  {
+    "title": "Do Multimodal Models See What They Reason About? Measuring the Information-Access Ceiling for Visual Reasoning",
+    "idea": "Selecting the best perception tool for each question estimates a frozen model’s performance ceiling, while a diagnosis of missing evidence guides practical tool selection.",
+    "direction": "Do estimated tool benefits transfer across visual backbones, and how much performance does a new model lose through suboptimal tool selection?",
+    "control": "Fix the tool set and call budget. Compare random, confidence-based, and evidence-gap routing against the best tool in hindsight for each model."
+  },
+  {
+    "title": "Perception Chains: Stabilizing Multimodal Reasoning with Explicit Visual Intermediates",
+    "idea": "The method ties each intermediate conclusion to explicit image regions and attributes, stabilizes the corresponding hidden states, and revisits only evidence that conflicts with the answer.",
+    "direction": "Can a local evidence correction repair downstream reasoning, or must every dependent step be regenerated?",
+    "control": "Insert one region mismatch into each verified trace. Compare local relocalization, recomputation of dependent steps, and full trace regeneration on recovery rate and generation cost."
+  },
+  {
+    "title": "PLUME: Latent Reasoning Based Universal Multimodal Embedding",
+    "idea": "PLUME gradually replaces explicit reasoning during training with continuous latent computation guided by semantic anchors, producing multimodal retrieval embeddings in a few latent steps.",
+    "direction": "Do videos and visual documents require different numbers of latent steps, and can query evidence density determine when to stop?",
+    "control": "Match average computation and compare fixed step counts with allocation by input length or evidence density. Report recall and tail latency by modality."
+  },
+  {
+    "title": "HRSeg: High-Resolution Visual Perception and Enhancement for Reasoning Segmentation",
+    "idea": "HRSeg fuses local crops with global features from high-resolution images and uses fine-grained visual information to strengthen alignment between mask features and text.",
+    "direction": "Which targets in complex instructions merit zooming in when a limited visual budget must support both small-object localization and global understanding?",
+    "control": "Fix the number of processed image patches. Compare uniform, random, and instruction-guided cropping, reporting mask and boundary accuracy by target area."
+  },
+  {
+    "title": "A Filtering Framework for Semi-online Referring Video Object Segmentation",
+    "idea": "Modeling referring video segmentation as filtering over an evolving target state lets one model process online, chunked, and offline video.",
+    "direction": "How long should target state persist across segments to recover from occlusion without prolonging errors caused by stale information?",
+    "control": "Fix segment length and the number of visible frames. Measure identity switches across segments when resetting state, retaining it throughout, or updating it according to confidence."
+  },
+  {
+    "title": "SeqVLM: Proposal-Guided Multi-View Sequences Reasoning via VLM for Zero-Shot 3D Visual Grounding",
+    "idea": "SeqVLM filters 3D object proposals, projects them into real multiview sequences, and adaptively schedules rounds of vision-language reasoning to identify the referred object.",
+    "direction": "Can views chosen to resolve ambiguity among similar candidates reveal depth order and occlusion with fewer images?",
+    "control": "Fix the proposals and view count. Compare 3D grounding accuracy under uniform view selection, maximum visible area, and maximum differentiation among candidates."
+  },
+  {
+    "title": "Draw with Thought: Unleashing Multimodal Reasoning for Scientific Diagram Generation",
+    "idea": "Coarse-to-fine planning decomposes scientific diagrams before generating and checking editable drawing code that preserves the meaning of nodes and edges.",
+    "direction": "How can reconstruction preserve arrow direction and cross-module dependencies when a visually similar diagram may convey a different technical meaning?",
+    "control": "Match generation budgets and compare direct code generation, planning before coding, and additional structural checks. Measure node recall, edge direction accuracy, and editability."
+  },
+  {
+    "title": "LVLM_CSP: Accelerating Large Vision Language Models via Clustering, Scattering, and Pruning for Reasoning Segmentation",
+    "idea": "The model clusters visual tokens for coarse reasoning over a small subset, expands to fine-grained analysis, and prunes tokens in later layers to reduce segmentation costs.",
+    "direction": "Can target size and relation-chain length guide pruning depth to preserve local evidence that distinguishes same-class objects?",
+    "control": "Match average computation and compare fixed, staged, and question-adaptive pruning. Report segmentation error rates by target size and relational complexity."
+  },
+  {
+    "title": "StreamingCoT: A Dataset for Temporal Dynamics and Multimodal Chain-of-Thought Reasoning in Streaming VideoQA",
+    "idea": "StreamingCoT uses per-second descriptions and semantic segmentation of the video timeline to create questions whose answers change over time, then derives human-verified reasoning traces from object state transitions.",
+    "direction": "Can a model revise earlier answers promptly when new evidence arrives and identify intervals when the evidence is insufficient?",
+    "control": "Fix the visible video prefix. Compare direct answers, explicit state records, and shuffled state records on correction delay and premature answer rates."
+  },
+  {
+    "title": "VER-Bench: Evaluating MLLMs on Reasoning with Fine-Grained Visual Evidence",
+    "idea": "VER-Bench annotates subtle visual cues and the inferences they support to evaluate both local detail detection and reasoning with commonsense knowledge.",
+    "direction": "Which local cues support correct answers, and how strongly do salient but irrelevant regions interfere with evidence selection?",
+    "control": "Mask annotated cues, equal-area background regions, and salient distractors separately. Compare answer flip rates and evidence localization accuracy on the same questions."
+  },
+  {
+    "title": "Embodied-R: Collaborative Framework for Activating Embodied Spatial Reasoning in Foundation Models via Reinforcement Learning",
+    "idea": "A large vision-language model extracts information from egocentric video, and a reward for logical consistency between reasoning and answers trains a smaller language model for spatial inference.",
+    "direction": "How can the perception stage preserve keyframes that change spatial relationships so incomplete scene descriptions do not lead to route errors?",
+    "control": "Fix the reasoning model and description length. Compare uniform sampling, sampling at turns, and random sampling on directional errors for the same route questions."
+  },
+  {
+    "title": "WaveCL: Wavelet Calibration Learning for Referring Video Object Segmentation",
+    "idea": "WaveCL first calibrates the meaning of a referring expression against video content, then uses text-guided wavelet features to recover object details and improve boundary quality and mask completeness across frames.",
+    "direction": "Which frequency bands are most affected by motion blur, thin structures, and distracting textures, and how should that guide scene-specific detail retention?",
+    "control": "Match feature budgets and remove high-frequency, low-frequency, or randomly selected bands. Report boundary accuracy and temporal consistency by motion speed and object width."
+  },
+  {
+    "title": "Mitigating Query Selection Bias in Referring Video Object Segmentation",
+    "idea": "The method decomposes referring video queries into appearance, within-frame relations, and motion across frames, then dynamically generates queries from visual and textual cues to reduce distractor selection.",
+    "direction": "When appearance and motion conflict, can the relations specified in the instruction determine how to weight the three query types?",
+    "control": "Hold the video fixed and swap only appearance, relation, or action words in the instruction. Compare single-query and three-query models on how often they select a similar distractor."
+  }
+]

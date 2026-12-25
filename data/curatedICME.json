@@ -1,0 +1,122 @@
+[
+  {
+    "title": "SLGN: Spatiotemporal Language-Guided Graph Network for Referring Video Segmentation",
+    "idea": "先按时间、语义和位置给视频对象构建关系图，再把候选对象与描述中的词连成另一张图，明确每个词对应的目标。",
+    "direction": "让视频分割模型借助对象间的动态关系，区分同一画面里外观相似的多个候选。",
+    "control": "用同一视觉骨干交叉开关时空关系图和对象词语图，分别统计单目标与同类多目标场景下的身份切换率和分割质量。"
+  },
+  {
+    "title": "SAM2-Cap: Segment Anything 2 with using Parts and Object Spatial Hierarchical Relationships for Image Segmentation",
+    "idea": "将胶囊自编码器接到 SAM2 骨干上，显式学习部件与整体的空间层级关系，以减少分割对人工提示的依赖。",
+    "direction": "利用物体结构先验改善少提示或无提示情况下的复杂形状分割。",
+    "control": "固定骨干和解码器容量，对比普通自编码器与胶囊自编码器，逐步减少提示点并记录边界质量和碎片化程度。"
+  },
+  {
+    "title": "History Tracker: Retrieving Historical Image Embeddings for Efficient Fine-Grained Reasoning in Vision-Language Models",
+    "idea": "从视觉编码器的浅层、中层、深层与全局特征中检索并压缩少量词元，向文本解码器补充不同层次的图像细节。",
+    "direction": "以较少的可训练参数增强模型区分高度相似图文描述的能力。",
+    "control": "匹配可训练参数量和返回词元数，比较只读末层、均匀跨层读取与分组压缩，测近似描述排序精度和通用问答表现。"
+  },
+  {
+    "title": "Enhancing Multimodal Chain-of-Thought Reasoning with Tree-Searched Self-Training",
+    "idea": "逐步生成多条推理分支，根据价值估计筛选路径，再用模型自行找到的高质量推理链进行训练。",
+    "direction": "把有限的多模态标注扩展为能够监督中间推理过程的训练数据。",
+    "control": "固定模型生成的总词元数与保留样本数，对比单路径采样、随机多路径和价值引导搜索，报告答案准确率与重复作答一致性。"
+  },
+  {
+    "title": "Towards Robust Visual Question Answering via Causal Intervention and Contrastive Learning",
+    "idea": "用因果干预削弱视觉问答中由单一模态和虚假关联引出的预测捷径，将去偏范围扩展到语言先验之外。",
+    "direction": "检验视觉问答模型在训练和测试的答案分布发生变化时，是否仍会综合使用图片与问题。",
+    "control": "控制问题类型和答案频率，分别替换图像和改写问句，对比仅去除语言偏差与多类干预的跨分布准确率。"
+  },
+  {
+    "title": "Instruction-Aligned Visual Attention for Mitigating Hallucinations in Large Vision-Language Models",
+    "idea": "通过两条不同指令引起的注意力变化识别无关图像词元，再对比完整视觉输入与无关输入的预测分布，压低幻觉答案。",
+    "direction": "用指令变化判断哪些视觉内容真正支持当前回答，减少模型凭借背景联想出不存在的物体。",
+    "control": "保持对比解码强度一致，分别用注意力变化筛选、固定低注意力筛选和随机筛选作为负分支，测幻觉率与真实物体召回率。"
+  },
+  {
+    "title": "Self-ReS: Self-Reflection in Large Vision-Language Models for Long Video Understanding",
+    "idea": "利用模型自身的稀疏注意力图构造反思词元，依据用户问题从时空特征中重新选择关键视频片段。",
+    "direction": "针对长视频中事件分布不均的问题，让有限的观察预算随问题重新分配。",
+    "control": "固定视觉词元数量，比较均匀采样、按当前问题重采样和按错配问题重采样，按关键事件持续时间统计命中率和推理延迟。"
+  },
+  {
+    "title": "Localizing Step-by-Step: Multimodal Long Video Temporal Grounding with LLM",
+    "idea": "将视频画面、语音和任务描述转成文本提示，结合全局与局部信息逐步排除噪声，并约束模型输出合法的时间边界。",
+    "direction": "把长视频事件定位拆为上下文排查与边界细化，检验语音何时能补足视觉证据。",
+    "control": "统一输入长度，比较直接预测时间、逐步定位及加入语音的逐步定位，分别报告时间交并比和无法解析的输出比例。"
+  },
+  {
+    "title": "Spatial 3D-LLM : Exploring Spatial Awareness in 3D Vision-Language Models",
+    "idea": "随感知范围扩大逐步提取三维位置关系，将富含空间信息的场景表示作为视觉提示输入语言模型。",
+    "direction": "用物体距离测量和布局编辑检验模型是否掌握超出单个物体识别的空间关系。",
+    "control": "固定视觉提示数量，对比整场景压缩、独立对象编码与渐进扩展感知范围，分别测距离估计误差和布局编辑正确率。"
+  },
+  {
+    "title": "Multi-Grained Alignment for Visual Grounding",
+    "idea": "在候选区域与局部图像块两个尺度建立图文对齐，使整体指代关系和区分前景所需的局部信息都能参与定位。",
+    "direction": "研究局部细节能否帮助视觉定位模型在全局语义相近的候选之间作出选择。",
+    "control": "共享编码器与训练数据，分别使用区域对齐、图像块对齐和联合对齐，按背景干扰强度比较定位命中率。"
+  },
+  {
+    "title": "ViThinker: Active Vision-Language Reasoning via Dynamic Perceptual Querying",
+    "idea": "训练时先蒸馏冻结视觉专家的能力，再用稀疏惩罚教模型在推理中发出查询词元，按需合成相应视觉特征。",
+    "direction": "让模型自己决定推理到哪一步需要补充视觉信息，部署时省去外部专家调用。",
+    "control": "固定专家监督和视觉查询总预算，比较固定间隔、随机位置与模型主动触发，绘制查询次数和空间题准确率的关系。"
+  },
+  {
+    "title": "Robust Visual Reasoning via Corrective Drawing and Anchor Guided Reinforcement",
+    "idea": "让模型循环执行思考、绘制、观察和纠正，并以成功轨迹为参照，奖励失败轨迹中仍然有效的视觉操作。",
+    "direction": "在最终答案错误时继续识别有价值的局部动作，缓解交互式视觉推理的奖励稀疏问题。",
+    "control": "保持绘图工具和交互次数一致，交叉开关绘图纠错与成功轨迹引导，分别统计工具执行失败率、错误恢复率和最终正确率。"
+  },
+  {
+    "title": "Benchmarking and Improving Abstract Visual Reasoning via Multimodal Self-Refinement",
+    "idea": "围绕六个领域的抽象概念，让语言模型、图像生成器与多模态评估器循环改写和审视生成结果，逐轮改善概念表达。",
+    "direction": "把图像生成评测扩展到隐喻和文化概念，比较人类与模型对抽象画面的理解差异。",
+    "control": "给每个概念相同的生成次数，对比独立重采样与基于反馈的迭代改写，分卡通和极简风格请盲评者辨认概念。"
+  },
+  {
+    "title": "Self-Corrective Reinforcement Fine-Tuning for Visual-spatial Reasoning",
+    "idea": "先为视觉空间推理轨迹打分，再只向低奖励路径加入自我纠错引导，让模型沿问题所在的步骤重新探索。",
+    "direction": "在有限采样预算下训练模型识别并修复自己的空间推理错误。",
+    "control": "统一总生成长度，比较无纠错、随机轨迹纠错和低奖励轨迹纠错，分别统计错转对、对转错与未见场景准确率。"
+  },
+  {
+    "title": "From Extractor to Perceiver: Text-Aware Adapter in CLIP for Zero-Shot Referring Image Segmentation",
+    "idea": "在冻结的 CLIP 图像编码器内部加入两个免训练适配器，局部借助 SAM 掩码对齐指代区域，全局保留稳健的场景信息。",
+    "direction": "让文本在视觉编码期间就参与特征调整，提升零样本指代分割的局部精度和全局稳定性。",
+    "control": "固定 SAM 候选，交叉开关局部与全局适配器，再逐步降低输入图像质量，记录目标选中率和边界 F1。"
+  },
+  {
+    "title": "Camera-Aware Cross-View Alignment for Referring 3D Gaussian Splatting Segmentation",
+    "idea": "将相机几何引入三维高斯与文本的交互，并在训练时约束同一高斯在不同标定视角下的指代响应保持一致。",
+    "direction": "让自由文本指定的三维目标在视角切换时仍能保持一致的分割结果。",
+    "control": "固定视图和伪标签，比较纯单视角监督、加入相机条件和再加入跨视角约束，按视角差报告掩码 IoU 与响应偏差。"
+  },
+  {
+    "title": "Debias-VG: Mitigating Visual Saliency and Correlation Biases for Robust Visual Grounding",
+    "idea": "用多视角信息瓶颈抑制显眼却无关的视觉区域，再通过信息最小化干预图文融合中的虚假关联。",
+    "direction": "区分视觉定位模型被醒目物体吸引和依赖训练集共现规律两种误选来源。",
+    "control": "分别提高干扰物显著性和替换共现背景，交叉开关两个去偏模块，比较同一指令下的目标误选率。"
+  },
+  {
+    "title": "DSVG: A Dual-Stream Framework for Multi-Task Visual Grounding with Decoupled Multimodal Alignment and Visual Perception",
+    "idea": "一条分支通过提示调制和名词遮蔽学习语义对齐，另一条分支在语义引导下保留细节，最后融合两者用于定位。",
+    "direction": "防止图文对齐过度压缩区分同类候选所需的外观细节。",
+    "control": "在匹配参数量的条件下对比共享编码、独立双分支和语义引导双分支，按描述是否依赖细粒度属性分组统计定位精度。"
+  },
+  {
+    "title": "TokTic: Alleviating Multimodal Hallucinations via Token-Intervention Decoding",
+    "idea": "解码时裁去当前步骤无关的图文词元，并用邻近词元的嵌入替代生成的对象词元，弱化常见物体组合引发的幻觉。",
+    "direction": "检验模型在生成一个真实对象后，是否会因惯常的语言搭配而继续虚构另一个对象。",
+    "control": "构造常见物体配对中只出现一方的图像，分别启用裁剪与替换，比较另一对象的误报率和真实对象的召回率。"
+  },
+  {
+    "title": "TrioCL: Structured Alignment of Geometry and Language for 3D Object Grounding via Progressive Curriculum Framework",
+    "idea": "将三维定位训练从真值语义特征过渡到原始点云、从属性描述过渡到关系描述，并按数据难度动态调节损失。",
+    "direction": "研究几何与语言任务的学习顺序如何影响模型理解复杂空间关系的能力。",
+    "control": "保持训练样本和更新次数一致，比较混合训练、正序课程与逆序课程，在属性题和多重关系题上分别测收敛速度与定位精度。"
+  }
+]

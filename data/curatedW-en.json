@@ -1,0 +1,152 @@
+[
+  {
+    "title": "ThinkMorph: Emergent Properties in Multimodal Interleaved Chain-of-Thought Reasoning",
+    "idea": "ThinkMorph learns from interleaved traces in which visual steps modify the image and text explains the next operation.",
+    "direction": "Identify which questions benefit more from generating a new image than from revisiting the original, then let the model choose between the two.",
+    "control": "Hold the model, training examples, and inference budget fixed and compare item-level accuracy with edited images, repeated originals, and length-matched text descriptions."
+  },
+  {
+    "title": "VisualPuzzles: Decoupling Multimodal Reasoning Evaluation from Domain Knowledge",
+    "idea": "VisualPuzzles uses five categories of visual puzzles that require little specialist knowledge to reduce its influence on multimodal reasoning scores.",
+    "direction": "Test whether a model can transfer the same reasoning rule across domains by pairing questions that differ in their subject matter.",
+    "control": "Keep the diagrams and answer choices fixed, swap everyday terms for specialist terms, and compare paired accuracy with and without a glossary."
+  },
+  {
+    "title": "Reinforcement Learning for Reasoning in Large Language Models with One Training Example",
+    "idea": "The authors train a policy with verifiable rewards on one selected math problem and compare it with training on a larger sample to assess how much reasoning minimal supervision can elicit.",
+    "direction": "Separate the effects of problem difficulty, answer format, and solution strategy on the success of single-example reinforcement learning.",
+    "control": "Stratify one problem bank by difficulty and format, train on individual items across multiple seeds for a fixed number of updates, and report the mean and variance across items."
+  },
+  {
+    "title": "Connecting the Dots: Training-Free Visual Grounding via Agentic Reasoning",
+    "idea": "GroundingAgent extracts candidate concepts from a query, uses a detector to propose regions, and narrows the candidates through multimodal descriptions and language reasoning.",
+    "direction": "Identify when zero-shot grounding requires fresh detections and when reranking the existing boxes can save model calls.",
+    "control": "Fix the call budget per image, compare fresh detection, reranking, and adaptive selection, and report proposal recall and final grounding accuracy separately."
+  },
+  {
+    "title": "Scaling LLM Test-Time Compute Optimally Can be More Effective than Scaling Parameters for Reasoning",
+    "idea": "The authors allocate test-time compute by problem difficulty and compare process-verifier search with iterative answer revision across budgets.",
+    "direction": "Test whether difficulty estimates transfer to unfamiliar problem types and can direct additional computation to the most promising items.",
+    "control": "Count difficulty estimation toward a fixed total budget and compare accuracy under equal allocation, allocation by shuffled difficulty, and allocation by predicted difficulty."
+  },
+  {
+    "title": "Seeing Is Believing: Grounding Long-Video Understanding in Spatio-Temporal Visual Evidence",
+    "idea": "The study tests whether long-video answers have supporting evidence in space and time while adaptively selecting and compressing visual information.",
+    "direction": "Preserve causal cues across scenes and study how widely separated keyframes jointly support a correct answer.",
+    "control": "At a fixed visual token budget, compare uniform sampling, semantic selection, and retention of cross-scene frame pairs, reporting evidence recall and accuracy by temporal separation."
+  },
+  {
+    "title": "SPARC: Separating Perception And Reasoning Circuits for Test-time Scaling of VLMs",
+    "idea": "SPARC locates regions relevant to a question and reasons over them, allowing separate compute budgets for perception and answer generation.",
+    "direction": "Use ambiguity among candidate regions to decide whether to spend the remaining budget on higher-resolution inspection or longer verbal reasoning.",
+    "control": "Cap compute per question, compare equal, vision-heavy, and adaptive allocations, and stratify results by target size and distractor count."
+  },
+  {
+    "title": "Improve Vision Language Model Chain-of-thought Reasoning",
+    "idea": "The model first learns from short answers augmented with generated rationales, then uses the original answers to judge candidates and construct preference pairs.",
+    "direction": "Detect correct answers reached through faulty reasoning so that outcome supervision does not reinforce reliance on the wrong visual evidence.",
+    "control": "From one candidate pool, select equal numbers of preference pairs by answer accuracy alone or by accuracy and evidence consistency, then compare reasoning errors after equal training steps."
+  },
+  {
+    "title": "RSVP: Reasoning Segmentation via Visual Prompting and Multi-modal Chain-of-Thought",
+    "idea": "RSVP uses visual prompts to help a multimodal model infer and propose target regions, then refines their masks with a separate vision-language segmentation module.",
+    "direction": "Determine whether identifying the intended object or locating it coarsely is the larger obstacle to segmentation under implicit instructions.",
+    "control": "Hold the segmenter fixed and independently vary whether descriptions and boxes come from predictions or annotations, then compare mask IoU across the four combinations."
+  },
+  {
+    "title": "Time-MoE: Billion-Scale Time Series Foundation Models with Mixture of Experts",
+    "idea": "Time-MoE expands forecasting capacity with sparse experts while activating only part of the network for each prediction to limit computation.",
+    "direction": "Test whether seasonality, abrupt shifts, and long-term trends call for distinct experts and whether those specializations transfer to unseen domains.",
+    "control": "Match active parameter counts and forecast horizons, then compare learned, random, and fixed domain-based routing by reporting error and latency for each segment."
+  },
+  {
+    "title": "GLUS: Global-Local Reasoning Unified into A Single Large Language Model for Video Segmentation",
+    "idea": "GLUS combines sparse context frames for global target identification with consecutive query frames and a memory bank for local mask tracking in a single multimodal model.",
+    "direction": "Determine when to refresh global context to prevent identity switches as targets reappear after long occlusions.",
+    "control": "Match frame counts and memory capacity, compare periodic, random, and occlusion-triggered refreshes, and measure identity switches and mask quality after reappearance."
+  },
+  {
+    "title": "Fast Reasoning Segmentation for Images and Videos",
+    "idea": "FastReasonSeg separates perception from reasoning with digital twin representations, distills teacher rationales, and fine-tunes a smaller model with joint rewards for segmentation and reasoning quality.",
+    "direction": "Test whether distilling only the key relations in an instruction preserves complex target identification at low latency.",
+    "control": "Fix the student, teacher examples, and update count and compare segmentation accuracy and latency for full rationales, relation summaries, and length-matched random excerpts."
+  },
+  {
+    "title": "Unleashing the Intrinsic Visual Representation Capability of Multimodal Large Language Models",
+    "idea": "LaVer reconstructs masked visual information in the language model’s shared latent space to supervise deeper features directly and reduce visual representation homogenization.",
+    "direction": "Test whether focusing reconstruction on boundaries or easily confused objects helps deep visual representations retain spatial detail.",
+    "control": "Match masking ratios and training steps, compare random, boundary, and interior masking, and measure boundary accuracy and layer-wise region separability."
+  },
+  {
+    "title": "RBench-V: A Primary Assessment for Visual Reasoning Models with Multimodal Outputs",
+    "idea": "RBench-V evaluates multimodal outputs in math, physics, counting, and games through visual reasoning operations such as drawing auxiliary lines.",
+    "direction": "Measure the choice of drawing operation separately from interpretation of the resulting image to identify where visual problem solving breaks down.",
+    "control": "Test the same questions independently with the original image, a reference diagram, matched irrelevant strokes, and model-generated drawings, recording drawing accuracy and final answers."
+  },
+  {
+    "title": "VideoScene: Distilling Video Diffusion Model to Generate 3D Scenes in One Step",
+    "idea": "VideoScene distills a video diffusion prior into a single-step scene generator with 3D constraints and uses a policy network to select the denoising leap timestep for each input.",
+    "direction": "Adjust denoising strength to the overlap between input views to reduce geometric distortion and appearance changes in regions with little overlap.",
+    "control": "Hold the camera trajectory and renderer fixed, compare fixed, adaptive, and shuffled timestep predictions, and report reprojection error by view overlap."
+  },
+  {
+    "title": "ThinkAct: Vision-Language-Action Reasoning via Reinforced Visual Latent Planning",
+    "idea": "ThinkAct trains a high-level visual planner with rewards for goal completion and trajectory consistency, then compresses plans into latent representations that guide a low-level action model.",
+    "direction": "Use deviations from planned actions to trigger local replanning and help robots recover from external disturbances during long tasks.",
+    "control": "In simulation, fix disturbance timing and the number of replanning events, then compare recovery time and success rates for periodic, random, and deviation-triggered replanning."
+  },
+  {
+    "title": "VTool-R1: VLMs Learn to Think with Images via Reinforcement Learning on Multimodal Tool Use",
+    "idea": "VTool-R1 integrates image editing tools into reinforcement learning rollouts and uses outcome rewards to teach a model when and how to edit images.",
+    "direction": "Balance expected accuracy gains against tool costs to avoid unnecessary edits on easy questions.",
+    "control": "Fix the tool set and total inference budget, compare unrestricted calls, fixed call counts, and rewards that account for cost, and report accuracy and calls by question type."
+  },
+  {
+    "title": "RECAP: Looking Once Is Not Enough for Vision-Language Reasoning",
+    "idea": "RECAP identifies when a model revisits visual evidence during extended reasoning and uses those moments to distribute the final reinforcement learning reward across tokens.",
+    "direction": "Test whether overlap with the target region can distinguish useful visual revisits from strong responses to irrelevant regions.",
+    "control": "Fix the number and timing of revisits and compare drops in accuracy after masking the target, an equally sized background patch, or a random region."
+  },
+  {
+    "title": "Location Not Found: Exposing Implicit Local and Global Biases in Multilingual LLMs",
+    "idea": "LocQA uses multilingual questions with unspecified locales to reveal regional defaults and distinguish biases shared across languages from regional differences within a language.",
+    "direction": "Assess how asking for clarification or providing answers for several locales affects bias when a query lacks geographic context.",
+    "control": "Randomly assign prompts for a direct answer, clarification, or multiple locale-specific answers to a common question set and report accuracy and extra dialogue turns by locale."
+  },
+  {
+    "title": "Mitigating Visual Forgetting via Take-along Visual Conditioning for Multi-modal Long CoT Reasoning",
+    "idea": "TVC diagnoses visual forgetting by removing images at different stages of extended reasoning, then restores images at key moments and dynamically prunes redundant visual tokens.",
+    "direction": "Use newly mentioned entities and relations to decide when to refresh visual evidence as a solution unfolds.",
+    "control": "Hold the number of image insertions and total visual tokens fixed, compare periodic, random, and entity-triggered insertions, and report visual error rates by reasoning length."
+  },
+  {
+    "title": "Does Reinforcement Learning Really Incentivize Reasoning Capacity in LLMs Beyond the Base Model?",
+    "idea": "The authors vary the sampling budget and analyze solution coverage to distinguish gains in first-try accuracy from expansion of the set of solvable problems.",
+    "direction": "Determine whether newly solved multimodal problems reflect better image recognition or new reasoning paths.",
+    "control": "Test the base and reinforcement-trained models on the same items using either original images or verified factual descriptions, then compare solved sets across sampling budgets."
+  },
+  {
+    "title": "Core-to-Global Reasoning for Compositional Visual Question Answering",
+    "idea": "CTGR extracts core and global features from images and questions, aligns the modalities, and filters redundant information as it combines cues for compositional question answering.",
+    "direction": "Test whether filtering preserves objects that connect multiple relational steps, even when those objects have little direct relevance to the answer.",
+    "control": "Fix the number of retained regions and compare protecting bridge objects, protecting random objects, and selecting by relevance alone, stratifying accuracy by relation-chain length."
+  },
+  {
+    "title": "SeePhys: Does Seeing Help Thinking? – Benchmarking Vision-Based Physics Reasoning",
+    "idea": "SeePhys separates physics questions that can be solved from text alone from those requiring diagrams to test visual interpretation and physical reasoning across difficulty levels and diagram types.",
+    "direction": "Estimate how numerical reading, structural recognition, and physical reasoning each contribute to errors and trace how diagram misreadings affect later calculations.",
+    "control": "Keep the solution prompt fixed and supply verified values, connections, or both for the same items, then report the fraction of corrected errors for each diagram type."
+  },
+  {
+    "title": "The GaoYao Benchmark: A Comprehensive Framework for Evaluating Multilingual and Multicultural Abilities of Large Language Models",
+    "idea": "GaoYao uses expert-reviewed localized questions to evaluate general multilingual, cross-cultural, and monocultural abilities separately, revealing differences that aggregate scores can hide.",
+    "direction": "Study how gaps in cultural knowledge and unnatural translations each affect model rankings and identify which items most need local expert review.",
+    "control": "Fix the target concepts and language coverage, independently vary native-expert rewriting and access to cultural context, and compare subgroup rankings and accuracy across all four conditions."
+  },
+  {
+    "title": "VGR: Visual Grounded Reasoning",
+    "idea": "VGR locates relevant regions during multimodal reasoning and replays the corresponding visual memory so that local details can inform the answer.",
+    "direction": "Identify when cached local features suffice and when the model needs to encode a target region again at higher resolution.",
+    "control": "Hold proposals and output length fixed, compare cached replay, fresh encoding, and replay from misaligned regions, and report accuracy and inference cost by target size."
+  }
+]

@@ -1,0 +1,122 @@
+[
+  {
+    "title": "Evolving, Not Training: Training-Free Reasoning Segmentation via Evolutionary Prompting",
+    "idea": "用多轮生成、评估和改写提示替代参数训练，通过几何与语义信息筛选更适合推理分割的候选提示。",
+    "direction": "研究修改指令中的关系词和修改空间提示各能修复哪类错分，按错误类型选择下一轮操作。",
+    "control": "固定候选数量和分割调用次数，对比随机改写、仅改关系词、仅改空间提示和自适应改写的目标命中率。"
+  },
+  {
+    "title": "Unlocking Motion in Expressions: Temporal Calibration for Referring Video Object Segmentation",
+    "idea": "从指代表达中提取运动线索，在与表达相关的时间阶段中调整运动信息对视频分割决策的影响。",
+    "direction": "检验模型能否在同一视频里根据动作词改变目标选择，同时保持对外观描述的稳定响应。",
+    "control": "筛选含相似物体和不同运动方向的视频，构造只替换动作词的成对指令，比较开关运动校准后的切换正确率。"
+  },
+  {
+    "title": "BiRIS: A Parameter-Efficient Bidirectional Cross-Modal Alignment Framework for Referring Image Segmentation",
+    "idea": "在冻结的视觉语言骨干多层之间建立紧凑的双向交互，再以句子语义调节局部视觉特征来分割目标。",
+    "direction": "研究双向对齐能否减少同类物体之间的属性错配，以及哪一层对细粒度属性最敏感。",
+    "control": "对齐可训练参数量，比较单向、双向和层间错位的交互方式，在属性互换样本上统计目标命中率与边界精度。"
+  },
+  {
+    "title": "WorldVLM: Distilling World Model Imagination into VLMs for Dynamic Spatial Reasoning",
+    "idea": "让世界模型根据相机轨迹合成未来视图，双向训练视觉语言模型从动作预测结果和从结果反推动作。",
+    "direction": "探索训练时见过的相机运动能否组合成新的运动序列，支持模型在真实场景中预测遮挡变化。",
+    "control": "按运动组合划分训练和测试，固定样本数对比正向、逆向和双向监督，在合成与真实场景分别评测。"
+  },
+  {
+    "title": "ADROIT: Adaptive Decision for Reasoning-Optimized Interleaved Thought in Multimodal Reasoning",
+    "idea": "用视觉信息充分性判断何时向推理链插图，再以最优传输挑选紧凑的相关证据，减少插图对生成的干扰。",
+    "direction": "研究模型推理出错前能否及时发现视觉信息不足，区分有益回看与打断推理的冗余插图。",
+    "control": "固定每题插入次数和视觉词元数，交叉比较触发时机与证据选择方式，统计答错转答对及答对转答错的比例。"
+  },
+  {
+    "title": "Explaining Chain-of-Thought Reasoning in Vision-Language Models via Interactions",
+    "idea": "把视觉语言模型的输出分数拆成提示变量之间的交互项，用其复杂度、邻接性和跨模态变化分析推理模式。",
+    "direction": "检验高交互强度的推理步骤是否真正依赖图像中的关键对象，并排除词序相邻带来的表面效应。",
+    "control": "按词距和长度匹配高低交互片段，再分别遮蔽相关区域和等面积背景，比较答案概率变化。"
+  },
+  {
+    "title": "StateTrace: An Object-Centric Framework for Hidden-State Spatiotemporal Reasoning in Long Videos",
+    "idea": "将物体轨迹、相互关系和状态变化写入时空记忆，按问题检索相关事件以推断长视频中不可见物体的状态。",
+    "direction": "研究物体消失后哪些交互事件足以推翻先前状态，避免模型把过期记忆直接当成当前事实。",
+    "control": "保持遮挡时长一致，分别保留、移除或打乱关键交互事件，比较状态延续题与状态改变题的正确率。"
+  },
+  {
+    "title": "Do Multimodal Models See What They Reason About? Measuring the Information-Access Ceiling for Visual Reasoning",
+    "idea": "通过逐题选择最有效感知工具估计冻结模型的可达表现，再用证据缺口诊断指导实际工具选择。",
+    "direction": "研究估计出的工具收益能否跨视觉骨干迁移，并量化新模型从错选工具到理想选择之间还差多少。",
+    "control": "固定工具池和调用预算，对照随机路由、置信度路由与证据缺口路由，逐模型计算距离事后最优选择的差距。"
+  },
+  {
+    "title": "Perception Chains: Stabilizing Multimodal Reasoning with Explicit Visual Intermediates",
+    "idea": "把每步结论绑定到明确的视觉区域与属性，用稳定性损失约束对应隐状态，并仅重新定位与答案冲突的证据。",
+    "direction": "研究对单步证据做局部修复是否足以纠正后续推理，还是需要重新生成所有依赖该证据的步骤。",
+    "control": "向已核验轨迹植入一次区域错配，对比局部重定位、重算依赖步骤与全链重写，记录恢复率和生成成本。"
+  },
+  {
+    "title": "PLUME: Latent Reasoning Based Universal Multimodal Embedding",
+    "idea": "逐步将显式推理训练转为由语义锚点引导的连续隐状态计算，在检索时用少量隐步骤形成多模态嵌入。",
+    "direction": "探索视频和视觉文档是否适合不同的隐推理步数，并让查询中的证据密度决定停止时机。",
+    "control": "在相同平均计算预算下对比固定步数、按输入长度分配和按证据密度分配，分模态报告召回率与尾部延迟。"
+  },
+  {
+    "title": "HRSeg: High-Resolution Visual Perception and Enhancement for Reasoning Segmentation",
+    "idea": "裁切高分辨率输入并融合局部与全局视觉特征，再用细粒度图像信息强化掩码特征与文本之间的对齐。",
+    "direction": "研究复杂指令里哪些目标值得局部放大，以有限的视觉预算兼顾小物体定位与全局语义。",
+    "control": "固定处理的图像块数，对比均匀切块、随机切块和指令引导切块，按目标面积报告掩码与边界精度。"
+  },
+  {
+    "title": "A Filtering Framework for Semi-online Referring Video Object Segmentation",
+    "idea": "将视频指代分割建模为随时间更新目标状态的滤波问题，使同一模型能处理在线、分段和离线视频。",
+    "direction": "研究跨片段保留多久的目标状态最有利于遮挡恢复，同时避免过时信息导致持续跟错对象。",
+    "control": "固定片段长度和可见帧数，对照片段间重置、全程保留与按置信度更新状态，统计跨段身份切换率。"
+  },
+  {
+    "title": "SeqVLM: Proposal-Guided Multi-View Sequences Reasoning via VLM for Zero-Shot 3D Visual Grounding",
+    "idea": "先筛选三维候选实例并投影到真实多视图序列，再动态安排视觉语言模型逐轮辨别文本所指的目标。",
+    "direction": "让视角选择优先消除相似候选之间的歧义，研究怎样用更少图像区分前后关系与遮挡。",
+    "control": "固定候选集合和视图数量，对照均匀选视角、最大可见面积与最大候选差异策略，比较三维定位准确率。"
+  },
+  {
+    "title": "Draw with Thought: Unleashing Multimodal Reasoning for Scientific Diagram Generation",
+    "idea": "用从粗到细的规划拆解科学图表，再按结构生成并校验可编辑的绘图代码，保留节点和连线的语义。",
+    "direction": "研究如何在重建时保留箭头方向和跨模块依赖，减少外观相像但技术含义被改写的错误。",
+    "control": "在相同生成预算下比较直接写代码、先规划和加入结构校验，分别统计节点召回、方向正确率与可编辑性。"
+  },
+  {
+    "title": "LVLM_CSP: Accelerating Large Vision Language Models via Clustering, Scattering, and Pruning for Reasoning Segmentation",
+    "idea": "先聚类选取少量视觉词元进行粗推理，再展开细粒度分析并在后层剪枝，降低推理分割的计算量。",
+    "direction": "探索目标尺寸和关系链长度能否用于调节剪枝深度，防止过早删除区分同类物体的局部证据。",
+    "control": "在相同平均计算量下比较固定剪枝、分阶段剪枝与按问题自适应剪枝，按尺寸和关系复杂度统计错分率。"
+  },
+  {
+    "title": "StreamingCoT: A Dataset for Temporal Dynamics and Multimodal Chain-of-Thought Reasoning in Streaming VideoQA",
+    "idea": "通过逐秒描述和语义分段构造答案随视频进展变化的问题，再按物体状态转移生成经过人工核验的推理链。",
+    "direction": "研究模型能否在新证据出现时及时修正先前答案，并识别尚不足以作答的时间区间。",
+    "control": "固定可见视频前缀，对比直接作答、显式状态记录与随机打乱状态记录，统计纠错延迟和过早作答率。"
+  },
+  {
+    "title": "VER-Bench: Evaluating MLLMs on Reasoning with Fine-Grained Visual Evidence",
+    "idea": "为问题标注细小视觉线索及其推导依据，联合评估多模态模型发现局部细节和结合常识推理的能力。",
+    "direction": "研究模型答对时究竟使用了哪些局部线索，并量化无关但显眼区域对证据选择的干扰。",
+    "control": "分别遮蔽已标注线索、同面积背景和显眼干扰物，在同题上比较答案翻转率与证据定位准确率。"
+  },
+  {
+    "title": "Embodied-R: Collaborative Framework for Activating Embodied Spatial Reasoning in Foundation Models via Reinforcement Learning",
+    "idea": "让视觉语言大模型提取第一视角视频中的信息，再用考虑推理与答案逻辑一致性的奖励训练较小语言模型做空间推断。",
+    "direction": "研究如何在感知端保留会改变空间关系的关键帧，防止小模型根据不完整的场景描述推导错误路线。",
+    "control": "固定推理模型和描述长度，对比均匀采样、转向时采样与随机采样，在相同路线问题上统计方向判断错误。"
+  },
+  {
+    "title": "WaveCL: Wavelet Calibration Learning for Referring Video Object Segmentation",
+    "idea": "先用视频内容校准指代表达的语义，再以文本引导小波特征提取目标细节，改善掩码边界与跨帧完整性。",
+    "direction": "探索运动模糊、细长结构和纹理干扰分别影响哪些频带，按场景决定保留的小波细节。",
+    "control": "在相同特征预算下分别移除高频、低频和随机频带，按运动速度与目标宽度统计边界精度和帧间一致性。"
+  },
+  {
+    "title": "Mitigating Query Selection Bias in Referring Video Object Segmentation",
+    "idea": "把视频指代查询拆为外观、帧内关系和帧间运动三部分，结合图文信息动态生成查询以减少干扰物误选。",
+    "direction": "研究外观与运动线索相互矛盾时，能否根据指令明确指定的关系调节三类查询的权重。",
+    "control": "保持视频不变，仅交换指令中的外观、关系或动作词，对照单一和三类查询模型，统计相似目标误选率。"
+  }
+]

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 166 110" role="img" aria-label="VZ">
+  <defs>
+    <linearGradient id="metal" x1="0" x2=".12" y1="0" y2="1">
+      <stop stop-color="#fff"/><stop offset=".33" stop-color="#f1f6ff"/>
+      <stop offset=".51" stop-color="#b6c5dd"/><stop offset=".54" stop-color="#dbe6f6"/>
+      <stop offset="1" stop-color="#fff"/>
+    </linearGradient>
+    <linearGradient id="fire" x1=".08" y1=".98" x2=".7" y2="0">
+      <stop stop-color="#d52124"/><stop offset=".63" stop-color="#ff4929"/><stop offset="1" stop-color="#ff9550"/>
+    </linearGradient>
+    <radialGradient id="flare">
+      <stop stop-color="#ffb443"/><stop offset=".32" stop-color="#ff6729" stop-opacity=".55"/><stop offset="1" stop-color="#ff4217" stop-opacity="0"/>
+    </radialGradient>
+    <path id="vz" d="M12 18H39L52 66 84 18H110L58 93H39ZM116 18H164L159 36 105 74H151L146 93H66L79 74 132 37H103Z"/>
+  </defs>
+  <path fill="url(#fire)" d="M99 13C58 -9 9 7 3 53 1 68 8 84 21 94L17 85C-4 47 26 -3 99 13ZM27 95C55 118 96 101 109 75L103 78C85 100 58 106 27 95Z"/>
+  <use href="#vz" y="3" fill="#54647e"/>
+  <use href="#vz" fill="url(#metal)"/>
+  <path fill="#fff" d="M12 18H39L36 21H17L39 93ZM52 66 84 18H110L104 21H85ZM116 18H164L159 21H117L103 37Z"/>
+  <path fill="#788ca7" d="M39 93 42 89H56L110 18 58 93ZM103 37H132L140 34H108ZM66 93 74 89H143L151 74 146 93Z"/>
+  <path fill="url(#fire)" d="M80 18 52 59 69 18ZM143 73 162 67 152 89 156 73Z"/>
+  <circle cx="11" cy="34" r="13" fill="url(#flare)"/>
+  <circle cx="11" cy="34" r="4.2" fill="#ff6b31"/>
+  <path fill="#fff3cd" d="M11 27 12 33 23 34 12 35 11 41 10 35 0 34 10 33Z"/>
+</svg>

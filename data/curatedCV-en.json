@@ -1,0 +1,242 @@
+[
+  {
+    "title": "SegCompass: Exploring Interpretable Alignment with Sparse Autoencoders for Enhanced Reasoning Segmentation",
+    "idea": "Sparse autoencoders map reasoning text and image tokens into a shared concept space, where selected concepts yield spatial heatmaps that guide mask prediction.",
+    "direction": "How can we trace each language concept to its image location and its contribution to the final mask?",
+    "control": "Freeze the segmentation head and suppress highly activated, random, or irrelevant concepts in equal numbers. Compare changes in target-region heatmaps and drops in mask IoU."
+  },
+  {
+    "title": "PixDLM: A Dual-Path Multimodal Language Model for UAV Reasoning Segmentation",
+    "idea": "A benchmark of 10,000 high-resolution UAV images separates reasoning segmentation into spatial, attribute, and scene questions, with a dual-path pixel-level model as a baseline.",
+    "direction": "How do aerial viewpoints and extreme variations in object scale affect different types of referential reasoning?",
+    "control": "Downsample the same images at several rates. Report target identification accuracy and mask IoU by reasoning type and target area in pixels."
+  },
+  {
+    "title": "Reinforcing Video Object Segmentation to Think before it Segments",
+    "idea": "Structured reasoning links video semantics to single-frame localization, while a joint reward for spatial alignment and temporal consistency guides keyframe selection and segmentation.",
+    "direction": "Can a model identify the decisive moment and then track the referred object consistently throughout a video?",
+    "control": "Cross structured reasoning initialization with a temporal consistency reward in a 2 × 2 design. Measure keyframe localization, per-frame boundary quality, and identity switches across frames."
+  },
+  {
+    "title": "APPO: Attention-guided Perception Policy Optimization for Video Reasoning",
+    "idea": "APPO groups tokens from candidate answers that attend most strongly to the same keyframe and assigns fine-grained reinforcement learning rewards to those tokens.",
+    "direction": "Can shared attention patterns across candidate answers improve perception of video details without dense frame annotations?",
+    "control": "Match the number of sampled answers and total reward magnitude. Compare sequence-level rewards, grouping by attended frame, and random grouping on detail and reasoning questions separately."
+  },
+  {
+    "title": "EgoProx: Evaluating MLLMs on Egocentric 3D Proximity Reasoning Across a Cognitive Hierarchy",
+    "idea": "EgoProx probes body–object proximity from an egocentric viewpoint at four levels of behavior spanning intention, exploration, exploitation, and continuous action.",
+    "direction": "Where does the gap emerge between perceiving distance and using it to plan actions?",
+    "control": "Pair single-step proximity questions with multistep action questions in the same scenes. Supply ground-truth distances to separate distance estimation errors from action reasoning errors."
+  },
+  {
+    "title": "Unifying Perception and Action: A Hybrid-Modality Pipeline with Implicit Visual Chain-of-Thought for Robotic Action Generation",
+    "idea": "A shared sequence of autoregressively generated discrete latent tokens decodes into both future frames and robot actions, bringing visual dynamics into action planning.",
+    "direction": "Can a shared representation of future states reduce conflicts between visual prediction and motor control during training?",
+    "control": "Match the backbone, demonstration data, and parameter count. Compare action-only prediction, independent prediction heads, and shared latent tokens on action success and future-frame prediction error."
+  },
+  {
+    "title": "ActiveVLA: Injecting Active Perception into Vision-Language-Action Models for Precise 3D Robotic Manipulation",
+    "idea": "ActiveVLA locates critical 3D regions through multiview projection, selects complementary views with minimal occlusion, and zooms in for precise manipulation.",
+    "direction": "Can a robot use its current task to decide where to look next and at what resolution?",
+    "control": "Match the number of views and visual token budget. Compare fixed views, active view selection, and active selection with local zoom, reporting success by occlusion level."
+  },
+  {
+    "title": "ZOO-Prune: Training-Free Token Pruning via Zeroth-Order Gradient Estimation in Vision-Language Models",
+    "idea": "ZOO-Prune perturbs a lightweight projection layer to estimate how sensitive model outputs are to each visual token, then retains the most influential tokens.",
+    "direction": "Can responses to small perturbations identify useful visual information without backpropagation or additional training?",
+    "control": "Fix the token retention rate and compare rankings based on attention, feature diversity, and perturbation sensitivity. Measure accuracy on fine-detail questions and end-to-end latency including token selection."
+  },
+  {
+    "title": "OpenVision 2: A Family of Generative Pretrained Visual Encoders for Multimodal Learning",
+    "idea": "OpenVision 2 pretrains visual encoders solely through image caption generation, removing the separate text encoder and contrastive loss.",
+    "direction": "Can purely generative training learn transferable visual features with less GPU memory and training time?",
+    "control": "Use the same image–text data and visual backbone. Compare generation alone with generation plus contrastive learning under matched sample counts and, separately, matched GPU hours, then evaluate with the same language model."
+  },
+  {
+    "title": "Re-Align: Structured Reasoning-guided Alignment for In-Context Image Generation and Editing",
+    "idea": "Re-Align separately specifies the target semantics and their correspondence to each reference image in a structured reasoning trace, then rewards agreement between the trace and the generated image.",
+    "direction": "How can multi-reference generation and editing prevent a correctly understood attribute from appearing on the wrong object?",
+    "control": "Fix the prompts and references. Compare free-form reasoning, structured reasoning, and structured reasoning with a consistency reward, counting semantic omissions and reference mismatches separately."
+  },
+  {
+    "title": "Molmo2: Open Weights and Data for Vision-Language Models with Video Understanding and Grounding",
+    "idea": "Molmo2 jointly trains multi-image understanding, video question answering, pointing, and pixel tracking with bidirectional visual attention and token weighting in an open training pipeline.",
+    "direction": "Can video-language models identify the evidence behind their answers and track the relevant objects over time?",
+    "control": "Keep the training set size fixed and progressively replace ordinary question–answer pairs with pointing and tracking examples. Measure video QA, counting, and localization together."
+  },
+  {
+    "title": "Spatial-Aware VLA Pretraining through Visual-Physical Alignment from Human Videos",
+    "idea": "Before robot policy learning, 3D visual and action annotations from human demonstrations align 2D semantic features with physical structure.",
+    "direction": "Can large-scale human video provide the spatial supervision missing from robot demonstrations and improve action localization under viewpoint changes?",
+    "control": "Match video counts and downstream demonstrations. Compare 2D pretraining alone, added 3D visual supervision, and additional 3D action supervision on manipulation success from unseen viewpoints."
+  },
+  {
+    "title": "AgentDet: A Shared-Blackboard Multi-Agent Framework for Zero-/Few-Shot Object Detection",
+    "idea": "Four agents share a blackboard for search, localization, organization, and judgment, with training confined to the visual encoder and detection head used for the final decision.",
+    "direction": "Can reusable proposals and category knowledge reduce the annotations and parameter updates needed to detect new classes?",
+    "control": "Use the same few-shot split and match model calls. Compare shared and private agent records with repeated judgments by one model, reporting detection accuracy for new and base classes."
+  },
+  {
+    "title": "RMIR: A Benchmark Dataset for Reasoning-Intensive Multimodal Image Retrieval",
+    "idea": "RMIR pairs images and text in queries that require reasoning about object function, temporal order, or causality to retrieve the target image.",
+    "direction": "How well do retrieval systems handle implicit relations beyond visual similarity?",
+    "control": "Rewrite each reasoning query as a direct description of the target. Measure the recall gap on the same image collection for each of the three relation types."
+  },
+  {
+    "title": "JarvisEvo: Towards a Self-Evolving Photo Editing Agent with Synergistic Editor-Evaluator Optimization",
+    "idea": "JarvisEvo interleaves visual and textual reasoning with repeated tool calls and result checks while jointly optimizing the photo editor and its evaluator.",
+    "direction": "How can automatic editing avoid unintended changes and overfitting to a fixed evaluator?",
+    "control": "Fix the tools and call budget. Compare a frozen evaluator with a jointly trained one using independent blind ratings and pixel differences outside the requested edit region."
+  },
+  {
+    "title": "Beyond Multiple Choice: Verifiable OpenQA for Robust Vision-Language RFT",
+    "idea": "The method converts multiple-choice questions into automatically verifiable open questions by answer type, limiting opportunities to exploit answer options during reinforcement fine-tuning.",
+    "direction": "How much of a vision-language model’s score comes from answer options, and how much reflects independent answer generation?",
+    "control": "Train separate models on multiple-choice and open versions of the same questions. Test both with the original options, shuffled options, and no options."
+  },
+  {
+    "title": "SAGE: Training Smart Any-Horizon Agents for Long Video Reasoning with Reinforcement Learning",
+    "idea": "SAGE uses synthetic data and reinforcement learning to train a controller that answers questions about simple videos in one pass and revisits long videos as needed.",
+    "direction": "Can a video model adapt its viewing rounds and computation to question difficulty and the distribution of evidence over time?",
+    "control": "Match the average number of decoded frames. Compare one-pass uniform sampling, a fixed number of viewing rounds, and adaptive viewing, reporting accuracy and latency by video duration."
+  },
+  {
+    "title": "Self-Corrected Image Generation with Explainable Latent Rewards",
+    "idea": "A lightweight corrector converts structured image critiques from a multimodal model into differentiable latent updates that fix semantic and spatial errors during generation.",
+    "direction": "How can a diagnosis of an image error guide a targeted correction in the next generation step?",
+    "control": "Match the initial noise and number of model calls. Compare regeneration, scalar reward guidance, and structured feedback on relation repair rates and changes outside the affected regions."
+  },
+  {
+    "title": "HERBench: A Benchmark for Multi-Evidence Integration in Video Question Answering",
+    "idea": "HERBench requires evidence from at least three disjoint video segments per question and measures integration difficulty by the smallest set of frames needed for a correct answer.",
+    "direction": "How can we distinguish missed keyframes from failures to integrate evidence that the model has already found?",
+    "control": "Present each question with model-selected frames, all ground-truth evidence frames, and evidence missing one clue. Compare accuracy and error types across the three conditions."
+  },
+  {
+    "title": "ZoomEarth: Active Perception for Ultra-High-Resolution Geospatial Vision-Language Tasks",
+    "idea": "ZoomEarth uses region-level rewards to teach a model to crop and zoom into ultra-high-resolution remote sensing images, revisiting information-rich areas as each question requires.",
+    "direction": "How can a limited visual budget prioritize the details that matter for a given geospatial task?",
+    "control": "Match the total input pixel count. Compare uniform tiling, random zoom, and active zoom, measuring accuracy and crop hit rates for global, regional, and small-object questions."
+  },
+  {
+    "title": "HyperSeg: Hybrid Segmentation Assistant with Fine-grained Visual Perceiver",
+    "idea": "HyperSeg combines hybrid entity recognition, fine-grained visual perception, and temporal adapters in one vision-language model for conventional and reasoning segmentation across images and videos.",
+    "direction": "How can a general-purpose segmenter handle complex instructions, precise boundaries, and temporal consistency together?",
+    "control": "Freeze the language backbone and remove each of the three components in turn. Compare semantic selection errors and boundary errors on image and video reasoning segmentation tasks."
+  },
+  {
+    "title": "TSAM: Temporal SAM Augmented with Multimodal Prompts for Referring Audio-Visual Segmentation",
+    "idea": "TSAM adds a temporal branch to the SAM image encoder and generates sparse and dense prompts from audio, video, and text to locate referred objects in dynamic scenes.",
+    "direction": "Can sound and timing help a video segmenter distinguish visually similar sound sources?",
+    "control": "Fix the video and text, then compare original, muted, and time-shifted audio. Report mask quality and object selection errors by the number of same-class objects."
+  },
+  {
+    "title": "Feat2GS: Probing Visual Foundation Models with Gaussian Splatting",
+    "idea": "Feat2GS decodes the geometry and texture of 3D Gaussians from image features without camera pose annotations, then probes each representation through novel-view synthesis.",
+    "direction": "How much spatial and appearance information do different 2D vision foundation models retain when 3D ground truth is unavailable?",
+    "control": "Fix the readout head and training images. Swap the input features to the geometry and texture branches separately, then compare structural error and appearance fidelity at identical novel viewpoints."
+  },
+  {
+    "title": "Prompt-CAM: Making Vision Transformers Interpretable for Fine-Grained Analysis",
+    "idea": "Prompt-CAM learns a prompt for each fine-grained class and uses its multihead attention maps to reveal local features that distinguish similar species or product models.",
+    "direction": "Can classification explanations pinpoint the specific parts that distinguish closely related classes?",
+    "control": "On the same frozen backbone, occlude equal areas of high response in class-prompt maps and gradient heatmaps. Measure the drop in confidence for the correct class relative to its closest alternatives."
+  },
+  {
+    "title": "Scaling up Image Segmentation across Data and Tasks",
+    "idea": "Cross-attention dynamically fuses different segmentation queries, while synthetic masks and descriptions expand pixel-level and open-vocabulary training data.",
+    "direction": "How much does generalization to open-world segmentation improve with more examples versus a broader range of tasks?",
+    "control": "Match training steps across larger single-task, size-matched multitask, and larger multitask datasets. Compare static concatenation with dynamic query fusion on unseen classes."
+  },
+  {
+    "title": "Lifting the Veil on Visual Information Flow in MLLMs: Unlocking Pathways to Faster Inference",
+    "idea": "The model varies visual token pruning by layer to account for early image–text interaction and later aggregation within the visual stream.",
+    "direction": "Can identifying when visual information enters language representations reveal the least disruptive point for image compression?",
+    "control": "Match total computation and compare one-time input pruning, equal-rate pruning at each layer, and layer-specific pruning guided by information flow. Measure text recognition and spatial QA accuracy."
+  },
+  {
+    "title": "GENMANIP: LLM-driven Simulation for Generalizable Instruction-Following Manipulation",
+    "idea": "GENMANIP combines scene graphs generated by a language model with 3D assets to create diverse tabletop scenes for comparing robot policies in a shared simulator.",
+    "direction": "How do changes in object identity, layout, and instructions separately affect generalization in robotic manipulation?",
+    "control": "Keep the target action fixed and vary object appearance, scene layout, or instruction wording one at a time. Compare modular and end-to-end policies from matched initial states."
+  },
+  {
+    "title": "Tracktention: Leveraging Point Tracking to Attend Videos Faster and Better",
+    "idea": "Tracktention computes temporal attention along tracked point trajectories to align features of moving objects across video frames.",
+    "direction": "Can a video model aggregate the history of a physical point even when it moves far across the frame?",
+    "control": "Match the number of attention samples. Compare fixed coordinates, actual trajectories, and shuffled trajectories, reporting prediction jitter and computation time by motion magnitude."
+  },
+  {
+    "title": "GREAT: Geometry-Intention Collaborative Inference for Open-Vocabulary 3D Object Affordance Grounding",
+    "idea": "GREAT combines stable object geometry with analogical reasoning about possible interactions to locate the 3D regions where a requested action is feasible.",
+    "direction": "Can joint constraints from geometry and action intent generalize affordance grounding to unfamiliar objects and instructions?",
+    "control": "Vary the requested action for a fixed object, then vary the object for a fixed action. Compare region hit rates for geometry alone, intent alone, and joint reasoning."
+  },
+  {
+    "title": "Document Haystacks:  Vision-Language Reasoning Over Piles of 1000+ Documents",
+    "idea": "Specialized visual encoders jointly retrieve evidence from over a thousand document images, and a question–document relevance module filters the results before answering.",
+    "direction": "How much of the difficulty in large document collections comes from visual retrieval versus understanding the retrieved pages?",
+    "control": "Keep the question and correct document fixed while adding more similar distractor pages. Compare a single encoder, multiple encoders, and direct access to the correct page using Recall@1 and answer accuracy."
+  },
+  {
+    "title": "DGSeg: Dynamic Gating of Semantic-Spatial Guided Predictions for Reasoning Segmentation",
+    "idea": "DGSeg predicts separate semantic and spatial masks, then trains a lightweight gate on their relative quality to combine the reliable regions of each.",
+    "direction": "Can localizing prompt conflicts prevent one misleading cue from distorting the entire segmentation mask?",
+    "control": "Perturb semantic descriptions and bounding boxes separately. Compare joint prompting, branch averaging, and dynamic gating, measuring IoU in conflict regions and changes in gate weights."
+  },
+  {
+    "title": "STAC: Selective Spatiotemporal Aggregation and Compression for Video Reasoning Segmentation",
+    "idea": "STAC uses a state-space model to scan space bidirectionally and time causally, then progressively compresses video tokens based on redundancy in the recurrent states.",
+    "direction": "Can a long-video segmenter cheaply capture changes across frames before deciding which details to discard?",
+    "control": "Match compression rates and compare compression immediately after encoding, compression after temporal scanning, and random compression. Report mask quality and latency by video duration and target motion."
+  },
+  {
+    "title": "ProLaViT: Learning Progressive Latent Visual Thoughts in Structured Latent Space",
+    "idea": "ProLaViT supervises latent states with its own visual encoder, using a global-to-local path for spatial questions and counterfactual checks for logical questions.",
+    "direction": "How can latent visual reasoning adapt to each task while keeping successive states distinct?",
+    "control": "Fix the number of latent states and swap the two reasoning paths across spatial and logical questions. Include a variant without the diversity loss, then compare accuracy and feature similarity between steps."
+  },
+  {
+    "title": "Latent Visual Diffusion Reasoning with Monte Carlo Tree Search",
+    "idea": "Motion keypoints guide Monte Carlo tree search through diffusion latents to find visual reasoning sequences that explain skill scores.",
+    "direction": "Can action quality assessment identify which motion segments and body parts influence the final score?",
+    "control": "Match the number of search nodes and compare observed keypoints, random keypoints, and unguided search. Occlude high-contribution segments and measure score changes and correlation with human ratings."
+  },
+  {
+    "title": "LaViT: Aligning Latent Visual Thoughts for Multi-modal Reasoning",
+    "idea": "Before answering, a student autoregressively reconstructs the teacher’s visual semantics and attention trajectories while progressively adjusting a perception gate to reduce language shortcuts.",
+    "direction": "When teacher and student agree on an answer, do they rely on the same image evidence, and can visual attention be distilled alongside the answer?",
+    "control": "Fix both models and the training set. Compare text-only distillation, added visual semantics, and additional trajectory supervision by measuring answer changes and teacher–student agreement after occluding key regions."
+  },
+  {
+    "title": "GEAR-Seg: A Grounded Explainable Agent for Reasoning Segmentation and Data Engine",
+    "idea": "GEAR-Seg generates class-agnostic mask proposals, describes region attributes for a language model to infer the target, and reuses the pipeline to generate question–answer pairs with masks.",
+    "direction": "How can proposal generation, attribute understanding, and logical filtering be inspected and reused independently in reasoning segmentation?",
+    "control": "Fix the mask proposals and compare class names, full attribute descriptions, and shuffled attributes. Then provide ground-truth proposals to quantify the limitation imposed by proposal recall."
+  },
+  {
+    "title": "Contrastive-Guided Self-Supervised Latent Visual Reasoning for Hallucination Mitigation",
+    "idea": "Visual contrasts automatically identify salient regions, and reinforcement learning aligns generated visual latent tokens with those regions to reduce reliance on auxiliary image annotations.",
+    "direction": "Can local evidence discovered through self-supervision curb hallucinations driven by language priors?",
+    "control": "Fix training questions, reward magnitude, and latent token count. Compare contrast-selected regions, area-matched random regions, and regions from mismatched images on hallucination rate and standard QA accuracy."
+  },
+  {
+    "title": "Exploring Efficient Reasoning Segmentation with Small Language Models",
+    "idea": "A small language model uses register tokens to gather text-conditioned spatial features and write them back into the visual sequence, sharing a visual encoder between reasoning and segmentation.",
+    "direction": "Can more effective spatial information transfer offset limited language capacity and reduce deployment costs for pixel-level reasoning?",
+    "control": "Independently toggle register tokens and visual encoder sharing while fixing the decoder head and training data. Measure mask IoU, peak GPU memory, and latency per image."
+  },
+  {
+    "title": "LatentPilot: Scene-Aware Vision-and-Language Navigation by Dreaming Ahead with Latent Visual Reasoning",
+    "idea": "LatentPilot learns action-induced visual changes from future observations during training and carries a visual latent state across navigation steps to anticipate the view after moving or turning.",
+    "direction": "Can a navigation policy predict action consequences while relying only on current and past observations at deployment?",
+    "control": "Train with actual future frames, future frames shuffled within trajectories, or no future supervision. Withhold future frames at test time and report turn decision accuracy and full-route success."
+  },
+  {
+    "title": "Where to Look Matters: Learning Influential Views for VLM-based 3D Visual Grounding",
+    "idea": "A lightweight selector learns from reasoning-model feedback to choose the most discriminative view of each candidate object for a frozen model to compare.",
+    "direction": "When does the view that best distinguishes similar 3D candidates differ from the view that shows the most of an object?",
+    "control": "Fix the view budget per candidate. Compare maximum visible area, random selection, and question-conditioned selection on grounding accuracy in scenes with multiple objects of the same class."
+  }
+]

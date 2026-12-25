@@ -1,0 +1,152 @@
+[
+  {
+    "title": "ThinkMorph: Emergent Properties in Multimodal Interleaved Chain-of-Thought Reasoning",
+    "idea": "让图像步骤实际改变可见内容，让文本步骤解释下一步操作，以互补的图文轨迹训练交错推理模型。",
+    "direction": "研究在什么题型下生成一幅新图比重复查看原图更有用，并让模型按需切换推理方式。",
+    "control": "固定模型、训练样本和推理预算，分别提供编辑后的图、重复原图与等长文字描述，比较逐题准确率。"
+  },
+  {
+    "title": "VisualPuzzles: Decoupling Multimodal Reasoning Evaluation from Domain Knowledge",
+    "idea": "用五类低专业知识门槛的视觉谜题评估多模态推理，减少先验学科知识对成绩的影响。",
+    "direction": "围绕相同推理规则设计不同专业背景的成对题目，检验模型是否能跨题材迁移规则。",
+    "control": "固定图形布局与答案选项，替换通用和专业术语，再比较给出术语表前后的配对准确率。"
+  },
+  {
+    "title": "Reinforcement Learning for Reasoning in Large Language Models with One Training Example",
+    "idea": "挑选单个数学样本训练带可验证奖励的策略，并与大样本训练对照，检验少量监督能激发多少推理能力。",
+    "direction": "找出决定单样本强化学习效果的题目属性，区分题目难度、答案格式与解题策略的影响。",
+    "control": "从同一题库按难度和格式分层抽样，用多组种子各训一题，固定更新次数后报告跨题均值和方差。"
+  },
+  {
+    "title": "Connecting the Dots: Training-Free Visual Grounding via Agentic Reasoning",
+    "idea": "把文本查询转成候选概念，让检测器提出区域，再由多模态描述和语言推理逐步筛选目标。",
+    "direction": "研究何时应重新生成候选框，何时只需要重排候选，减少零样本定位中的重复模型调用。",
+    "control": "固定每图调用预算，对照重新检测、只重排与自适应选择，分别报告候选召回和最终定位准确率。"
+  },
+  {
+    "title": "Scaling LLM Test-Time Compute Optimally Can be More Effective than Scaling Parameters for Reasoning",
+    "idea": "按题目难度分配推理时计算量，比较过程验证器搜索与迭代修订答案在不同预算下的效果。",
+    "direction": "研究模型在未见题型上能否可靠估计难度，并据此把额外计算分给最可能获益的题目。",
+    "control": "固定总计算量并计入难度估计开销，对比均分预算、打乱估计难度和按预测难度分配的正确率。"
+  },
+  {
+    "title": "Seeing Is Believing: Grounding Long-Video Understanding in Spatio-Temporal Visual Evidence",
+    "idea": "用时空证据评测长视频回答是否有据可查，同时让模型自适应筛选并压缩长视频里的视觉信息。",
+    "direction": "让压缩策略显式保留跨场景的因果线索，研究相隔很远的关键帧如何共同支持正确回答。",
+    "control": "在相同视觉词元预算下比较等间隔采样、语义筛选和跨场景配对保留，按证据间隔统计召回与答对率。"
+  },
+  {
+    "title": "SPARC: Separating Perception And Reasoning Circuits for Test-time Scaling of VLMs",
+    "idea": "先搜索并定位问题相关区域，再以选中区域为依据推理，使视觉感知与答案生成能分别分配计算量。",
+    "direction": "根据候选区域之间的歧义程度，动态决定把剩余预算用于高分辨率重看还是更长的语言推理。",
+    "control": "固定每题计算上限，对照等额分配、增加视觉预算和自适应分配，按目标尺度与干扰物数量分组评测。"
+  },
+  {
+    "title": "Improve Vision Language Model Chain-of-thought Reasoning",
+    "idea": "先给短答案补充生成式推理解释，再用短答案判断候选正误并构造偏好对，分两阶段训练视觉语言模型。",
+    "direction": "研究如何识别答案碰巧正确但中间推理出错的样本，避免结果监督强化错误的视觉依据。",
+    "control": "在相同候选池中按答案正确性或答案加证据一致性选取等量偏好对，固定优化步数并评估过程错误率。"
+  },
+  {
+    "title": "RSVP: Reasoning Segmentation via Visual Prompting and Multi-modal Chain-of-Thought",
+    "idea": "让多模态模型借助视觉提示推理并提出目标区域，再由独立的视觉语言分割模块细化目标掩码。",
+    "direction": "检验隐式指令中的目标推断和粗定位哪一环更限制分割表现，从而决定优先改进哪部分。",
+    "control": "固定分割器，交叉替换预测与标注的目标描述和候选框，分组比较四种组合下的掩码交并比。"
+  },
+  {
+    "title": "Time-MoE: Billion-Scale Time Series Foundation Models with Mixture of Experts",
+    "idea": "用稀疏专家扩展时间序列预测模型的总容量，每次预测只激活部分网络以控制计算开销。",
+    "direction": "研究季节、突变和长趋势是否需要不同专家，并检验这些分工能否迁移到未见领域。",
+    "control": "固定激活参数量与预测窗口，比较可学习路由、随机路由和固定领域路由，分段报告误差和延迟。"
+  },
+  {
+    "title": "GLUS: Global-Local Reasoning Unified into A Single Large Language Model for Video Segmentation",
+    "idea": "在同一多模态模型中用稀疏上下文帧推断全局目标，用连续查询帧与记忆库追踪局部掩码。",
+    "direction": "面向长时遮挡和目标重新出现的情形，研究何时刷新全局上下文能减少跨帧身份混淆。",
+    "control": "固定总帧数和记忆容量，对照等间隔刷新、随机刷新与遮挡触发刷新，统计重现后的身份切换及掩码质量。"
+  },
+  {
+    "title": "Fast Reasoning Segmentation for Images and Videos",
+    "idea": "用数字孪生表示拆分感知与推理，先蒸馏教师的推理链，再用分割准确性和推理质量的联合奖励微调小模型。",
+    "direction": "研究能否仅对指令中的关键关系进行蒸馏，使小模型在低延迟下保持对复杂目标的辨识能力。",
+    "control": "固定学生模型、教师样本和更新步数，比较完整推理链、关系摘要与等长随机片段的分割精度和时延。"
+  },
+  {
+    "title": "Unleashing the Intrinsic Visual Representation Capability of Multimodal Large Language Models",
+    "idea": "在语言模型的联合隐空间重建被遮蔽的视觉信息，为深层特征提供直接视觉监督，减轻视觉表示趋同。",
+    "direction": "探索在目标边界或易混淆物体上集中重建，能否让深层视觉表示保留更多空间细节。",
+    "control": "在相同遮蔽比例和训练步数下比较随机、边界与物体内部遮蔽，报告边界精度及逐层区域可分性。"
+  },
+  {
+    "title": "RBench-V: A Primary Assessment for Visual Reasoning Models with Multimodal Outputs",
+    "idea": "构建覆盖数学、物理、计数和游戏的多模态输出基准，用画辅助线等操作检验视觉推理能力。",
+    "direction": "将主动选择绘图操作与读懂绘制结果分开测量，确定模型在借助图像解题时的具体障碍。",
+    "control": "同题分组独立测试原图、标准辅助图、等量无关笔画与自主作图四种条件，记录绘图正确率与答题准确率。"
+  },
+  {
+    "title": "VideoScene: Distilling Video Diffusion Model to Generate 3D Scenes in One Step",
+    "idea": "将视频扩散先验蒸馏成受三维结构约束的一步场景生成器，并用策略网络按输入选择去噪跳步时刻。",
+    "direction": "探索依据输入视角重叠程度调节去噪强度，减轻低重叠区域中的几何扭曲和外观不一致。",
+    "control": "固定相机轨迹和渲染器，比较固定跳步、动态跳步与打乱跳步预测，按视角重叠率报告重投影误差。"
+  },
+  {
+    "title": "ThinkAct: Vision-Language-Action Reasoning via Reinforced Visual Latent Planning",
+    "idea": "用目标完成度和轨迹一致性奖励训练高层视觉规划器，再把规划压缩为隐表示来指导低层动作模型。",
+    "direction": "研究机器人受到外部扰动时，如何由动作偏差触发局部重规划并恢复长程任务。",
+    "control": "在仿真中固定扰动时间和重规划次数，对照周期触发、随机触发与偏差触发，比较恢复时间和任务成功率。"
+  },
+  {
+    "title": "VTool-R1: VLMs Learn to Think with Images via Reinforcement Learning on Multimodal Tool Use",
+    "idea": "将图像编辑工具接入强化学习采样过程，用最终结果奖励教模型决定何时调用工具以及如何加工图像。",
+    "direction": "让视觉工具选择同时考虑预期答题收益和调用成本，减少对简单题的无效图像编辑。",
+    "control": "固定工具集合和总推理预算，比较自由调用、固定次数与带成本奖励的策略，按题型统计正确率和调用次数。"
+  },
+  {
+    "title": "RECAP: Looking Once Is Not Enough for Vision-Language Reasoning",
+    "idea": "定位长推理中模型重新关注图像证据的时刻，用这些时刻调整强化学习中最终奖励对各词元的分配。",
+    "direction": "探索能否用与目标区域的实际重合度验证视觉回看的有效性，排除回看无关区域的高响应。",
+    "control": "固定回看次数与时间位置，分别遮蔽目标区域、同面积背景和随机区域，比较各组答案正确率下降幅度。"
+  },
+  {
+    "title": "Location Not Found: Exposing Implicit Local and Global Biases in Multilingual LLMs",
+    "idea": "用未指定地区的多语问题揭示模型默认采用的地区知识，区分跨语言共享的偏好和同一语言内部的地区差异。",
+    "direction": "研究遇到地区信息不足时，模型应主动询问还是给出多地答案，并衡量两种做法对地区偏差的影响。",
+    "control": "对同一组题随机分配直接作答、先澄清和列举多地答案三种提示，逐地区统计准确率和额外对话轮数。"
+  },
+  {
+    "title": "Mitigating Visual Forgetting via Take-along Visual Conditioning for Multi-modal Long CoT Reasoning",
+    "idea": "通过分阶段移除图像诊断长推理中的视觉遗忘，再在关键阶段补充图像并动态删减冗余视觉词元。",
+    "direction": "根据推理文本中新出现的实体和关系决定何时补充图像，让视觉证据随问题求解进度更新。",
+    "control": "固定补图次数和视觉词元总数，比较均匀补图、随机补图与实体触发补图，按推理长度统计视觉错误率。"
+  },
+  {
+    "title": "Does Reinforcement Learning Really Incentivize Reasoning Capacity in LLMs Beyond the Base Model?",
+    "idea": "通过改变采样次数并分析解答覆盖范围，区分强化学习提高单次答对概率与扩大可解题集合这两种效果。",
+    "direction": "研究多模态任务中新增的成功样本究竟来自更好的图像识别，还是来自新的推理路径。",
+    "control": "在同一批题上用原图和核验过的事实描述分别测试基础模型与强化学习模型，比较不同采样预算下的解题集合。"
+  },
+  {
+    "title": "Core-to-Global Reasoning for Compositional Visual Question Answering",
+    "idea": "从图像与问题中提取核心及全局特征，通过跨模态对齐与冗余过滤，逐步融合有助于组合问答的语义线索。",
+    "direction": "研究过滤机制能否保留多跳关系中的桥接物体，避免删掉与答案表面关联较弱的中间线索。",
+    "control": "固定保留区域数，分别保护桥接物体、随机物体或仅按相关性筛选，按关系链长度比较答题准确率。"
+  },
+  {
+    "title": "SeePhys: Does Seeing Help Thinking? – Benchmarking Vision-Based Physics Reasoning",
+    "idea": "按能否仅凭文字求解区分物理题，让模型在多种学科难度和图示类型下接受读图与物理推导的联合检验。",
+    "direction": "分开测量数值读取、结构识别和物理推导对错题的贡献，定位读图错误如何影响后续计算。",
+    "control": "在同题上分别补充核验过的数值、连接关系或两者，保持解题提示一致，统计各图示类型的纠错比例。"
+  },
+  {
+    "title": "The GaoYao Benchmark: A Comprehensive Framework for Evaluating Multilingual and Multicultural Abilities of Large Language Models",
+    "idea": "把通用多语、跨文化与单文化能力分层评估，并由专家审核本地化题目，揭示总分容易掩盖的差异。",
+    "direction": "研究文化知识不足与翻译不自然分别会怎样改变多语模型排序，找到最需要本地专家审核的题型。",
+    "control": "固定考点和语言覆盖，交叉改变是否由母语专家改写、是否补充文化背景，比较四组的分项排名与准确率。"
+  },
+  {
+    "title": "VGR: Visual Grounded Reasoning",
+    "idea": "先在多模态推理中定位相关区域，再将对应的视觉记忆重新送回推理过程，让模型利用局部细节回答问题。",
+    "direction": "研究何时回放已经缓存的局部特征就足够，何时需要重新以高分辨率编码目标区域。",
+    "control": "固定候选框和输出长度，比较缓存回放、重新编码和错位区域回放，按目标尺寸统计准确率与推理成本。"
+  }
+]

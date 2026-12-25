@@ -1,0 +1,284 @@
+[
+  {
+    "title": "DepLatent: Visual Dependency-Guided Latent Multimodal Reasoning",
+    "idea": "DepLatent masks image regions to detect shifts in visual dependence along a written rationale, then supervises each latent step with the corresponding visual features and text span.",
+    "direction": "Trace which visual evidence each reasoning step needs and preserve the order of evidence shifts during compression.",
+    "control": "Fix the training set and latent length, compare dependency-based segmentation with equal-length spans and shuffled region weights, and measure multistep accuracy and the drop under key-region masking."
+  },
+  {
+    "title": "Reason Through the Latent! Making Latent Visual Reasoning Necessary",
+    "idea": "CVRR repeatedly updates a question state from fixed visual evidence, then removes the image tokens and multimodal cache so that only the final recurrent state conveys visual information to the decoder.",
+    "direction": "Distinguish information that can be read out of a latent state from information the model actually uses to answer.",
+    "control": "Hold the question fixed, swap final states across images, and measure how often predictions follow the swapped state with and without the original visual cache."
+  },
+  {
+    "title": "Retrieve, Integrate, and Synthesize: Spatial-Semantic Grounded Latent Visual Reasoning",
+    "idea": "RIS grounds latent states in stepwise boxes and region descriptions, progressively restricts attention paths that bypass them, and uses transition tokens to resume language decoding.",
+    "direction": "Study how latent visual evidence can remain compatible with a pretrained language decoder.",
+    "control": "With matched data and training steps, remove spatial supervision, region descriptions, or transition tokens in turn and measure fine-detail accuracy and sensitivity to latent-state replacement."
+  },
+  {
+    "title": "Think in Rows and Columns: Decoupled Latent Visual Reasoning for Multimodal Tables",
+    "idea": "DLVR organizes latent computation by row, column, and subtable, supervises structure and content separately, and rewards each component according to its effect on predictions under intervention.",
+    "direction": "Encode the two-dimensional structure of tables in intermediate reasoning to reduce errors when retrieving information across rows and columns.",
+    "control": "Match latent lengths and compare unstructured sequences, staged row–column processing, and staged processing with intervention rewards on cell lookup and cross-column computation."
+  },
+  {
+    "title": "H3D-LVR: Hierarchical 3D Latent Visual Reasoning for Multi-View VLMs",
+    "idea": "H3D-LVR supervises separate latent spans with scene layout, key objects, and camera views during training, then generates them from the images and question alone at inference.",
+    "direction": "Distill multiscale 3D knowledge into multiview models to reduce reliance on external geometry models at deployment.",
+    "control": "Hold the amount of feature supervision fixed and compare hierarchical, pooled, and mismatched targets on object localization and viewpoint transformation questions."
+  },
+  {
+    "title": "Memory-Grounded Video Latent Reasoning",
+    "idea": "MVLR interleaves text and latent video reasoning, retrieves keyframe details from adaptive memory at each step, and uses answer support under counterfactual memory as a reward reference.",
+    "direction": "Help long-video models recover sparse visual cues separated by long intervals.",
+    "control": "Fix memory capacity and sampled frames, then plot accuracy against the time between cues for uniform compression, adaptive memory, and adaptive memory with counterfactual rewards."
+  },
+  {
+    "title": "Beyond Uniform Soft Thinking: Adaptive Gating and Calibration of Soft Tokens for Latent Reasoning",
+    "idea": "AGC-ST uses entropy and the probability gap between the two most likely tokens to decide when to mix embeddings, then adjusts the mixture size to the effective candidate count.",
+    "direction": "Concentrate continuous reasoning on steps with several plausible continuations.",
+    "control": "Match the total number of mixed tokens and cross fixed versus adaptive triggering with fixed versus adaptive mixture width, reporting accuracy and decoding cost."
+  },
+  {
+    "title": "Structural Process Supervision for Latent Chain-of-Thought Reasoning",
+    "idea": "PMPS softly aligns latent states and explicit reasoning tokens through shared learnable prototypes and gradually relaxes positional constraints during training.",
+    "direction": "Learn correspondences between written reasoning chains and compressed latent sequences of very different lengths.",
+    "control": "Fix the compression ratio and compare positional alignment, shared prototypes alone, and progressive relaxation of positional priors using accuracy and similarity across latent positions."
+  },
+  {
+    "title": "Coconut Tree: Adaptive Branching for Continuous Latent Reasoning",
+    "idea": "Coconut Tree maintains distinct latent trajectories and uses collision probabilities from the output distribution to decide how many branches each problem warrants.",
+    "direction": "Allocate parallel search width according to the difficulty of each continuous reasoning problem.",
+    "control": "Match the total path count and compare fixed-width, random, and collision-based allocation on candidate answer coverage, final accuracy, and latency."
+  },
+  {
+    "title": "DIA-RS$^{2}$：Decoupled Information Alignment for Remote Sensing Reasoning Segmentation",
+    "idea": "A dedicated concept token retrieves relevant evidence from a remote sensing image and passes it to a segmentation token for mask prediction.",
+    "direction": "Test whether separating semantic retrieval from mask construction reduces localization drift in crowded scenes.",
+    "control": "Match parameter counts and compare a single segmentation token, two tokens, and two tokens with evidence fusion, reporting response-center displacement and mask IoU by object density."
+  },
+  {
+    "title": "Referential Recalibration for Fine-Grained Referring Expression Segmentation",
+    "idea": "The method uses the host object to locate the requested part, then combines evidence within the part with structural affinities to recover missing regions and suppress drift.",
+    "direction": "Shift the focus of a referring expression from the whole object to a specific part without additional part annotations.",
+    "control": "Freeze the model and add host guidance and bidirectional correction in stages, tracking whole-object errors, part recall, and background false positives."
+  },
+  {
+    "title": "Tarot-SAM3: Training-free SAM3 for Any Referring Expression Segmentation",
+    "idea": "Tarot-SAM3 converts implicit references into several prompt types, selects masks by consensus within each type, and adjusts point prompts using DINOv3 feedback.",
+    "direction": "Verify language interpretation and mask quality in separate stages to limit the propagation of grounding errors.",
+    "control": "Match the number of SAM3 calls and compare single prompts, prompt voting, and voting with iterative correction on oversegmentation and undersegmentation for explicit and implicit queries."
+  },
+  {
+    "title": "Let the Scene Decide: Retrieval-Augmented 3D Reasoning Segmentation",
+    "idea": "RA3D lifts retrieved images of candidate categories into point clouds, encodes them inside the query scene, then selects masks through background contrast and image-based verification.",
+    "direction": "Use retrieved examples of unseen categories to ground functional descriptions in unfamiliar 3D objects.",
+    "control": "Fix the proposed category list and compare no retrieval, isolated exemplar encoding, and in-scene encoding using IoU on seen and unseen categories."
+  },
+  {
+    "title": "CER-RVS: Contrastive Evidence Reflection for Agentic Referring Video Object Segmentation",
+    "idea": "Two agents gather evidence for and against each track, an independent agent resolves disagreements, and reliable anchor masks guide bidirectional refinement.",
+    "direction": "Separate conflicts in referring evidence from tracking errors to reduce identity switches between similar objects.",
+    "control": "Fix candidate tracks and model calls, toggle evidence arbitration and anchor refinement independently, and measure target selection accuracy and track quality."
+  },
+  {
+    "title": "What Attention Aggregation Hides: Attention Entropy Routing for Referring Segmentation",
+    "idea": "AER uses local attention entropy to select language-conditioned modulation vectors and pooled entropy to guide multiscale feature fusion.",
+    "direction": "Test whether attention concentration recovers localization cues lost during feature aggregation.",
+    "control": "Freeze the visual backbone and compare no entropy, true entropy, and spatially shuffled entropy maps, reporting IoU by the number of nearby distractors."
+  },
+  {
+    "title": "OneSEG: Improving Generalized Referring Segmentation  with Semantic-Instance Decomposition",
+    "idea": "OneSEG encodes shared semantics in a single segmentation token, splits it into visually conditioned instance queries, and verifies the spatial evidence for each prediction.",
+    "direction": "Defer instance counting to the mask decoder while preserving autoregressive reasoning about the referring expression.",
+    "control": "Fix the backbone and data, compare per-instance tokens, single-token decomposition, and decomposition with verification, and report misses and duplicates for zero, one, or multiple targets."
+  },
+  {
+    "title": "Diagnosing Target Preservation for Reliable MLLM-Based Referring Video Object Segmentation",
+    "idea": "The system diagnoses target selection, reference-mask formation, and propagation separately, withholding candidates when evidence is weak and revisiting them with additional observations.",
+    "direction": "Assess whether video segmentation preserves target identity over time and when the model should defer a prediction.",
+    "control": "Supply the correct identity and then the ground-truth reference mask, measure the gain at each stage, and plot coverage against mask quality across abstention thresholds."
+  },
+  {
+    "title": "ContourVLA: A Closed-Loop Perception-Action Contour Policy for Generalized Referring Expression Segmentation",
+    "idea": "ContourVLA treats editable contours as policy states, resamples visual features near the current boundaries, and progressively refines them through geometric actions.",
+    "direction": "Extend single-pass mask prediction to repeated observation and correction of multiple instance boundaries.",
+    "control": "Fix the number of contour updates and compare static features with contour-guided resampling, recording boundary F1, missed targets, and latency after each iteration."
+  },
+  {
+    "title": "Boosting MLLM-SAM2 Referring Video Object Segmentation via Temporal Memory Reading",
+    "idea": "Temporal Memory Reading forms temporal queries from multimodal states before prompt projection, reads SAM2 features across frames, and modulates memory attention throughout propagation.",
+    "direction": "Locate where prompt projection loses action-order information and improve discrimination between same-category targets across frames.",
+    "control": "Match trainable parameters and form queries before projection, after projection, or after shuffling frame order, then compare identical-mask errors on temporal and appearance-based references."
+  },
+  {
+    "title": "GroundingPI: A Grounding Foundation Model towards Physical Intelligence with Visual Primitives",
+    "idea": "GroundingPI predicts points and boxes with a shared coordinate vocabulary and uses the model pretrained on dense grounding as a visual backbone for robotics and driving.",
+    "direction": "Test whether precise grounding improves action generalization in cluttered or unfamiliar environments.",
+    "control": "Fix backbone size, pretraining volume, and downstream demonstrations, vary the fraction of dense grounding data, and measure small-object localization and manipulation success in novel scenes."
+  },
+  {
+    "title": "Who Does What, and When? Synchronized Conjunctive Reasoning for Image-Disambiguated Video Temporal Grounding",
+    "idea": "The model multiplies separate framewise scores for the specified person and action, then trains on all four combinations of correct and substituted identities and actions.",
+    "direction": "Retrieve only video intervals in which the target entity and event occur together.",
+    "control": "Construct all four identity–action combinations and compare false matches under additive and multiplicative fusion, especially when only one condition holds."
+  },
+  {
+    "title": "When Delimiters Mislead: Visual-Text Regrounding for Multi-Image Hallucination Mitigation",
+    "idea": "DAR restores the association between visual tokens and their source images and redirects text attention from delimiters to image-specific evidence without updating the model.",
+    "direction": "Identify how evidence leaks across images and prevent details from being attributed to the wrong image.",
+    "control": "Permute a fixed image set and toggle ownership correction and evidence redirection independently, measuring the rate of cross-image attribution errors."
+  },
+  {
+    "title": "Distilling Reasoning Chain and Chain-Local Experiences for Few-Shot Multimodal In-Context Learning",
+    "idea": "Distill-ICL searches the full demonstration set for a shared reasoning chain and distills both discriminative attributes and easily misread details at key steps.",
+    "direction": "Use a few examples to convey a reusable reasoning sequence and the visual cues to inspect at each step.",
+    "control": "Fix the examples and prompt length, compare individual rationales, a shared chain, and a shared chain with local guidance, and measure variance across demonstration orders."
+  },
+  {
+    "title": "VisualTrust: Video Reasoning under On-Screen Claim Framing",
+    "idea": "VisualTrust pairs each video with accurate, misleading, and absent on-screen claims, changing only one fact to isolate errors induced by text.",
+    "direction": "Test whether video models can judge which source to trust when readable text conflicts with visual evidence.",
+    "control": "Among initially correct responses, compare direct answering with independent evidence checks using the rate of switches to the misleading option and accuracy without claims."
+  },
+  {
+    "title": "Seeing Before Believing:  Mitigating Hallucinations in Multimodal Reasoning via Visually-Anchored Latent Rectification",
+    "idea": "VALR integrates matched image evidence into candidate latent states and ranks them by the confidence gain attributable to that evidence.",
+    "direction": "Determine whether confidence in long reasoning chains reflects genuine visual support or predictable language continuations.",
+    "control": "With equal candidate counts, rank states by raw confidence or confidence gains from matched or mismatched images, then measure confident errors and visual question answering accuracy."
+  },
+  {
+    "title": "GazeVLM: Active Vision via Internal Attention Control for Multimodal Reasoning",
+    "idea": "GazeVLM temporarily suppresses attention outside specified regions during training so that the model can alternate between local inspection and global context unaided at inference.",
+    "direction": "Learn to seek details in high-resolution images without cropping or re-encoding them.",
+    "control": "Match visual token budgets and compare coordinate prediction alone, attention bias during training, and random training coordinates, removing all external bias at inference."
+  },
+  {
+    "title": "Interlude: Reasoning Between Tokens in Vision-Language Models",
+    "idea": "Interlude inserts short spans of undecoded recurrent computation into written rationales and combines language readout supervision with geometric constraints to preserve meaning and visual detail.",
+    "direction": "Study how symbolic reasoning and continuous visual judgments can cooperate within one reasoning sequence.",
+    "control": "Match total forward-pass computation and compare textual, latent, and interleaved reasoning on fine-detail, symbolic relation, and mixed questions."
+  },
+  {
+    "title": "Seeing while Reasoning: Advancing Visual Faithfulness in Small Multi-modal Language Models with Verifiable Perception-aware Intermediate Process Optimization",
+    "idea": "PaIPO combines four-stage process rewards with checks that captions respond to image edits and object references point to the right regions.",
+    "direction": "Evaluate visual faithfulness throughout intermediate descriptions and reasoning steps as well as in the final answer.",
+    "control": "Fix answer rewards and training steps, vary caption sensitivity and grounding rewards independently, and measure intermediate step scores and accuracy on edited images."
+  },
+  {
+    "title": "Scaffolding Minds: Optimizing Latent Visual Target Representations for Multimodal Reasoning",
+    "idea": "Scaffolding Minds learns a dedicated encoder for helper-image targets and jointly learns the mean and variance of the latent sampler during reinforcement learning.",
+    "direction": "Adapt both visual supervision and latent exploration to the task, especially as problem difficulty increases.",
+    "control": "Cross fixed versus learned helper encoders with fixed versus learned sampling variance and compare success rates and trajectory diversity across map sizes."
+  },
+  {
+    "title": "REMAP: RESTORING THE PERCEPTUAL CYCLE WITH REASONING-TIME LATENT VISUAL MEMORY",
+    "idea": "ReMAP combines question-conditioned global memory with local evidence retrieved dynamically from the current reasoning state and learns when to access each memory.",
+    "direction": "Revisit images on demand during long reasoning chains while preserving global relationships.",
+    "control": "Match the number of revisits and returned visual tokens, compare fixed, random, and learned retrieval schedules, and disable each memory separately."
+  },
+  {
+    "title": "CausalMem: Counterfactually Validated Memory for Training-Free Visual Reasoning Agents",
+    "idea": "CausalMem edits nuisance factors and key evidence separately, retaining only rules that remain stable under nuisance changes and respond to changes in relevant evidence.",
+    "direction": "Identify transferable visual rules in past experience while limiting shortcuts based on background and style.",
+    "control": "Freeze the model and match memory capacity, then compare direct storage, background-only checks, and dual counterfactual validation on erroneous rule transfer across scenes."
+  },
+  {
+    "title": "DyCo-RL: Dynamic Cross-Modal Coordination for Visual Reasoning",
+    "idea": "DyCo-RL infers each token’s visual or textual role from shifts in within-modality attention and reweights policy advantages by how well attention matches that role.",
+    "direction": "Determine token by token when to extract visual evidence and when to reason from preceding text.",
+    "control": "Fix the reinforcement learning algorithm and sampling budget, then compare uniform, role-based, and shuffled-role weighting separately on visual and mathematical tasks."
+  },
+  {
+    "title": "DynamicKV: Predictive and Reversible KV-Cache Precision Allocation for Agentic LLM Inference",
+    "idea": "DynamicKV allocates cache precision by predicted attention demand and the cost of quantization, storing residuals in host memory to restore precision when old context matters again.",
+    "direction": "Support repeated access to temporarily neglected information in long-running agents under a limited GPU memory budget.",
+    "control": "Fix the GPU cache budget in bytes and compare static quantization, irreversible precision reduction, and reversible allocation, measuring success and transfer costs by reuse interval."
+  },
+  {
+    "title": "OSWorld 2.0: Benchmarking Computer Use Agents on Long-Horizon Real-World Tasks",
+    "idea": "OSWorld 2.0 combines real files, evolving user state, and information arriving mid-task into cross-application workflows scored for both full and partial completion.",
+    "direction": "Assess how well computer agents maintain constraints, seek missing information, and verify results over long workflows.",
+    "control": "Provide key conditions upfront, introduce them during execution, or withhold them in matched tasks, then compare completion, missed constraints, and clarification requests under a common action limit."
+  },
+  {
+    "title": "LongPuzzleBench: Evaluating GUI Agents on Long-Horizon Visual Puzzles",
+    "idea": "LongPuzzleBench uses visual puzzles in which a move may create a dead end that becomes apparent only several steps later.",
+    "direction": "Separate interface proficiency from long-horizon planning and identify errors driven by immediate visible progress.",
+    "control": "With matched levels and action limits, compare direct action selection, explicit evaluation of future options, and rule hints alone, recording the first move that makes a solution impossible."
+  },
+  {
+    "title": "Beyond Validation Loss: Coverage and Reliability Dynamics in Robot Policy Pretraining",
+    "idea": "Repeated robot rollouts from identical initial states reveal both single-attempt success and the probability of succeeding at least once, guiding checkpoint selection.",
+    "direction": "Measure deployment reliability alongside the range of successful behaviors that further training could unlock.",
+    "control": "Select checkpoints matched on pass@1 but differing in large-k pass@k, apply identical post-training budgets, and compare final success and improvement."
+  },
+  {
+    "title": "RoboBranch: Branching Exploration as a New Scaling Axis for Robot-Use Agents",
+    "idea": "RoboBranch copies a simulator state, tries candidate actions in parallel, and updates task guidance from both successful and failed branches.",
+    "direction": "Learn from directly comparable action outcomes without updating the robot agent’s parameters.",
+    "control": "Fix the total simulated action count and compare independent rollouts, shared-state branching, and learning only from the best branch on new-task success and elapsed time."
+  },
+  {
+    "title": "Do Robotic World Models Really Follow Actions? Diagnosing and Aligning Action-Conditioned Generation for Policy Learning",
+    "idea": "WorldEcho checks video integrity and end-effector pose trajectories for action compliance, while WorldSync uses observed changes under action interventions to supervise the world model.",
+    "direction": "Improve predictions for valid robot actions outside the expert demonstration distribution.",
+    "control": "Start from matched scenes, gradually deviate from demonstrated actions, and compare video validity, trajectory error, and downstream policy gains."
+  },
+  {
+    "title": "Parallel Decoding Distillation for Fast Image and Video Generation",
+    "idea": "Parallel Decoding Distillation predicts several denoising updates in one network evaluation, allowing diffusion and flow models to sample with varying evaluation budgets.",
+    "direction": "Preserve motion and diversity across random seeds while reducing image and video sampling steps.",
+    "control": "Match teacher, prompts, and network evaluations, then compare sequential and parallel distillation on visual quality, motion magnitude, diversity across seeds, and latency."
+  },
+  {
+    "title": "RefTree: Scaling Reference-to-Image Generation via Hierarchical Image Decomposition",
+    "idea": "RefTree recursively decomposes target images into visual concepts, verifies extracted references, and combines them into hierarchical prompts from the leaves upward.",
+    "direction": "Learn which attributes belong to which people and objects when generating images from multiple references.",
+    "control": "Match training examples and reference counts, compare flat and hierarchical descriptions, and measure attribute leakage and prompt adherence as the number of references increases."
+  },
+  {
+    "title": "Think Before You Paint: Recursive Latent Reasoning for Diffusion Models",
+    "idea": "A small recurrent network updates latent states within each denoising step and guides a frozen diffusion model through ControlNet using pixel reconstruction alone.",
+    "direction": "Enable constrained image generators to detect and repair spatial or logical conflicts as they draw.",
+    "control": "Match denoising steps and computation, inject errors at varying rates into Sudoku or maze tasks, and compare recurrent and feedforward adapters on repair rates and complete solutions."
+  },
+  {
+    "title": "Judging RLVR Boundary Comparisons Against Their Own Measured Noise",
+    "idea": "Repeated samples from the same model estimate evaluation noise, providing a threshold for interpreting finite-budget differences between a base model and its RLVR counterpart.",
+    "direction": "Measure how sensitive claims of reasoning gains are to temperature, scoring rules, and sampling variation.",
+    "control": "Fix models and questions, vary temperature and scoring jointly, and flag differences within the noise range estimated from two independent draws of the same model."
+  },
+  {
+    "title": "LaDi-RL: Latent Diffusion Reasoning Prevents Diversity Collapse in Reinforcement Learning",
+    "idea": "LaDi-RL generates continuous reasoning trajectories by diffusion and estimates each trajectory’s quality by averaging rewards over multiple decoded answers.",
+    "direction": "Separate reasoning quality from decoding luck while retaining diverse solutions during reinforcement learning.",
+    "control": "Fix the total number of decodes, compare single and repeated decoding per trajectory, and track pass@1, pass@k, and solution diversity before and after training."
+  },
+  {
+    "title": "Diversifying RLVR Rollouts via First-Token Exploration",
+    "idea": "REFT samples uniformly among high-probability first tokens, distributes rollouts evenly across them, and leaves subsequent sampling unchanged.",
+    "direction": "Increase the diversity of reasoning paths explored for the same problem with a minimal decoding change.",
+    "control": "Match the generation budget and subsequent temperature, compare standard sampling with uniform sampling at only the first or second token, and measure duplicate solutions and accuracy."
+  },
+  {
+    "title": "Carve VFM: Carving Specialists out of Generalists, Automatic Task-Specific Compression of Vision Foundation Models",
+    "idea": "Carve VFM allocates capacity across layers by task sensitivity, estimates how well pruned features can be recovered, and merges low-rank corrections into surviving weights.",
+    "direction": "Account for the remaining network’s ability to recover lost functions when selecting and pruning layers.",
+    "control": "Match parameter budgets and calibration data, compare uniform, importance-based, and recovery-aware pruning, and report accuracy and throughput across compression levels."
+  },
+  {
+    "title": "Do We Really Need KL Divergence for On-Policy Distillation of Large Language Models?",
+    "idea": "The study uses the sign of the teacher–student probability gap as a token reward to test whether a few high-disagreement tokens drive on-policy distillation.",
+    "direction": "Identify which tokens matter most for distillation and separate the effects of update direction and magnitude.",
+    "control": "Reuse identical student rollouts to compare reverse KL, signed rewards on all tokens, rewards only on high-disagreement tokens, and rewards on an equally sized random subset."
+  },
+  {
+    "title": "Context Language Models",
+    "idea": "Context Language Models treat context as an editable file, allowing one or more agents to choose what to retain, revise, or delete during execution.",
+    "direction": "Make long-horizon context management a model capability that can improve through instructions or reinforcement learning.",
+    "control": "Fix the backbone, tasks, and compute budget, then compare sliding windows, external summaries, and autonomous editing on task completion and forgotten constraints."
+  }
+]
