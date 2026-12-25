@@ -1,95 +1,71 @@
 <div align="center">
 
-<a href="https://vince0120.github.io/paper-atlas/start/?lang=bi"><img src="docs/cover.jpg" alt="VZ Research Studio by Vince Zhao — from a research question to a paper draft" width="100%"></a>
+[简体中文](https://vince0120.github.io/paper-atlas/start/?lang=zh)　·　**[中英同屏 / Bilingual](https://vince0120.github.io/paper-atlas/start/?lang=bi)**　·　[English](https://vince0120.github.io/paper-atlas/start/?lang=en)
 
-# VZ 研造所 · VZ Research Studio
+<a href="https://vince0120.github.io/paper-atlas/?lang=bi"><img src="docs/cover.jpg" alt="顶会论文图表选集 · Eight examples from AI papers, from method diagrams to ablation plots" width="100%"></a>
 
-**你的第一篇 AI 论文，先从一个好问题开始。**<br>
-Start with a question. Build a paper around the evidence.
+# VZ 研造所 · VZ&nbsp;Research&nbsp;Studio
 
-选题 → 相关工作 → 方法设计 → 实验 → 图表 → 成稿<br>
-Research question → Related work → Method → Experiments → Figures & tables → Manuscript
+**读论文时把图表和笔记存进提纲，写到哪一节，就能翻回那篇原文。**<br>
+Save figures and notes by section. When you sit down to write, the source is right there.
 
-**[开始探索](https://vince0120.github.io/paper-atlas/start/?lang=bi)　·　[逛图库](https://vince0120.github.io/paper-atlas/)　·　[试用示例项目](https://vince0120.github.io/paper-atlas/#tab=projects&example=1)　·　[新建项目](https://vince0120.github.io/paper-atlas/#tab=projects&new=1)**
+**[找图表 · Browse figures](https://vince0120.github.io/paper-atlas/?lang=bi)　　[试用示例 · Open example](https://vince0120.github.io/paper-atlas/?lang=bi#tab=projects&example=1)　　[新建项目 · New project](https://vince0120.github.io/paper-atlas/?lang=bi#tab=projects&new=1)**
 
-[Start here](https://vince0120.github.io/paper-atlas/start/?lang=en) · [Gallery](https://vince0120.github.io/paper-atlas/?lang=en) · [Try the example](https://vince0120.github.io/paper-atlas/?lang=en#tab=projects&example=1) · [New project](https://vince0120.github.io/paper-atlas/?lang=en#tab=projects&new=1) · [English guide](docs/guide.md#english-guide)
-
-免费使用 · 无需注册 · 项目保存在浏览器<br>
-Free to use · No account required · Projects stay in your browser
-
-[下载 ZIP · Download ZIP](https://github.com/vince0120/paper-atlas/archive/refs/heads/main.zip) · [分发版使用说明 · Setup](docs/guide.md#maintenance)
+11 个顶会 / venues　 ·　4,689 张图表 / figures & tables　 ·　[152 篇双语精读 / guided readings](https://vince0120.github.io/paper-atlas/?lang=bi#tab=papers&kind=curated)
 
 </div>
 
-**[中英同屏 · Bilingual view](https://vince0120.github.io/paper-atlas/start/?lang=bi)**　·　[中文](https://vince0120.github.io/paper-atlas/start/?lang=zh)　·　[English](https://vince0120.github.io/paper-atlas/start/?lang=en)
+[![六步论文设计稿与参考出处 · An editable paper plan with sources for each section](docs/plan.jpg)](https://vince0120.github.io/paper-atlas/?lang=bi#tab=projects&example=1)
 
-首次打开默认中英同屏。152 篇精读、38 套写作框架和 76 条英文句式都有中英对照。复制句式时只取英文，方便放进论文草稿。原始题录、摘要、图注和个人笔记保留原文。
+## 写到哪儿了？ · What are you working on?
 
-Chinese and English appear side by side by default. Explore 152 bilingual readings, 38 writing frameworks and 76 English templates with Chinese explanations. Copy the English sentence straight into a draft. Source records, abstracts, captions and personal notes retain their original wording.
-
-## 3 个 AI 组队，能赢过 1 个 AI 答 3 次吗？
-
-**Can three AI agents beat one AI answering three times?**
-
-[打开 11 项示例项目](https://vince0120.github.io/paper-atlas/#tab=projects&example=1)，点「用这个示例建项目」，再打开 **论文设计稿**。六个环节都能改，每步下方都能展开参考素材，写完可下载 Markdown。下面的对比是教学提案，胜负要靠你做实验来判断。
-
-[Open the 11-item example](https://vince0120.github.io/paper-atlas/?lang=en#tab=projects&example=1) and select **Use this example** to keep an editable copy. Open **Paper plan** to revise all six stages, check the sources for each one and download your outline as Markdown. The comparison below is a teaching exercise. The outcome is an open question.
-
-每道题都由同一模型独立生成三份初稿。**三组共用这三份初稿**，只改变修订方式。<br>
-Generate three independent drafts per question with the same model. **Reuse those drafts in all three conditions.**
-
-| 组别 · Condition | 投票前做什么？ · What happens before the vote? |
+| 手头的事 · Task | 可以直接打开的参考 · Start here |
 | --- | --- |
-| **A · 独立投票**<br>Independent voting | 直接对三份初稿投票。<br>Vote on the three original answers. |
-| **B · 私下修订**<br>Private revision | 每人只看自己的初稿，独立修订一次。<br>Each agent revises once using only its own draft. |
-| **C · 同伴反馈**<br>Peer feedback | 每人还可以读另外两份初稿，再独立修订一次。<br>Each agent also reads both peer drafts before revising once independently. |
+| **找选题** · Pick a question | 从[精读笔记](https://vince0120.github.io/paper-atlas/?lang=bi#tab=papers&kind=curated)里挑一篇，看看作者解决了什么，下一组实验还能问什么。<br>Pick a [guided reading](https://vince0120.github.io/paper-atlas/?lang=en#tab=papers&kind=curated) and compare the authors’ claim with a possible follow-up. |
+| **画方法图** · Explain a method | 并排看几篇论文的 [Fig. 1](https://vince0120.github.io/paper-atlas/?lang=bi#kind=fig1) 和 [Fig. 2](https://vince0120.github.io/paper-atlas/?lang=bi#kind=fig2)。哪些细节放在开篇，哪些留到方法部分？<br>Compare the opening figure with the method diagram. What does the reader need to see first? |
+| **排实验** · Plan experiments | 对照[主表](https://vince0120.github.io/paper-atlas/?lang=bi#kind=main)和[消融表](https://vince0120.github.io/paper-atlas/?lang=bi#kind=ablation)，再找一张能解释结果的[分析图](https://vince0120.github.io/paper-atlas/?lang=bi#kind=plot)。<br>Compare main results and ablations, then look for a plot that helps explain the difference. |
+| **写初稿** · Draft a section | [写作手册](https://vince0120.github.io/paper-atlas/?lang=bi#tab=writing)里有 38 套段落框架和 76 条英文句式。看中文释义，复制英文，填入自己的证据。<br>The [handbook](https://vince0120.github.io/paper-atlas/?lang=en#tab=writing) pairs 38 outlines and 76 English templates with Chinese notes. Copy the English and add your evidence. |
 
-**为什么需要 B 组？** C 与 A 比，能看出整个协作流程的得失。C 与 B 都修订一次，两者的差异才更能说明同伴信息有没有帮助。三组使用相同的每题读写 token 上限、多数票和平票规则。用[实验指南](docs/guide.md#中文指南)记录正确率、实际用量、延迟，以及改对和改错的题数。
+## 三个 AI 答得更准，是因为讨论，还是因为多想了一遍？
 
-**Why include B?** C versus A measures the overall change. C versus B tests whether seeing peers’ drafts helps beyond an extra revision. Match the token cap per question, counting both input and output. Use the same majority vote and tie rule throughout. [Track accuracy, actual tokens, latency, corrections and newly introduced errors](docs/guide.md#english-guide).
+**Did the agents learn from each other, or did they just get a second try?**
 
-[![多智能体协作示例项目 · Multi-agent collaboration project](docs/board.jpg)](https://vince0120.github.io/paper-atlas/#tab=projects&example=1)
+[示例项目](https://vince0120.github.io/paper-atlas/?lang=bi#tab=projects&example=1)给同一批初稿安排了三种处理方式。第一组直接投票，第二组各自改一次再投票，第三组看过同伴的答案再改。多设第二组，就能把“再想一次”和“参考别人”分开看。这份方案还没有实验结果。
 
-## 一篇论文，六个环节 · Six stages of a paper
+The [example project](https://vince0120.github.io/paper-atlas/?lang=en#tab=projects&example=1) reuses the same three drafts for a direct vote, a vote after private revision and a vote after peer feedback. Comparing the last two helps isolate the value of seeing another answer. The outcome is still open.
 
-[![可编辑的论文设计稿和分阶段参考素材 · Edit each stage of your paper plan and review its sources](docs/plan.jpg)](https://vince0120.github.io/paper-atlas/#tab=projects&example=1)
+点「用这个示例建项目」，打开「论文设计稿」。从选题、相关工作、方法设计到实验、图表和成稿，每一步都能改，也能展开看参考出处。<br>
+Choose **Use this example** and open **Paper plan**. Edit the question, related work, method, experiments, figures and draft. Each section keeps its references close.
 
-| 环节 · Stage | 在研造所里试一试 · Try this in the studio |
-| --- | --- |
-| **01 选题**<br>Research question | 在[论文库](https://vince0120.github.io/paper-atlas/#tab=papers&q=multi-agent)搜多智能体。把“组队有用吗”改成“同样预算下，讨论能提高正确率吗”。<br>Turn a broad topic into a testable question about accuracy under a fixed budget. |
-| **02 相关工作**<br>Related work | 对照 [BELLE Fig. 1](https://aclanthology.org/2025.acl-long.211/) 和 [Hetero-Designer Fig. 1](https://aclanthology.org/2026.acl-long.1272/)，分别记下任务如何拆分、模型如何分工。<br>Compare how the papers divide the task and assign work to models. |
-| **03 方法设计**<br>Method | 参考 [Hetero-Designer Fig. 2](https://aclanthology.org/2026.acl-long.1272/)，画出三份初稿如何分流到 A、B、C，标清谁能看到哪些答案。<br>Trace the three drafts through A, B and C. Mark what each agent can read. |
-| **04 实验**<br>Experiments | 对照[主表和消融表](https://vince0120.github.io/paper-atlas/#q=Hetero-Designer)，按 Table 1 和 Table 2 的分工，把组间比较和逐项检验分开。<br>Separate the main comparison from tests of individual design choices. |
-| **05 图表**<br>Figures & tables | 看 [Hetero-Designer Fig. 3](https://aclanthology.org/2026.acl-long.1272/) 如何展示 HumanEval 效果与推理成本，再读 [Zhou 等的 Fig. 6](https://aclanthology.org/2026.findings-acl.624/)，检查组队方式与成本是否同时变化。<br>Read performance alongside inference cost. Check whether team structure and cost vary together. |
-| **06 成稿**<br>Manuscript | 在[写作手册](https://vince0120.github.io/paper-atlas/#tab=writing)按章节选框架。先交代预算和投票规则，再用真实结果说明哪些题改对了、哪些题改错了。<br>Choose a section outline. State the budget and voting rule, then report both kinds of answer changes using your results. |
+<details>
+<summary><strong>这份项目收了哪 11 条素材？ · See the 11 references in the project</strong></summary>
 
-[![检索论文图表和实验设计 · Browse figures, tables and experimental designs](docs/gallery.jpg)](https://vince0120.github.io/paper-atlas/)
+[![示例项目的论文、图表和笔记 · Papers, figures and notes in the example](docs/board.jpg)](https://vince0120.github.io/paper-atlas/?lang=bi#tab=projects&example=1)
 
-点卡片上的文件夹按钮，把素材和用途存进项目。用 **Markdown** 导出写作清单，**BibTeX** 整理引文，**JSON** 备份或迁移项目。更换浏览器或清除数据前请先备份。
+试着把一张图分别放进两个项目。一个记下它怎么画，另一个记下它缺了哪组对照，两条笔记各自保存。<br>
+Save a figure to two projects. Keep a layout note in one and a missing control in the other.
 
-Use the folder icon on a card to save it with a note. Export **Markdown** for a writing checklist, **BibTeX** for references or **JSON** to restore a project. Back up before switching browsers or clearing site data.
+</details>
 
-## 收录了什么 · Coverage
+<details>
+<summary><strong>看看图表库 · Preview the gallery</strong></summary>
 
-**11 个会议 / venues** · AAAI, ACL, ACM MM, CVPR, ECCV, EMNLP, ICCV, ICME, ICML, ICLR, NeurIPS
+[![在资料库中筛选图表 · Search and compare papers in the bilingual gallery](docs/gallery.jpg)](https://vince0120.github.io/paper-atlas/?lang=bi)
 
-2025–2026 年论文及 ICLR 2027 公开投稿与评分快照。2026-12-25 公开版有 **110,814 条题录**（含未录用投稿）、**4,001 篇配图论文**、**4,689 张图表**。其中 889 张随仓库提供，3,800 张通过外链加载。下载仓库并解压后，打开 `index.html` 即可离线查题录和看随包图表。
+</details>
 
-The 25 December 2026 public snapshot covers 2025–2026 papers plus ICLR 2027 submissions and available ratings. It indexes **110,814 records** including unaccepted submissions, with **4,689 figures and tables from 4,001 papers**. Download and extract the repository, then open `index.html` to browse the index and 889 bundled images offline. The other 3,800 images require a connection.
+## 数据与离线使用 · Coverage and offline use
 
-[完整指南](docs/guide.md) · [Search and backups](docs/guide.md#english-guide) · [更新与部署 / Updates and deployment](docs/guide.md#maintenance) · [数据清单 / Manifest](data/public/manifest.json)
+**2025–2026**　AAAI · ACL · ACM MM · CVPR · ECCV · EMNLP · ICCV · ICME · ICML · ICLR · NeurIPS
 
-## 来源与贡献 · Credits and contributions
+截至 2026 年 12 月 25 日，公开版有 **110,814 条题录**，含 ICLR 2027 公开投稿和两次评分快照。题录数包含未录用投稿。<br>
+The 25 December 2026 snapshot has **110,814 records**, including ICLR 2027 submissions and two sets of available ratings. The count includes unaccepted submissions.
 
-画廊灵感与部分图片来自 [Top Conference Paper Figure Gallery](https://topconf-paper-figure-gallery.cn/)。题录、评分与图表来源包括 [OpenReview](https://openreview.net/)、[ACL Anthology](https://aclanthology.org/)、[arXiv](https://arxiv.org/) 等。引用时请回到原论文，核对图表编号、版本和许可。
+[下载 ZIP · Download ZIP](https://github.com/vince0120/paper-atlas/archive/refs/heads/main.zip)　·　[使用指南 · User guide](docs/guide.md)　·　[封面图表出处 · Cover credits](docs/guide.md#cover-credits)
 
-The [original gallery](https://topconf-paper-figure-gallery.cn/) inspired VZ Research Studio and hosts many linked images. Cite the original paper and check its version, figure number and reuse terms. [完整来源与许可 / Sources and reuse](docs/guide.md#attribution)
+无需注册。解压后打开 `start/index.html`。889 张图表随包提供，另有 3,800 张需联网。项目保存在当前浏览器，换设备前记得导出项目 JSON。写作清单用 Markdown，引文用 BibTeX。<br>
+No account needed. Extract the ZIP and open `start/index.html`. There are 889 bundled images and 3,800 linked ones. Projects stay in this browser. Export project JSON before switching devices, Markdown for your outline or BibTeX for citations.
 
-发现裁图不全、标签有误或链接失效？[提交 Issue](https://github.com/vince0120/paper-atlas/issues)，附上论文链接、图表编号和建议修改。欢迎通过 Pull Request 改进检索和双语指南。
+---
 
-Found a clipped figure, incorrect tag or broken link? [Open an issue](https://github.com/vince0120/paper-atlas/issues) with the paper URL, figure or table number and suggested fix. Pull requests improving search or the bilingual guides are welcome.
-
-**如果研造所帮你推进了论文，欢迎点亮 Star。**<br>
-If VZ Research Studio helped you move your paper forward, give the project a ★ on GitHub.
-
-Built by **Vince Zhao**.
+**Vince Zhao**　·　[项目主页 · Website](https://vince0120.github.io/paper-atlas/start/?lang=bi)　·　[反馈错图或失效链接 · Report a problem](https://github.com/vince0120/paper-atlas/issues)　·　[来源与许可 · Sources and licenses](docs/guide.md#attribution)

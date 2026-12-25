@@ -46,7 +46,9 @@ const {chromium}=require("playwright"), fs=require('fs'),path=require('path'),{p
  await tab('saved');await wait('.card');await act('export');await key('Escape');
  await tab('gallery');await kind('plot');await p.selectOption('[data-filter="sub"]','scatter');console.log('scatter',await txt('#qty'));assert.ok(await ev(()=>hits.length>0&&hits.every(x=>x.a.plot==='scatter')));
  for(let k of ['fig1','fig2','main','ablation','visual','cover']){await kind(k);assert.ok(await p.evaluate(k=>hits.length>0&&hits.every(x=>x.a.b.includes(k)),k))}
- await tab('papers');await wait('.paper');let total=await ev(()=>catalog.length);console.log('full',total);assert.equal(total,await ev(()=>C.index));
+ await tab('papers');await wait('.paper');
+ assert.ok(await ev(()=>loaded||!!document.querySelector('#progress')));
+ await p.waitForFunction(()=>loaded,{},{timeout:180000});let total=await ev(()=>catalog.length);console.log('full',total);assert.equal(total,await ev(()=>C.index));
  for(let q of ['多智能体','ICME','MM','NIPS','agent memory -video']){await p.fill('#q',q);await key('Enter');await p.waitForTimeout(300);console.log(q,await txt('#qty'));assert.ok(await ev(()=>hits.length>0))}
  await act('reset');await act('all27');assert.equal(await ev(()=>hits.length),await ev(()=>A.review.coverage.papers));await p.selectOption('[data-filter=status]','Accept');assert.equal(await ev(()=>hits.length),await ev(()=>A.review.counts.Accept));
  await click('.paper');await click('#modal details:has(#abs) summary');await p.waitForFunction(()=>document.querySelector('#abs')?.textContent.length>100);await key('Escape');await tab('gallery');await p.setViewportSize({width:390,height:844});await act('filters');await p.selectOption('#filterDrawer select[data-filter="venue"]','ICLR');await act('applyFilters');assert.ok(await ev(()=>hits.every(x=>x.p.v==='ICLR')));

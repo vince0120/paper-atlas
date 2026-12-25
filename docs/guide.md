@@ -152,6 +152,25 @@ Review the [workflow](../.github/workflows/pages.yml), exported files and licens
 <a id="attribution"></a>
 ## 来源与使用权 · Attribution
 
+<a id="cover-credits"></a>
+### 封面八张图表 · The eight cover figures
+
+从左至右，先上排后下排。点击第一列，在资料库中打开该图表。封面使用原文 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 图表，已裁切、缩放并添加双语分类名。<br>
+Read left to right, top row first. Use the first column to open the exact item in the gallery. The cover uses [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) crops, resized and arranged with bilingual labels.
+
+| 画廊 · Gallery | 来源 · Source | 署名和图号 · Credit |
+| --- | --- | --- |
+| 1 · [任务示例 / Task](https://vince0120.github.io/paper-atlas/?lang=bi#paper=a190297c42c206d6~figure1.webp) | [Why Are We Moral? An LLM-based Agent Simulation Approach to the Study of Moral Evolution](https://aclanthology.org/2026.acl-long.1339/) · ACL 2026 | Zhou Ziheng et al. · Figure 1 |
+| 2 · [方法框架 / Method](https://vince0120.github.io/paper-atlas/?lang=bi#paper=1d9003b6ce73d3b3~figure2.webp) | [Hetero-Designer: Automated Design of Multi-Agent Systems with Heterogeneous LLMs](https://aclanthology.org/2026.acl-long.1272/) · ACL 2026 | Zhiheng Zhang et al. · Figure 2 |
+| 3 · [评测流程 / Evaluation](https://vince0120.github.io/paper-atlas/?lang=bi#paper=03ee7e5ee6b8d8eb~figure2.webp) | [PrefIx: Understand and Adapt to User Preference in Human-Agent Interaction](https://aclanthology.org/2026.findings-acl.1506/) · Findings of ACL 2026 | Jialin Li et al. · Figure 2 |
+| 4 · [可视化 / Visualization](https://vince0120.github.io/paper-atlas/?lang=bi#paper=0526034895f8b39a~figure5.webp) | [Bringing Real-World Relations into Video Generation with Graph-Structured Knowledge](https://aclanthology.org/2026.acl-long.172/) · ACL 2026 | Joonhyung Park et al. · Figure 5 |
+| 5 · [数据分布 / Dataset](https://vince0120.github.io/paper-atlas/?lang=bi#paper=b4f59873ceb9e971~figure2.webp) | [FineState-Bench: Benchmarking State-Conditioned Grounding for Fine-grained GUI State Setting](https://aclanthology.org/2026.findings-acl.2136/) · Findings of ACL 2026 | Fengxian Ji et al. · Figure 2 |
+| 6 · [实验主表 / Main results](https://vince0120.github.io/paper-atlas/?lang=bi#paper=4b8f9f891f50c08e~table1.webp) | [Waking Up Blind: Cold-Start Optimization of Supervision-Free Agentic Trajectories for Grounded Visual Perception](https://aclanthology.org/2026.findings-acl.538/) · Findings of ACL 2026 | Ashutosh Bajpai et al. · Table 1 |
+| 7 · [消融实验 / Ablations](https://vince0120.github.io/paper-atlas/?lang=bi#paper=c98bfe2ae5f0aa18~figure4.webp) | [Beyond Length Scaling: Synergizing Breadth and Depth for Generative Reward Models](https://aclanthology.org/2026.findings-acl.709/) · Findings of ACL 2026 | Qiyuan Zhang et al. · Figure 4 |
+| 8 · [扰动分析 / Robustness](https://vince0120.github.io/paper-atlas/?lang=bi#paper=22458a18f79cca20~figure1.webp) | [How Robust is OCR-Reasoning? Evaluating OCR-Reasoning Robustness of Vision-Language Models under Visual Perturbations](https://aclanthology.org/2026.emnlp-main.226/) · EMNLP 2026 | Yuxing Cheng et al. · Figure 1 |
+
+### 页面截图 · Interface screenshots
+
 README 截图中的图表经过裁切、转码和缩放。以下原文链接对应截图中的作者和图表，适用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。<br>
 The screenshots use cropped, re-encoded and resized figures. The following credits refer to the linked CC BY 4.0 versions.
 

@@ -51,6 +51,13 @@ const saved=load('saved',{}), notes=load('notes',{}), tray=[], pool=new Map(), a
 const base={tab:'gallery',q:'',kind:'all',venue:'',year:'',track:'',topic:'',sort:'',sub:'',status:'Accept',layout:load('layout','grid')};
 let st={...base}, shown=24, hits=[], count=0, loading=null, loaded=false, failure='', detail=null,timer, active=-1,saveTimer;
 let catalog=[], gen=0, includeAbstracts=false, scanning=false;
+let indexDone=0, indexFailed=0, indexRefresh;
+const paperIndexNeeded=()=>st.tab==='papers'&&st.kind!=='curated';
+const partialPapers=()=>paperIndexNeeded()&&(!loaded||!!failure);
+function indexProgress(){
+ const state=loaded&&failure?failure:localPair('正在加载论文索引','Loading paper index');
+ return state+' · '+indexDone+'/'+A.files.length+(paperIndexNeeded()?' · '+localPair('仅显示部分结果','Partial results'):'')
+}
 const assetId=a=>a.g?'g-'+a.g:a.f.split('/').pop();
 const idOf=(p,a)=>p.id+(a?'~'+assetId(a):'');
 const getPair=id=>{const [k,f]=id.split('~'),p=pool.get(k);return p?{p,a:p.art?.find(z=>assetId(z)===f)}:null};
@@ -75,7 +82,10 @@ function hashValue(id){
  for(let k in st)if(st[k]!==base[k]&&k!=='layout')ps.set(k,st[k]);
  if(id)ps.set('paper',id);return '#'+ps;
 }
-function updateURL(id){try{history.replaceState(null,'',location.pathname+hashValue(id))}catch{}}
+function updateURL(id){try{
+ const lang=new URLSearchParams(location.search).get('lang');
+ history.replaceState(null,'',location.pathname+(['zh','en','bi'].includes(lang)?'?lang='+lang:'')+hashValue(id))
+}catch{}}
 function toast(t){
  const e=$('#toast');(document.querySelector('dialog[open]#sheet')||document.querySelector('dialog[open]#modal')||document.body).append(e);
  e.textContent=t;e.className='show';clearTimeout(timer);timer=setTimeout(()=>{e.className='';document.body.append(e)},2200)
@@ -85,11 +95,21 @@ window.appendPapers=arr=>{for(const p of arr)if(!pool.has(p.id)){pool.set(p.id,p
 window.loadText=text=>{for(let [k,v] of Object.entries(text))abstracts.set(k,v)};
 async function full(){
  if(!loading)loading=(async()=>{
-  const queue=A.files.slice();let complete=0;
+  const queue=A.files.slice();
   await Promise.all(Array.from({length:4},async()=>{while(queue.length){
-   const s=queue.shift();try{await script((A.public?'data/public/':'data/local/')+s)}catch{failure='部分索引读取失败。请保持 data 文件夹完整。'}
-   complete++;const pr=$('#progress');if(pr)pr.textContent=`正在读取本地索引 · ${complete}/${A.files.length}`;
-  }}));loaded=true;
+   const s=queue.shift();try{await script((A.public?'data/public/':'data/local/')+s);indexDone++}catch{indexFailed++}
+   const pr=$('#progress');if(pr)pr.textContent=indexProgress();
+   // Refresh filtered matches on slow connections without rebuilding the search controls.
+   if(paperIndexNeeded()&&!indexRefresh&&st.sort!=='random'){
+    indexRefresh=setTimeout(()=>{
+     indexRefresh=null;
+     if(!loaded&&paperIndexNeeded()&&!$('#modal').open&&st.sort!=='random')drawResults()
+    },1500)
+   }
+  }}));
+  clearTimeout(indexRefresh);indexRefresh=null;
+  if(indexFailed||catalog.length<C.index)failure=localPair('索引不完整，请刷新重试','Index incomplete. Reload to retry.');
+  loaded=true;
  })();return loading
 }
 async function readText(p){
@@ -145,6 +165,12 @@ async function searchAbstracts(){
  if(scanning)return;
  if(includeAbstracts){includeAbstracts=false;render();return}
  scanning=true;let n=0;
+ // The set of abstract shards is only known once the paper index has arrived.
+ if(!loaded){
+  const el=$('[data-act="abstract-search"]');
+  if(el)el.textContent=localPair('等待索引','Waiting for index');
+  await full()
+ }
  const list=[...new Set(catalog.filter(p=>p.abs).map(p=>p.id.slice(0,2)))];
  const total=list.length;
  await Promise.all(Array.from({length:4},async()=>{
@@ -152,7 +178,7 @@ async function searchAbstracts(){
    const slug=list.pop();
    try{await(chunkPromises[slug]??=script((A.public?'data/public/':'data/local/')+'abstracts/'+slug+'.js'))}
    catch{delete chunkPromises[slug]}
-   n++;const el=$('[data-act="abstract-search"]');if(el)el.textContent=`加载 ${Math.round(n/total*100)}%`;
+   n++;const el=$('[data-act="abstract-search"]');if(el)el.textContent=localPair('加载','Loading')+' '+Math.round(n/total*100)+'%';
   }
  }));
  scanning=false;includeAbstracts=true;render();toast('已启用 '+nf(abstracts.size)+' 条摘要检索')
@@ -178,7 +204,7 @@ function hitsFor(){
   }
  }else{
   const gal=st.tab==='gallery';
-  for(const p of gal?A.home:catalog){
+  for(const p of gal||st.kind==='curated'?A.home:catalog){
    if(!matchP(p))continue;
    if(gal){
     let first=true;
@@ -245,7 +271,8 @@ function card({p,a},i){
 }
 function contextUI(){
  const info=[];
- if(failure)info.push(esc(failure));
+ if(partialPapers())info.push(`<strong id="progress" role="status" data-native>${esc(indexProgress())}</strong>`);
+ else if(failure&&st.tab==='saved')info.push(`<strong data-native>${esc(failure)}</strong>`);
  if(st.tab==='papers'&&(st.kind==='scored'||st.year==='2027'||['score','delta'].includes(st.sort)))info.push('ICLR 2027 · 1–4 分制 · 初评 11/06 → 决定后 12/21 · 均分按各次公开评分计算。');
  if(st.tab==='papers'&&st.kind==='direction')info.push('“新方向”为针对论文的延伸建议。“方向问题”为同类论文共用的研究问题。');
  if(st.tab==='papers'&&(!st.venue||st.venue==='ICLR')&&st.status==='Accept'&&st.kind!=='direction')info.push(`默认展示录用条目。<button class="textlink" data-act="all27">查看 ICLR 2027 全部投稿和评分 ${icon('arrow')}</button>`);
@@ -257,15 +284,41 @@ async function render(keep=false){
  const token=++gen;shown=keep?shown:24;chromeUI();updateURL();hideSuggest();
  const res=$('#results');res.className=`grid ${st.layout} ${st.tab}`;
  $('#boardStatus').innerHTML=currentBoard()&&st.tab!=='projects'?`<div class="boardStatus">${icon('folder')} 当前项目 <button id="collecting" data-native data-act="tab" data-val="projects">${esc(currentBoard().name)}</button><span>·</span>点击卡片的文件夹图标收集素材</div>`:'';
- const need=st.tab==='papers'||(st.tab==='saved'&&Object.keys(saved).some(id=>!getPair(id)))||(st.tab==='projects'&&currentBoard()?.items.some(i=>!getPair(i.ref)));
+ const need=(st.tab==='saved'&&Object.keys(saved).some(id=>!getPair(id)))||(st.tab==='projects'&&currentBoard()?.items.some(i=>!getPair(i.ref)));
  if(need&&!loaded){
-  res.innerHTML='<div class="empty"><h2 id="progress">正在读取本地索引</h2><p>首次载入后即可跨会议检索</p></div>';$('#more').innerHTML='';$('#context').innerHTML='';
+  res.innerHTML=`<div class="empty"><h2 id="progress" data-native>${esc(indexProgress())}</h2></div>`;$('#more').innerHTML='';$('#context').innerHTML='';
   await full();if(token!==gen)return
  }
  if(st.tab==='projects')return renderBoard();
+ drawResults();
+ if(paperIndexNeeded()&&!loaded){
+  // Keep the first screen interactive. An obsolete request must not replace a newer view.
+  const background=async()=>{
+   if(token!==gen||!paperIndexNeeded())return;
+   await full();
+   if(token!==gen||!paperIndexNeeded())return;
+   const refresh=()=>{if(token===gen&&paperIndexNeeded())drawResults()};
+   if($('#modal').open)$('#modal').addEventListener('close',refresh,{once:true});
+   else refresh()
+  };
+  // Scripts inserted before the window load event would hold that event open.
+  if(!loading&&document.readyState&&document.readyState!=='complete')window.addEventListener('load',background,{once:true});
+  else background()
+ }
+}
+function drawResults(){
+ const res=$('#results');
  hits=hitsFor();contextUI();
- if(BI)$('#qty').dataset.native='';$('#qty').dataset.number=nf(hits.length);$('#qty').textContent=BI?nf(hits.length)+' '+(st.tab==='gallery'?'张 / figures':st.tab==='papers'?'篇 / papers':'条 / items'):`${nf(hits.length)} ${st.tab==='gallery'?'张':st.tab==='papers'?'篇':'条'}`;
+ const qty=$('#qty'),n=nf(hits.length);
+ qty.dataset.number=n;
+ if(BI||partialPapers())qty.dataset.native='';else delete qty.dataset.native;
+ qty.textContent=partialPapers()?localPair('部分结果','Partial results')+' · '+n:
+  n+' '+(BI?(st.tab==='gallery'?'张 / figures':st.tab==='papers'?'篇 / papers':'条 / items'):(st.tab==='gallery'?'张':st.tab==='papers'?'篇':'条'));
  if(!hits.length){
+  if(partialPapers()){
+   res.innerHTML=`<div class="empty" data-native><h2>${localPair('已载入的记录中暂无匹配项','No matches in the records loaded so far')}</h2><p>${loaded?esc(failure):localPair('索引加载后将自动更新','Results will update automatically.')}</p></div>`;
+   $('#more').innerHTML='';return
+  }
   const savedEmpty=st.tab==='saved'&&!Object.keys(saved).length;
   res.innerHTML=`<div class="empty"><h2>${savedEmpty?'收藏喜欢的图表与论文':'当前筛选没有匹配结果'}</h2><p>${savedEmpty?'点击卡片上的书签，回到这里添加笔记或批量导出。':st.tab==='gallery'?'图表只覆盖部分论文，可以放宽条件，或去论文库检索完整题录。':'可尝试用英文术语、简短关键词，或清除筛选。'}</p>${btn('reset','','清除筛选')} ${st.tab==='gallery'?btn('toPapers','book','在论文库中查找','','primary'):btn('tab','gallery','浏览图表','gallery','primary')}</div>`;
   $('#more').innerHTML='';return
@@ -275,7 +328,8 @@ async function render(keep=false){
 function paint(){
  const end=Math.min(hits.length,shown);
  $('#results').insertAdjacentHTML('beforeend',hits.slice(count,end).map((x,i)=>card(x,count+i)).join(''));count=end;
- $('#more').innerHTML=(count<hits.length?btn('more','down','加载更多'):'')+`<small>已显示 ${nf(count)} / ${nf(hits.length)}</small>`
+ $('#more').innerHTML=(count<hits.length?btn('more','down','加载更多'):'')+
+  (partialPapers()?`<small data-native>${localPair('部分结果','Partial results')} · ${nf(count)} / ${nf(hits.length)}</small>`:`<small>已显示 ${nf(count)} / ${nf(hits.length)}</small>`)
 }
 function hideSuggest(){$('#suggest').hidden=true}
 function suggestions(){
