@@ -1,27 +1,53 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const query=new URLSearchParams(location.search);
+const validLang=value=>['bi','zh','en'].includes(value);
 let lang=query.get('lang');
-try{lang=lang||localStorage.getItem('atlas.lang')}catch{}
-const en=lang==='en'||(!lang&&!navigator.language.toLowerCase().startsWith('zh'));
-const t=(zh,eng)=>en?eng:zh;
-const app=(hash='')=>'../index.html?lang='+t('zh','en')+hash;
-if(en){
- document.documentElement.lang='en';
- document.title='VZ Research Studio · From a question to a complete paper';
- for(const el of document.querySelectorAll('[data-en]'))el.textContent=el.dataset.en;
- $('language').textContent='中文';
- $('name').placeholder='Agent debate vs. independent voting';
- $('idea').placeholder='If I change … will the model still …?';
- $('control').placeholder='Inputs, model, compute budget and comparison groups…';
+if(!validLang(lang)){
+ try{lang=localStorage.getItem('atlas.lang')}catch{}
+ if(!validLang(lang))lang='bi'
 }
-for(const link of document.querySelectorAll('a[data-app]'))link.href=app(link.hash);
-$('language').onclick=()=>{
- const newLang=t('en','zh');
- persistDraft();
- try{localStorage.setItem('atlas.lang',newLang)}catch{}
- const url=new URL(location.href);url.searchParams.set('lang',newLang);url.searchParams.set('step',step+1);location.assign(url.href)
+const t=(zh,en)=>[zh,en];
+const app=(hash='')=>'../index.html?lang='+lang+hash;
+const text=(pair,sep='\n',mode=lang)=>mode==='bi'?pair.join(sep):pair[mode==='en'?1:0];
+const strings=new Map(Array.from(document.querySelectorAll('[data-en]'),el=>[el,t(el.textContent,el.dataset.en)]));
+function write(el,pair){
+ if(lang!=='bi'){el.textContent=text(pair);return}
+ const lines=pair.map((value,i)=>{
+  const span=document.createElement('span');
+  span.lang=i?'en':'zh-CN';span.textContent=value;return span
+ });
+ el.replaceChildren(lines[0],document.createTextNode(' '),lines[1])
+}
+const fields=['name','idea','control'];
+const examples={
+ name:t('同伴反馈','Peer feedback'),
+ idea:t('相同 token 上限下，阅读同伴初稿能提高正确率吗？哪些题会被带偏？','Under the same token cap, does reading peer drafts improve accuracy? Which answers get worse?'),
+ control:t('固定模型、题集、初稿和总 token 上限。比较 A 独立投票、B 私下修订、C 同伴反馈。记录正确率、实际用量、延迟、纠错与带偏。','Match the model, questions, drafts and total token cap. Compare A independent voting, B private revision and C peer feedback. Track accuracy, tokens, latency, corrections and regressions.')
 };
+const exampleFields=new Set();
+const sample=k=>text(examples[k],k==='name'?' · ':'\n');
+function fitFields(){
+ for(const id of ['idea','control']){
+  const el=$(id);
+  el.style.height='auto';
+  if(el.value)el.style.height=Math.min(el.scrollHeight+3,450)+'px'
+ }
+}
+function persistDraft(){
+ try{
+  sessionStorage.setItem('atlas.guideFields',JSON.stringify(fields.map(k=>$(k).value)));
+  sessionStorage.setItem('atlas.guideExample',JSON.stringify([...exampleFields]))
+ }catch{}
+}
+try{
+ const values=JSON.parse(sessionStorage.getItem('atlas.guideFields'));
+ const filled=JSON.parse(sessionStorage.getItem('atlas.guideExample'));
+ if(Array.isArray(values))fields.forEach((k,i)=>{
+  $(k).value=values[i]||'';
+  if(Array.isArray(filled)&&filled.includes(k)&&['bi','zh','en'].some(mode=>$(k).value===text(examples[k],k==='name'?' · ':'\n',mode)))exampleFields.add(k)
+ })
+}catch{}
 const design='228e12e4a8036a63',team='6ff3cd6214d2af92',belle='2e458f8cbe2810f0';
 const sources={
  [design]:['1d9003b6ce73d3b3','Zhiheng Zhang et al. · Hetero-Designer','2026.acl-long.1272','ACL 2026  /  HETERO-DESIGNER'],
@@ -47,14 +73,14 @@ const steps=[
  },
  {
   ...source(design,'figure2','FIG. 2'),name:t('方法设计','Method'),
-  question:t('把“讨论”画成一次可替换的操作。','Turn discussion into a switch.'),
-  explain:t('沿着方法图读输入、角色和信息流。这里提出一个简化方案。给每道题生成三份初稿，一组只能看自己的答案，另一组还能看同伴的两份答案。','Trace the inputs, roles and information flow. For this exercise, generate three initial answers per question. In one condition, agents see only their own draft. In another, each also sees the two peer drafts.'),
-  task:t('两组都修订一轮，再用相同的多数票规则。若三份答案都不同，预先约定按固定顺序取第一份，并记录平票率。','Allow one revision per agent and use the same majority rule. For three different answers, take the first in a fixed order and report the tie rate.')
+  question:t('每位答题者能读到哪些初稿？','Which drafts can each agent read?'),
+  explain:t('每题由同一模型独立生成三份初稿，三组共用。A 组直接投票。B 组只读自己的初稿，C 组还可读另外两份初稿。','Generate three independent drafts per question with the same model. Reuse them in all groups. A votes directly. Each agent in B sees its own draft. Each agent in C also sees both peer drafts.'),
+  task:t('B 和 C 各自修订一次。三组都取多数票。若三份答案都不同，按每题预先随机排定的同一顺序取第一份，并记录平票率。','B and C each revise once. Use majority voting in all groups. Break ties using the same preassigned random order per question. Report the tie rate.')
  },
  {
   ...source(design,'table2','TABLE 2'),name:t('实验','Experiments'),
   question:t('如果只是多想一轮，也会变好吗？','Would one more self-review work as well?'),
-  explain:t('参考这张消融表拆分组件。A 组直接对三份初稿投票，B 组各自复查后投票，C 组互看初稿后修订再投票。B 与 C 的差异最能检验同伴信息的作用。','Borrow the ablation structure. A votes on three independent drafts. B revises each draft privately before voting. C revises with peer feedback. The B–C contrast is the cleanest test of peer information.'),
+  explain:t('参考这张消融表拆分组件。比较 C 同伴反馈与 A 独立投票，衡量整体变化。再比较 C 与 B 私下修订，检验多看两份同伴初稿是否有帮助。','Borrow the ablation structure. Compare C (peer feedback) with A (independent voting) for the overall change. Compare C with B (private revision) to test the value of seeing peer drafts.'),
   task:t('三组复用同一批题和初稿，固定模型与总 token 上限。计入读写开销，逐题记录正确率、实际用量、延迟和改错方向。','Reuse questions and drafts across groups. Fix the model and total token cap, counting input and output. Log correctness, actual usage, latency and answer changes per item.')
  },
  {
@@ -67,58 +93,86 @@ const steps=[
   ...source(team,'figure6','FIG. 6'),name:t('成稿','Manuscript'),
   question:t('把结论写到证据能支持的位置。','Write only what the evidence supports.'),
   explain:t('这张图比较不同团队的成本和集体智能指标。写作时把你的准确率与论文里的指标分开，说明结论适用的模型、题集和预算。对照还没跑，就保留空位。','This figure compares team cost and a collective intelligence measure. Distinguish that measure from your own accuracy. Scope the conclusion to the models, tasks and budgets you tested. Leave missing values blank.'),
-  task:t('先写一条结果句，再补方法、限制和摘要。例句：在 [题集] 上，相对独立复查，交换意见使准确率改变 [数值] 个百分点，每题用量改变 [数值]。','Draft one result before the abstract. On [dataset], peer feedback changed accuracy by [x] percentage points and usage by [y] tokens per question relative to private revision.')
+  task:t('先写一句结果，再补方法、限制和摘要。在 [题集] 上，相对私下修订，同伴反馈使准确率改变 [数值] 个百分点，每题用量改变 [数值] 个 token。','Draft one result before the abstract. On [dataset], peer feedback changed accuracy by [x] percentage points and usage by [y] tokens per question relative to private revision.')
  }
 ];
 
 let step=0;
 const tabs=steps.map((s,i)=>{
- const b=document.createElement('button'),n=document.createElement('b');n.textContent='0'+(i+1);b.append(n,s.name);b.onclick=()=>show(i);$('tabs').append(b);return b
+ const b=document.createElement('button'),n=document.createElement('b'),title=document.createElement('span');
+ n.textContent='0'+(i+1);b.append(n,title);b.onclick=()=>show(i);$('tabs').append(b);return b
 });
 function show(index){
  step=index;const s=steps[step];
  tabs.forEach((b,i)=>b.setAttribute('aria-pressed',i===index?'true':'false'));
- $('label').textContent=s.label;$('question').textContent=s.question;$('explain').textContent=s.explain;$('try').textContent=s.task;
+ $('label').textContent=s.label;
+ write($('question'),s.question);write($('explain'),s.explain);write($('try'),s.task);
  $('asset').src='../assets/papers/'+s.file;$('asset').alt=s.label;
  $('credit').href=s.source;$('credit').textContent=s.credit+' ↗';
  $('view').href=app('#paper='+s.id+'~'+s.file.split('/')[1]);
- $('next').textContent=step===steps.length-1?t('带着问题建项目 →','Start my project →'):t('下一步 · ','Next · ')+steps[step+1].name+' →'
+ const next=steps[step+1];
+ write($('next'),next?t('下一步 · '+next.name[0],'Next · '+next.name[1]):t('带着问题建项目','Start my project'));
+ $('next').append(' →')
 }
+function renderLanguage(){
+ document.documentElement.dataset.language=lang;
+ document.documentElement.lang=lang==='en'?'en':'zh-CN';
+ document.title=lang==='bi'?'VZ 研造所 · VZ Research Studio':text(t('VZ 研造所 · 从选题到成稿的 AI 论文设计工作台','VZ Research Studio · From a question to a complete paper'));
+ for(const [el,pair] of strings)write(el,pair);
+ for(const link of document.querySelectorAll('a[data-app]'))link.href=app(link.hash);
+ for(const btn of document.querySelectorAll('.languages button')){
+  btn.setAttribute('aria-pressed',String(btn.dataset.mode===lang));
+  btn.removeAttribute('id')
+ }
+ document.querySelector('[data-mode="'+(lang==='en'?'zh':'en')+'"]').id='language';
+ $('name').placeholder=text(t('例如，同伴反馈','Peer feedback'),' · ');
+ $('idea').placeholder=text(t('如果改变……，模型还会……吗？','If I change … will the model still …?'));
+ $('control').placeholder=text(t('数据、模型、预算、对照条件……','Data, model, budget, controls…'));
+ for(const k of exampleFields)$(k).value=sample(k);
+ tabs.forEach((b,i)=>write(b.lastElementChild,steps[i].name));
+ show(step);fitFields()
+}
+for(const btn of document.querySelectorAll('.languages button'))btn.onclick=()=>{
+ lang=btn.dataset.mode;
+ try{localStorage.setItem('atlas.lang',lang)}catch{}
+ renderLanguage();persistDraft();
+ const url=new URL(location.href);
+ url.searchParams.set('lang',lang);url.searchParams.set('step',step+1);
+ try{history.replaceState(null,'',url.href)}catch{}
+};
 $('next').onclick=()=>{
  if(step===steps.length-1){location.hash='build';$('name').focus({preventScroll:true});return}
  show(step+1);
  if(innerWidth<=870)$('tabs').scrollIntoView({block:'start'})
 };
-show([1,2,3,4,5,6].includes(Number(query.get('step')))?Number(query.get('step'))-1:0);
-const fields=['name','idea','control'];
-function persistDraft(){
- try{sessionStorage.setItem('atlas.guideFields',JSON.stringify(fields.map(k=>$(k).value)))}catch{}
-}
-try{const values=JSON.parse(sessionStorage.getItem('atlas.guideFields'));if(Array.isArray(values))fields.forEach((k,i)=>$(k).value=values[i]||'')}catch{}
-$('starter').oninput=persistDraft;
+const initial=Number(query.get('step'));
+if(Number.isInteger(initial)&&initial>=1&&initial<=steps.length)step=initial-1;
+renderLanguage();
+window.addEventListener('resize',fitFields);
+$('starter').oninput=e=>{exampleFields.delete(e.target.id);fitFields();persistDraft()};
 $('fill').onclick=()=>{
- if(fields.some(k=>$(k).value.trim())&&!confirm(t('要用示例替换当前草稿吗？','Replace this draft with the example?')))return;
- $('name').value=t('多智能体讨论与独立投票','Agent debate vs. independent voting');
- $('idea').value=t('固定总 token 预算，交换同伴意见能否比三次独立投票更准确？哪些题会被同伴带偏？','Does peer feedback outperform voting on three independent attempts under the same token cap? Which answers get worse?');
- $('control').value=t('固定模型、题集、初稿和总 token 上限。比较直接投票、自我复查、同伴讨论。记录准确率、用量、延迟、纠错与带偏。','Match the model, questions, drafts and total token cap. Compare direct voting, private revision and peer feedback. Record accuracy, tokens, latency, corrections and regressions.');
- persistDraft()
+ if(fields.some(k=>!exampleFields.has(k)&&$(k).value.trim())&&!confirm(text(t('要用示例替换当前草稿吗？','Replace this draft with the example?'))))return;
+ for(const k of fields){exampleFields.add(k);$(k).value=sample(k)}
+ fitFields();persistDraft()
 };
 $('starter').onsubmit=e=>{
  e.preventDefault();
- const title=$('name').value.trim();if(!title){$('name').focus();return}
- const plan=[$('idea').value.trim(),$('control').value.trim()].filter(Boolean).join('\n\n');
+ const title=$('name').value;if(!title.trim()){$('name').focus();return}
+ const idea=$('idea').value,control=$('control').value;
+ const plan=[idea,control].filter(s=>s.trim()).join('\n\n');
  try{
-  sessionStorage.setItem('atlas.starter',JSON.stringify({title,plan,stages:[$('idea').value.trim(),'','',$('control').value.trim(),'','']}));
+  sessionStorage.setItem('atlas.starter',JSON.stringify({title,plan,stages:[idea,'','',control,'','']}));
   sessionStorage.removeItem('atlas.guideFields');
+  sessionStorage.removeItem('atlas.guideExample');
   location.assign(app('#tab=projects&new=1&draft=1'))
  }catch{
-  $('privacy').textContent=t('浏览器存储不可用。请先复制草稿，在资料库的「我的项目」中新建。','Browser storage unavailable. Copy your draft before opening Projects in the library.')
+  write($('privacy'),t('浏览器存储不可用。请先复制草稿，在资料库的「我的项目」中新建。','Browser storage unavailable. Copy your draft before opening Projects in the library.'))
  }
 };
 $('copy').onclick=async()=>{
  const p=$('textPrompt');
- try{await navigator.clipboard.writeText(p.textContent);$('copy').textContent=t('已复制 ✓','Copied ✓')}
- catch{const r=document.createRange();r.selectNodeContents(p);const sel=getSelection();sel.removeAllRanges();sel.addRange(r);$('copy').textContent=t('已选中，请复制','Selected. Copy the highlighted text.')}
+ try{await navigator.clipboard.writeText(text(strings.get(p),'\n\n'));write($('copy'),t('已复制 ✓','Copied ✓'))}
+ catch{const r=document.createRange();r.selectNodeContents(p);const sel=getSelection();sel.removeAllRanges();sel.addRange(r);write($('copy'),t('已选中，请复制','Selected. Copy the highlighted text.'))}
 };
 if(location.protocol!=='file:'){
  fetch('../data/public/manifest.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(m=>{

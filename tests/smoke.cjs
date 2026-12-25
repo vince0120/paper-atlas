@@ -12,11 +12,23 @@ const {chromium}=require("playwright"), fs=require('fs'),path=require('path'),{p
  const click=sel=>p.locator(sel).first().click(),act=k=>click('[data-act="'+k+'"]'),tab=k=>click('#nav [data-val="'+k+'"]'),kind=k=>click('#kinds [data-val="'+k+'"]'),wait=s=>p.waitForSelector(s),ev=x=>p.evaluate(x),txt=s=>p.locator(s).first().innerText(),key=k=>p.keyboard.press(k);
  const shot=async s=>{await p.waitForTimeout(300);await p.screenshot({path:s+'.jpg',quality:91})};
  await p.goto(url,{waitUntil:'domcontentloaded'});await wait('.thumb');assert.equal(await ev(()=>A.home.filter(p=>p.parallel).length),await ev(()=>C.ideas.curated));console.log('title',await p.title());
+ if(await ev(()=>BI)){
+  assert.equal(await ev(()=>document.querySelectorAll('#nav [lang=en]').length),5);
+  assert.equal(await ev(()=>document.querySelectorAll('.languages [aria-pressed=true]')[0].dataset.mode),'bi');
+ }
  console.log('first paint',await txt('#intro'));await click('.thumb');await wait('#modal[open]');await click('#modal [data-act="zoom"]');await act('enlarge');await key('Escape');await key('ArrowRight');await key('Escape');
  await act('compare');await p.locator('#results [data-act="compare"]').nth(1).click();await act('doCompare');await wait('.compare');await act('trayAI');assert.ok((await p.locator('#prompt').inputValue()).includes('[2]'));await key('Escape');await act('clearTray');
  await click('#results [data-act="save"]');
  await click('#results [data-act="project-add"]');await p.fill('#pName','智能体协作 · v1');await p.fill('#pDesc','控制推理花费，检验同伴意见的效果');await click('#boardForm button[type=submit]');await p.fill('#pMemo','左侧放失败样例，右侧放干预结果。');await act('project-commit');
- await tab('writing');await click('#results [data-act="project-add"]');await p.fill('#pMemo','摘要只讲可验证的贡献。');await act('project-commit-open');await wait('.boardCard');
+ await tab('writing');
+ if(await ev(()=>BI)){
+  await wait('.card.write .bi-text');
+  assert.equal(await ev(()=>window.WRITING.length),38);
+  assert.ok(await ev(()=>window.WRITING.every(w=>w.templates.every((t,i)=>BC.wtext(w,'templates',i).includes(t)&&/[一-龥]/.test(BC.wtext(w,'templates',i))))));
+  await click('.card.write');await wait('.bi-writing .bi-meaning');
+  assert.ok(await ev(()=>document.querySelector('.bi-template [lang=en]').textContent===W[0].templates[0]));await key('Escape');
+ }
+ await click('#results [data-act="project-add"]');await p.fill('#pMemo','摘要只讲可验证的贡献。');await act('project-commit-open');await wait('.boardCard');
  assert.equal(await p.locator('.boardCard').count(),2);if(process.env.SHOTS)await shot(pub?'project-web':'project');await act('project-ai');assert.ok((await p.locator('#prompt').inputValue()).includes('干预结果'));await key('Escape');
  await act('project-plan');await wait('.pp-editor');assert.equal(await p.locator('[data-pp-text]').count(),6);
  await p.fill('#pp-text-0','test private question');await click('[data-pp-jump="5"]');await p.fill('#pp-text-5','test private draft');
@@ -43,7 +55,12 @@ const {chromium}=require("playwright"), fs=require('fs'),path=require('path'),{p
  await act('project-accept');await wait('.boardCard');assert.equal(await ev(()=>currentBoard().items.length),11);
  assert.ok(await ev(()=>currentBoard().items.every(i=>getPair(i.ref)&&(!i.ref.includes('~')||getPair(i.ref).a))));
  assert.ok(await ev(()=>document.documentElement.scrollWidth<=390));
- await act('project-plan');await wait('.pp-editor');assert.ok(await ev(()=>currentBoard().plan.every(Boolean)));assert.ok(await ev(()=>document.querySelectorAll('.pp-refs').length===6));
+ await act('project-plan');await wait('.pp-editor');assert.ok(await ev(()=>currentBoard().plan.every(Boolean)));
+ if(await ev(()=>BI)){
+  assert.ok(await ev(()=>currentBoard().plan.every(t=>/[一-龥]/.test(t)&&/[a-z]{4}/i.test(t))));
+  assert.ok(await ev(()=>document.querySelector('#sheet h2').innerText.split('Paper plan').length===2));
+ }
+ assert.ok(await ev(()=>document.querySelectorAll('.pp-refs').length===6));
  await click('.pp-refs summary');assert.ok(await ev(()=>document.querySelector('.pp-editor').scrollWidth<=document.querySelector('.pp-editor').clientWidth+1));await click('[data-pp-done]');
  await p.setViewportSize({width:1480,height:1020});await p.waitForTimeout(1000);
  if(process.env.SHOTS)await shot(process.env.EN?'example-en':'example');

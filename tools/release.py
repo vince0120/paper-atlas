@@ -23,7 +23,7 @@ CROP = re.compile(r"assets/papers/([0-9a-f]{16})/((?:figure|table)\d+\.webp)")
 PRIVATE = re.compile(rb"(?i)(?:\b[a-z]:[\\/]+(?:users|zpm|programdata|windows)[\\/]|"
                      rb"/(?:Users|home)/[^/\s]+/\.codex|file:///[A-Za-z]:/|"
                      rb"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|github_pat_[A-Za-z0-9_]{40,})")
-FRONT = ("app.js projects.js planner.js planner.css style.css hero.png hero.webp hud.svg vz.svg v.svg "
+FRONT = ("app.js projects.js planner.js planner.css bilingual-content.js bilingual.css style.css hero.png hero.webp hud.svg vz.svg v.svg "
          "data/writing.js start/index.html start/landing.js start/landing.css").split()
 SCREENSHOTS = ("cover.jpg", "gallery.jpg", "board.jpg", "plan.jpg")
 SCREEN_HASHES = "docs/release-sha256.json"
@@ -139,7 +139,7 @@ def export(dest, site):
         stats["files"] += 1
         stats["bytes"] += len(raw)
 
-    original = load("index.html")
+    original = load("tools/library.html" if (ROOT / "tools/library.html").is_file() and (ROOT / "data/local").exists() else "index.html")
     public_checkout = (b"data/public/atlas.js" in original and b"data/local/" not in original
                        and not (ROOT / "data/local").exists())
     html = original.replace(b"data/local/atlas.js", b"data/public/atlas.js")

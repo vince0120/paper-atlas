@@ -1,6 +1,6 @@
 <div align="center">
 
-<a href="https://vince0120.github.io/paper-atlas/start/"><img src="docs/cover.jpg" alt="VZ Research Studio by Vince Zhao — from a research question to a paper draft" width="100%"></a>
+<a href="https://vince0120.github.io/paper-atlas/start/?lang=bi"><img src="docs/cover.jpg" alt="VZ Research Studio by Vince Zhao — from a research question to a paper draft" width="100%"></a>
 
 # VZ 研造所 · VZ Research Studio
 
@@ -10,7 +10,7 @@ Start with a question. Build a paper around the evidence.
 选题 → 相关工作 → 方法设计 → 实验 → 图表 → 成稿<br>
 Research question → Related work → Method → Experiments → Figures & tables → Manuscript
 
-**[开始探索](https://vince0120.github.io/paper-atlas/start/)　·　[逛图库](https://vince0120.github.io/paper-atlas/)　·　[试用示例项目](https://vince0120.github.io/paper-atlas/#tab=projects&example=1)　·　[新建项目](https://vince0120.github.io/paper-atlas/#tab=projects&new=1)**
+**[开始探索](https://vince0120.github.io/paper-atlas/start/?lang=bi)　·　[逛图库](https://vince0120.github.io/paper-atlas/)　·　[试用示例项目](https://vince0120.github.io/paper-atlas/#tab=projects&example=1)　·　[新建项目](https://vince0120.github.io/paper-atlas/#tab=projects&new=1)**
 
 [Start here](https://vince0120.github.io/paper-atlas/start/?lang=en) · [Gallery](https://vince0120.github.io/paper-atlas/?lang=en) · [Try the example](https://vince0120.github.io/paper-atlas/?lang=en#tab=projects&example=1) · [New project](https://vince0120.github.io/paper-atlas/?lang=en#tab=projects&new=1) · [English guide](docs/guide.md#english-guide)
 
@@ -20,6 +20,12 @@ Free to use · No account required · Projects stay in your browser
 [下载 ZIP · Download ZIP](https://github.com/vince0120/paper-atlas/archive/refs/heads/main.zip) · [分发版使用说明 · Setup](docs/guide.md#maintenance)
 
 </div>
+
+**[中英同屏 · Bilingual view](https://vince0120.github.io/paper-atlas/start/?lang=bi)**　·　[中文](https://vince0120.github.io/paper-atlas/start/?lang=zh)　·　[English](https://vince0120.github.io/paper-atlas/start/?lang=en)
+
+首次打开默认中英同屏。152 篇精读、38 套写作框架和 76 条英文句式都有中英对照。复制句式时只取英文，方便放进论文草稿。原始题录、摘要、图注和个人笔记保留原文。
+
+Chinese and English appear side by side by default. Explore 152 bilingual readings, 38 writing frameworks and 76 English templates with Chinese explanations. Copy the English sentence straight into a draft. Source records, abstracts, captions and personal notes retain their original wording.
 
 ## 3 个 AI 组队，能赢过 1 个 AI 答 3 次吗？
 

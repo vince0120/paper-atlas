@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<title>VZ 研造所 · 从选题到成稿的 AI 论文设计工作台</title>
+<title>VZ 研造所 · VZ Research Studio</title>
 <meta name="description" content="从选题、相关工作和方法设计，到实验、图表、成稿。Build an AI paper from question to manuscript with VZ Research Studio.">
 <meta property="og:title" content="VZ 研造所 · VZ Research Studio">
 <meta property="og:description" content="从一个好问题，到一篇完整的论文。Plan your paper with research from 11 AI venues.">
@@ -14,8 +14,8 @@
 <link rel="canonical" href="https://vince0120.github.io/paper-atlas/start/">
 <link rel="icon" href="../v.svg">
 <link rel="preload" href="../hero.webp" as="image" type="image/webp">
-<link rel="stylesheet" href="landing.css?v=1.1.0">
-<script defer src="landing.js?v=1.1.0"></script>
+<link rel="stylesheet" href="landing.css?v=1.2.0">
+<script defer src="landing.js?v=1.2.0"></script>
 </head>
 <body id="top">
 <header><nav class="wrap">
@@ -23,31 +23,35 @@
 <a class="navlink" href="#guide" data-en="Walkthrough">入门示例</a>
 <a class="navlink" href="#build" data-en="Start a project">构建项目</a>
 <a class="navlink" data-app href="../index.html" data-en="Library ↗">资料库 ↗</a>
-<div class="right"><button id="language" aria-label="Switch language">EN</button>
-<a class="star" href="https://github.com/vince0120/paper-atlas" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="m12 2 3 6.4 7 .9-5.1 5 1.3 6.8-6.2-3.3-6.2 3.3 1.3-6.8-5.1-5 7-.9z"/></svg>Star <span>on GitHub</span></a></div>
+<div class="right"><div class="languages" role="group" aria-label="语言 / Language">
+<button type="button" data-mode="zh" aria-label="中文" title="中文">中</button>
+<button type="button" data-mode="en" id="language" aria-label="English" title="English">EN</button>
+<button type="button" data-mode="bi" aria-label="双语 / Bilingual" title="双语 / Bilingual">双语</button>
+</div>
+<a class="star" aria-label="在 GitHub 收藏 / Star on GitHub" href="https://github.com/vince0120/paper-atlas" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="m12 2 3 6.4 7 .9-5.1 5 1.3 6.8-6.2-3.3-6.2 3.3 1.3-6.8-5.1-5 7-.9z"/></svg><span data-en="Star on GitHub">收藏项目</span></a></div>
 </nav></header>
 <main>
 <section class="hero">
 <div class="wrap">
-<div class="eyebrow"><i></i>VZ RESEARCH STUDIO &nbsp; / &nbsp; BY VINCE ZHAO</div>
-<h1><span data-en="From a question">从一个好问题</span><br><span data-en="to a ">到一篇</span><em data-en="complete paper">完整的论文</em></h1>
-<p data-en="Find your question in work from 11 top AI venues. Map the literature, design a method and experiments, then connect every figure and claim in your draft to its evidence.">从 11 个顶会里找灵感。梳理相关工作，设计方法和实验，组织图表与论证。把每一步的决策和依据，留在自己的论文项目里。</p>
+<div class="eyebrow"><i></i><span data-en="VZ RESEARCH STUDIO">VZ 研造所</span><span class="byline">　/　VINCE ZHAO</span></div>
+<h1><span lang="zh-CN">从一个好问题<br>到一篇<em>完整的论文</em></span><span lang="en">From a question <br>to a <em>complete paper</em></span></h1>
+<p data-en="Explore 11 top AI venues. Organize related work, design experiments and link each claim in your paper to its evidence.">从 11 个 AI 顶会找选题。梳理相关工作，设计方法和实验，把图表、论点和证据收进同一个论文项目。</p>
 <div class="buttons"><a class="primary" href="#guide"><span data-en="Try all six steps">体验六步论文设计</span> <b>↓</b></a><a class="secondary" href="#build"><span data-en="Start a project">构建我的项目</span> <b>↗</b></a></div>
-<div class="quiet" data-en="Free · No sign-up · Your notes stay in your browser">免费使用　·　无需注册　·　笔记保存在自己的浏览器</div>
+<div class="quiet" data-en="Free · No sign-up · Notes saved in this browser">免费使用 · 无需注册 · 笔记保存在浏览器</div>
 </div></section>
 <div class="stats"><div class="wrap">
 <a data-app href="../index.html#tab=papers"><strong id="records">110,814</strong><small data-en="records incl. submissions">论文索引，含投稿</small></a>
-<a data-app href="../index.html"><strong id="figures">4,689</strong><small data-en="figures and tables">图表，含外链</small></a>
+<a data-app href="../index.html"><strong id="figures">4,689</strong><small data-en="figures incl. links">图表，含外链</small></a>
 <a data-app href="../index.html#tab=papers&kind=curated"><strong id="readings">152</strong><small data-en="bilingual readings">中英双语精读</small></a>
 <a data-app href="../index.html#tab=writing"><strong>38</strong><small data-en="writing frameworks">分章节写作框架</small></a>
 </div></div>
 <section id="guide" class="wrap part">
-<div class="eyebrow"><i></i>01 &nbsp; / &nbsp; MULTI-AGENT AI</div>
+<div class="eyebrow"><i></i>01　/　<span data-en="MULTI-AGENT AI">多智能体协作</span></div>
 <h2 data-en="Can three AI agents beat three solo attempts?">3 个 AI 组队，能赢过 1 个 AI 答 3 次吗？</h2>
 <p class="lede" data-en="What if the team simply used more tokens? Follow one question through six stages of a paper. The figures come from real papers. The proposed comparison is yours to test.">也许组队赢了，只是因为多用了 token。跟着同一个问题走完六步，看看怎样用顶会论文设计自己的研究。图表来自真实论文，下面的对照方案还需要实验验证。</p>
-<div id="tabs" class="tabs" role="group" aria-label="Research steps"></div>
+<div id="tabs" class="tabs" role="group" aria-label="论文设计步骤 / Research steps"></div>
 <div class="stage">
-<figure><a id="view" data-app href="../index.html"><img id="asset" alt="Hetero-Designer Figure 1" src="../assets/papers/228e12e4a8036a63/figure1.webp"><span class="open" data-en="View figure ↗">查看图表 ↗</span></a><figcaption><a id="credit" target="_blank" rel="noopener noreferrer"></a><span><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> · <span data-en="cropped">裁切</span></span></figcaption></figure>
+<figure><a id="view" data-app href="../index.html"><img id="asset" alt="Hetero-Designer Figure 1" src="../assets/papers/228e12e4a8036a63/figure1.webp"><span class="open"><span data-en="View figure or table">查看图表</span> ↗</span></a><figcaption><a id="credit" target="_blank" rel="noopener noreferrer"></a><span><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> · <span data-en="cropped">裁切</span></span></figcaption></figure>
 <article aria-live="polite">
 <div id="label"></div><h3 id="question"></h3><p id="explain"></p>
 <div class="exercise"><small data-en="TRY THIS">动手试试</small><p id="try"></p></div>
@@ -58,12 +62,12 @@
 <a class="secondary" data-app href="../index.html#tab=projects&example=1"><span data-en="Preview example project">预览示例项目</span> ↗</a></div>
 </section>
 <section class="workspace" id="build"><div class="wrap part split">
-<div><div class="eyebrow"><i></i>02 &nbsp; / &nbsp; YOUR PROJECT</div>
+<div><div class="eyebrow"><i></i>02　/　<span data-en="YOUR PROJECT">我的项目</span></div>
 <h2 data-en="What would you test?">换成你自己的问题。</h2>
 <p class="lede" data-en="Begin with a question. Open Paper plan in your project to work through six stages. Attach a paper, figure or writing example with the folder icon.">写下想验证的问题，建好项目后打开「论文设计稿」。六个环节可以反复修改，看到有用的论文、图表和句式，点文件夹就能收进来。</p>
 <ol>
 <li><b data-en="Collect">收集</b><span data-en="Write down which comparison or design you want to learn from.">在每条素材旁记下想借鉴的对照或设计。</span></li>
-<li><b data-en="Check">核对</b><span data-en="Compare up to four sources. Follow the links back to captions and papers.">最多四项并排对比，回到图注和原文核实。</span></li>
+<li><b data-en="Check">核对</b><span data-en="Compare up to four items. Check the original captions and papers.">最多四项并排对比，回到图注和原文核实。</span></li>
 <li><b data-en="Export">导出</b><span data-en="Take Markdown to your meeting, BibTeX to your paper and JSON to a new browser.">组会用 Markdown，整理引用用 BibTeX，换设备用 JSON。</span></li>
 </ol></div>
 <form id="starter">
@@ -75,10 +79,10 @@
 <p class="quiet" id="privacy" role="status" data-en="You’ll review before saving. This draft stays in this browser tab.">下一步确认后再保存。草稿仅在当前浏览器标签页内传递。</p>
 </form>
 </div></section>
-<section class="wrap part toolkit"><div class="eyebrow"><i></i>03 &nbsp; / &nbsp; AI ASSISTED RESEARCH</div>
+<section class="wrap part toolkit"><div class="eyebrow"><i></i>03　/　<span data-en="AI RESEARCH TOOLS">AI 研究工具</span></div>
 <h2 data-en="Give AI the evidence behind your question.">把出处和问题一起交给 AI。</h2>
 <p class="lede" data-en="In Projects, choose AI brief to build a prompt from selected sources and notes. Copy it into the model you use. VZ Research Studio never calls a model or uploads your project. Attach figures separately for visual tasks.">在「我的项目」里点「给 AI 的材料」，将出处、图注和笔记整理成提示词，再复制给你常用的模型。网站不调用模型，也不上传项目。需要读图时，请另附原图。</p>
-<div class="prompt"><div><div class="eyebrow">PROMPT &nbsp; / &nbsp; 01</div><h3 data-en="Before you run the experiment">实验开始前，先找漏洞。</h3></div><div><p id="textPrompt" data-en="For each claim, identify the supporting figure or table and the evidence still missing. Propose a minimal comparison with matched compute. Name one result that would rule out my hypothesis. Mark missing values as unknown.">请把每个主张拆成三部分：支持它的原文图表、还缺的证据、等计算预算下最小的对照实验。再写出一种能推翻我假设的结果。没有看到的数值标成待核实。</p>
+<div class="prompt"><div><div class="eyebrow"><span data-en="PROMPT">提示词</span>　/　01</div><h3 data-en="Before you run the experiment">实验开始前，先找漏洞。</h3></div><div><p id="textPrompt" data-en="For each claim, identify the supporting figure or table and the evidence still missing. Propose a minimal comparison with matched compute. Name one result that would rule out my hypothesis. Mark missing values as unknown.">请逐条列出支持每个主张的原文图表、缺失的证据，以及计算预算相同的最小对照实验。再写出一种能推翻我假设的结果。没有看到的数值标成待核实。</p>
 <button class="next" id="copy" data-en="Copy prompt">复制提示词</button></div></div>
 <div class="paths">
 <a data-app href="../index.html#tab=papers&kind=curated"><span data-en="Find ideas">找选题</span><b data-en="Read bilingual notes">双语精读与研究方向</b>↗</a>
@@ -87,8 +91,8 @@
 </div></section>
 <section class="end"><div class="wrap"><h2 data-en="Keep VZ Research Studio in your research toolkit.">下次读论文，从这里继续。</h2>
 <p data-en="If this helped you plan a paper, star VZ Research Studio on GitHub so you can find it again.">如果它帮你把选题变成了论文计划，欢迎在 GitHub 点一颗 Star，方便下次回来。</p>
-<div class="buttons"><a class="star" href="https://github.com/vince0120/paper-atlas" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="m12 2 3 6.4 7 .9-5.1 5 1.3 6.8-6.2-3.3-6.2 3.3 1.3-6.8-5.1-5 7-.9z"/></svg>Star on GitHub ↗</a>
+<div class="buttons"><a class="star" aria-label="在 GitHub 收藏 / Star on GitHub" href="https://github.com/vince0120/paper-atlas" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="m12 2 3 6.4 7 .9-5.1 5 1.3 6.8-6.2-3.3-6.2 3.3 1.3-6.8-5.1-5 7-.9z"/></svg><span data-en="Star on GitHub">在 GitHub 收藏</span> ↗</a>
 <a href="https://github.com/vince0120/paper-atlas/archive/refs/heads/main.zip" data-en="Download ZIP ↓">下载项目 ZIP ↓</a></div></div></section>
 </main>
-<footer class="wrap"><strong>VZ Research Studio · Vince Zhao</strong><span data-en="2025–26 + ICLR 2027 submissions · Figures include external links">2025–2026 及 ICLR 2027 投稿 · 部分图表需联网</span><a href="https://github.com/vince0120/paper-atlas/blob/main/docs/guide.md#attribution" data-en="Sources & credits ↗">数据来源与署名 ↗</a></footer>
+<footer class="wrap"><strong><span data-en="VZ Research Studio">VZ 研造所</span> · Vince Zhao</strong><span data-en="2025–26 + ICLR 2027 submissions · Figures include external links">2025–2026 及 ICLR 2027 投稿 · 部分图表需联网</span><a href="https://github.com/vince0120/paper-atlas/blob/main/docs/guide.md#attribution" data-en="Sources & credits ↗">数据来源与署名 ↗</a></footer>
 </body></html>

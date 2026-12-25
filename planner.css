@@ -7,6 +7,9 @@
   border-radius: 5px;
   background: color-mix(in srgb, currentColor 9%, transparent);
 }
+.btn.pp-open {max-width: 100%; height: auto}
+.pp-open > b {white-space: normal; word-break: keep-all; line-height: 1.3; font-weight: inherit}
+.pp-open > span, .pp-open > svg, .pp-label small {flex-shrink: 0}
 .pp-editor {
   --pp-edge: color-mix(in srgb, currentColor 16%, transparent);
   --pp-tint: color-mix(in srgb, currentColor 4%, transparent);
@@ -18,9 +21,22 @@
 .pp-tools {flex-wrap: wrap}
 .pp-tools > div {flex: 1 1 200px; min-width: 0}
 .pp-tools strong {font-size: 16px}
+.pp-editor .pp-tools .btn {height: auto; min-width: 0; white-space: normal; line-height: 1.35}
+.pp-bi .pp-tools .btn {display: flex; flex-flow: column nowrap; justify-content: center; gap: 2px; padding: 7px 12px}
+.pp-editor .pp-tools em, .pp-editor .pp-jump em {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+  font-style: normal;
+  line-height: 1.35;
+  letter-spacing: normal;
+  opacity: .87;
+}
+.pp-jump em {margin-top: 2px}
 .pp-tools small, .pp-ref small, .pp-empty {display: block; font-size: 12px; opacity: .75}
 .pp-jump {display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; margin-top: 18px}
 .pp-jump button {
+  display: block;
   color: inherit;
   font-weight: 600;
   line-height: 1.4;
@@ -35,6 +51,7 @@
   cursor: pointer;
   min-width: 0;
   white-space: normal;
+  overflow-wrap: anywhere;
 }
 .pp-jump span {display: block; opacity: .65; margin-bottom: 4px}
 .pp-jump .pp-filled span {opacity: 1}
@@ -43,10 +60,10 @@
 .pp-editor .pp-part {display: block; scroll-margin-top: 76px; padding: 24px 0 20px; margin: 0}
 .pp-part + .pp-part {border-top: 1px solid var(--pp-edge)}
 .pp-label {justify-content: space-between}
-.pp-label label {font-size: 17px; font-weight: 700; cursor: text}
+.pp-label label {font-size: 17px; font-weight: 700; cursor: text; min-width: 0; text-wrap: pretty}
 .pp-label label span {font: 700 13px/1.4 ui-monospace, Consolas, monospace; margin-right: 10px; color: var(--pp-accent)}
 .pp-label small {opacity: .65}
-.pp-hint {font-size: 13px; opacity: .8; margin: 4px 0 10px}
+.pp-hint {font-size: 13px; opacity: .8; margin: 4px 0 10px; white-space: pre-line}
 .pp-editor textarea {
   display: block;
   width: 100%;
@@ -71,16 +88,27 @@
 .pp-ref img {display: block; object-fit: contain; width: clamp(84px, 16vw, 170px); height: 102px; border-radius: 6px; background: white}
 .pp-ref > div a {font-weight: 600; color: inherit; text-underline-offset: 3px}
 .pp-ref > div a:hover {text-decoration: underline}
-.pp-memo {margin-top: 4px; opacity: .8; white-space: pre-wrap}
+.pp-memo {margin-top: 8px; white-space: pre-wrap}
+.pp-memo small {font-weight: 600; margin-bottom: 1px}
 @media (max-width: 740px) {
   .pp-jump {grid-template-columns: repeat(3, minmax(0, 1fr))}
   .pp-editor textarea {font-size: 16px}
   .pp-tools > div {flex-basis: 100%}
-  .pp-tools .btn {flex: auto}
+  .pp-tools .btn {flex: 1 1 0}
+  .pp-bi .pp-tools .btn {padding-inline: 6px}
 }
 @media (max-width: 460px) {
-  .pp-jump button {padding: 7px}
+  .pp-jump button {padding: 7px 5px}
+  .pp-label {align-items: start; gap: 5px}
+  .pp-label small {padding-top: 4px}
+  .pp-label label {font-size: 15px}
+  .pp-label label span {margin-right: 6px}
+  .pp-bi .pp-jump em {font-size: 10.5px}
   .pp-ref {flex-wrap: wrap}
   .pp-ref > div {flex-basis: 100%}
   .pp-ref img {width: min(100%, 220px); height: auto; max-height: 155px}
+}
+@media (max-width: 365px) {
+  .pp-jump {grid-template-columns: repeat(2, minmax(0,1fr))}
+  .pp-tools {gap: 6px}
 }

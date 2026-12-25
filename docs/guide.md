@@ -35,6 +35,8 @@ Counts come from each edition’s `manifest.json`. External images are counted b
 
 ## 中文指南
 
+**语言选择**　首页和资料库都提供「中 / EN / 双语」。首次打开默认中英同屏，后续沿用浏览器里保存的选择。直接用 [中英同屏链接](https://vince0120.github.io/paper-atlas/start/?lang=bi) 可以切回双语。精读与写作手册提供逐项对照，原始题录、摘要和图注按原文呈现。保存到项目后的文字属于你的草稿，切换语言不会改写内容。
+
 ### 用一个项目走完论文设计的六个环节
 
 **3 个 AI 组队，能赢过 1 个 AI 答 3 次吗？** 在「我的项目 → 示例项目」预览 11 项参考材料。点「用这个示例建项目」才会保存独立副本。以下比较是为学习实验设计提出的教学问题，引用论文提供设计参考，结果有待实测。
@@ -68,6 +70,8 @@ Counts come from each edition’s `manifest.json`. External images are counted b
 - **备份与分享**　收藏用书签单独保存，在「我的收藏」另行导出和导入备份。项目、收藏和笔记保存在当前浏览器与站点，移动目录、更换浏览器或清除站点数据前请先备份。项目快照链接或口令可被持有者读取，默认不附论文设计稿、研究计划和私人笔记。分享前请检查内容。跨版本导入时，部分图片可能只保留引用。
 
 ## English guide
+
+**Language controls.** Use 中 for Chinese, EN for English or 双语 for both on the landing page and in the library. The first visit opens in [bilingual mode](https://vince0120.github.io/paper-atlas/start/?lang=bi). Your browser remembers your choice. The reading notes and writing handbook pair the languages. Records, abstracts, captions and saved project text retain their original wording when you switch languages.
 
 ### Plan a paper in six stages
 
