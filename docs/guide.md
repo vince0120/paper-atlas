@@ -109,9 +109,9 @@ Replace `EMPTY_FOLDER` with a separate empty directory. The `--public` option re
 
 ### Fork 与发布 · Publishing a fork
 
-Fork 后请先检查 [工作流](../.github/workflows/pages.yml)、导出文件及许可。若要在自己的公开仓库发布，启用 Actions，将 Pages 的发布来源设为 GitHub Actions，创建仓库变量 `ENABLE_PAGES` 并赋值 `true`，再从默认分支手动运行 PaperAtlas Pages。工作流检查仓库公开状态、变量和默认分支。计划任务每六小时尝试更新公开数据，手动运行也会刷新。推送触发的构建直接使用仓库现有索引。网站以最近一次成功部署为准，上游数据和评审快照可能更早。
+Fork 后请先检查 [工作流](../.github/workflows/pages.yml)、导出文件及许可。若要在自己的公开仓库发布，启用 Actions，将 Pages 的发布来源设为 GitHub Actions，创建仓库变量 `ENABLE_PAGES` 并赋值 `true`，再从默认分支手动运行 PaperAtlas Pages。工作流检查仓库公开状态、变量和默认分支。计划任务每六小时尝试更新公开数据，手动运行时可勾选 refresh 刷新数据，默认使用已提交的索引。推送触发的构建直接使用仓库现有索引。网站以最近一次成功部署为准，上游数据和评审快照可能更早。
 
-Review the [workflow](../.github/workflows/pages.yml), exported files and licenses before publishing a fork. Enable Actions in your public repository, select GitHub Actions as the Pages source, set the repository variable `ENABLE_PAGES` to `true`, then run PaperAtlas Pages manually on the default branch. The workflow checks visibility, the variable and the branch. Scheduled runs attempt a refresh every six hours. Manual runs also refresh data. Push builds use the checked-in index. The site reflects the last successful deployment, and source data and review snapshots may be older.
+Review the [workflow](../.github/workflows/pages.yml), exported files and licenses before publishing a fork. Enable Actions in your public repository, select GitHub Actions as the Pages source, set the repository variable `ENABLE_PAGES` to `true`, then run PaperAtlas Pages manually on the default branch. The workflow checks visibility, the variable and the branch. Scheduled runs attempt a refresh every six hours. Manual runs use the checked-in index unless you select refresh. Push builds use the checked-in index. The site reflects the last successful deployment, and source data and review snapshots may be older.
 
 <a id="attribution"></a>
 ## 来源与使用权 · Attribution
