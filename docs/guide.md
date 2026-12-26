@@ -4,7 +4,7 @@
 
 **Vince Zhao** · [项目介绍](../README.md) · [中文指南](#中文指南) · [English guide](#english-guide) · [维护与构建 / Maintenance](#maintenance) · [来源与使用权 / Attribution](#attribution)
 
-[打开图库](https://vince0120.github.io/paper-atlas/) · [试用示例项目](https://vince0120.github.io/paper-atlas/#tab=projects&example=1) · [Open gallery](https://vince0120.github.io/paper-atlas/?lang=en) · [Try the example](https://vince0120.github.io/paper-atlas/?lang=en#tab=projects&example=1)
+[打开图库](https://vince0120.github.io/vz-research-studio/) · [试用示例项目](https://vince0120.github.io/vz-research-studio/#tab=projects&example=1) · [Open gallery](https://vince0120.github.io/vz-research-studio/?lang=en) · [Try the example](https://vince0120.github.io/vz-research-studio/?lang=en#tab=projects&example=1)
 
 **公开网站与本仓库提供同一类公开数据。** 下载仓库并解压后，可离线查题录和查看随包裁图。表中的本机研究版仅用于说明覆盖差异，额外的图表和 PDF 缓存不随仓库分发。
 
@@ -35,7 +35,7 @@ Counts come from each edition’s `manifest.json`. External images are counted b
 
 ## 中文指南
 
-**语言选择**　首页和资料库都提供「中 / EN / 双语」。首次打开默认中英同屏，后续沿用浏览器里保存的选择。直接用 [中英同屏链接](https://vince0120.github.io/paper-atlas/start/?lang=bi) 可以切回双语。精读与写作手册提供逐项对照，原始题录、摘要和图注按原文呈现。保存到项目后的文字属于你的草稿，切换语言不会改写内容。
+**语言选择**　首页和资料库都提供「中 / EN / 双语」。首次打开默认中英同屏，后续沿用浏览器里保存的选择。直接用 [中英同屏链接](https://vince0120.github.io/vz-research-studio/start/?lang=bi) 可以切回双语。精读与写作手册提供逐项对照，原始题录、摘要和图注按原文呈现。保存到项目后的文字属于你的草稿，切换语言不会改写内容。
 
 ### 用一个项目走完论文设计的六个环节
 
@@ -52,7 +52,7 @@ Counts come from each edition’s `manifest.json`. External images are counted b
 5. **图表。** 借鉴 Hetero-Designer Tables 1–2 和 Fig. 3。主表列三组正确率、输入与输出 token、延迟。按初稿意见一致程度分组，分别统计从 A 到 B、从 A 到 C 的错转对和对转错。纠错率以 A 组答错题数为分母，带偏率以 A 组答对题数为分母。改变预算上限，画出每题平均实际用量与正确率的关系，每个点代表一个策略与预算组合。
 6. **成稿。** 用写作手册整理方法、实验和讨论。说明同伴反馈相对私下修订的正确率差值和每题用量差值，列出实测的纠错与带偏案例。区分本实验的正确率与 Zhou 等 Fig. 6 的集体智能指标。未测数字留空，结论限于测试过的模型、题集和预算。
 
-[示例论文与图表署名](#attribution) · [返回示例项目](https://vince0120.github.io/paper-atlas/#tab=projects&example=1)
+[示例论文与图表署名](#attribution) · [返回示例项目](https://vince0120.github.io/vz-research-studio/#tab=projects&example=1)
 
 ### 打开与检索
 
@@ -71,7 +71,7 @@ Counts come from each edition’s `manifest.json`. External images are counted b
 
 ## English guide
 
-**Language controls.** Use 中 for Chinese, EN for English or 双语 for both on the landing page and in the library. The first visit opens in [bilingual mode](https://vince0120.github.io/paper-atlas/start/?lang=bi). Your browser remembers your choice. The reading notes and writing handbook pair the languages. Records, abstracts, captions and saved project text retain their original wording when you switch languages.
+**Language controls.** Use 中 for Chinese, EN for English or 双语 for both on the landing page and in the library. The first visit opens in [bilingual mode](https://vince0120.github.io/vz-research-studio/start/?lang=bi). Your browser remembers your choice. The reading notes and writing handbook pair the languages. Records, abstracts, captions and saved project text retain their original wording when you switch languages.
 
 ### Plan a paper in six stages
 
@@ -88,7 +88,7 @@ Counts come from each edition’s `manifest.json`. External images are counted b
 5. **Figures and tables.** Use Hetero-Designer Tables 1–2 and Fig. 3 as references. Report accuracy, input and output tokens and latency for all three conditions. Group questions by initial agreement and tally corrections and new errors for A to B and A to C separately. Divide corrections by the number A got wrong and new errors by the number A got right. Plot accuracy against mean actual tokens per question, one point per strategy and budget cap.
 6. **Manuscript.** Use the writing guide to structure methods, results and discussion. Report the accuracy and token differences between peer feedback and private revision. Show measured examples of both helpful and harmful revisions. Distinguish accuracy from the collective intelligence measure in Zhou et al. Fig. 6. Leave unmeasured values blank and limit claims to tested models, questions and budgets.
 
-[Paper and figure credits](#attribution) · [Return to the example](https://vince0120.github.io/paper-atlas/?lang=en#tab=projects&example=1)
+[Paper and figure credits](#attribution) · [Return to the example](https://vince0120.github.io/vz-research-studio/?lang=en#tab=projects&example=1)
 
 ### Open and search
 
@@ -160,14 +160,14 @@ Read left to right, top row first. Use the first column to open the exact item i
 
 | 画廊 · Gallery | 来源 · Source | 署名和图号 · Credit |
 | --- | --- | --- |
-| 1 · [任务示例 / Task](https://vince0120.github.io/paper-atlas/?lang=bi#paper=a190297c42c206d6~figure1.webp) | [Why Are We Moral? An LLM-based Agent Simulation Approach to the Study of Moral Evolution](https://aclanthology.org/2026.acl-long.1339/) · ACL 2026 | Zhou Ziheng et al. · Figure 1 |
-| 2 · [方法框架 / Method](https://vince0120.github.io/paper-atlas/?lang=bi#paper=1d9003b6ce73d3b3~figure2.webp) | [Hetero-Designer: Automated Design of Multi-Agent Systems with Heterogeneous LLMs](https://aclanthology.org/2026.acl-long.1272/) · ACL 2026 | Zhiheng Zhang et al. · Figure 2 |
-| 3 · [评测流程 / Evaluation](https://vince0120.github.io/paper-atlas/?lang=bi#paper=03ee7e5ee6b8d8eb~figure2.webp) | [PrefIx: Understand and Adapt to User Preference in Human-Agent Interaction](https://aclanthology.org/2026.findings-acl.1506/) · Findings of ACL 2026 | Jialin Li et al. · Figure 2 |
-| 4 · [可视化 / Visualization](https://vince0120.github.io/paper-atlas/?lang=bi#paper=0526034895f8b39a~figure5.webp) | [Bringing Real-World Relations into Video Generation with Graph-Structured Knowledge](https://aclanthology.org/2026.acl-long.172/) · ACL 2026 | Joonhyung Park et al. · Figure 5 |
-| 5 · [数据分布 / Dataset](https://vince0120.github.io/paper-atlas/?lang=bi#paper=b4f59873ceb9e971~figure2.webp) | [FineState-Bench: Benchmarking State-Conditioned Grounding for Fine-grained GUI State Setting](https://aclanthology.org/2026.findings-acl.2136/) · Findings of ACL 2026 | Fengxian Ji et al. · Figure 2 |
-| 6 · [实验主表 / Main results](https://vince0120.github.io/paper-atlas/?lang=bi#paper=4b8f9f891f50c08e~table1.webp) | [Waking Up Blind: Cold-Start Optimization of Supervision-Free Agentic Trajectories for Grounded Visual Perception](https://aclanthology.org/2026.findings-acl.538/) · Findings of ACL 2026 | Ashutosh Bajpai et al. · Table 1 |
-| 7 · [消融实验 / Ablations](https://vince0120.github.io/paper-atlas/?lang=bi#paper=c98bfe2ae5f0aa18~figure4.webp) | [Beyond Length Scaling: Synergizing Breadth and Depth for Generative Reward Models](https://aclanthology.org/2026.findings-acl.709/) · Findings of ACL 2026 | Qiyuan Zhang et al. · Figure 4 |
-| 8 · [扰动分析 / Robustness](https://vince0120.github.io/paper-atlas/?lang=bi#paper=22458a18f79cca20~figure1.webp) | [How Robust is OCR-Reasoning? Evaluating OCR-Reasoning Robustness of Vision-Language Models under Visual Perturbations](https://aclanthology.org/2026.emnlp-main.226/) · EMNLP 2026 | Yuxing Cheng et al. · Figure 1 |
+| 1 · [任务示例 / Task](https://vince0120.github.io/vz-research-studio/?lang=bi#paper=a190297c42c206d6~figure1.webp) | [Why Are We Moral? An LLM-based Agent Simulation Approach to the Study of Moral Evolution](https://aclanthology.org/2026.acl-long.1339/) · ACL 2026 | Zhou Ziheng et al. · Figure 1 |
+| 2 · [方法框架 / Method](https://vince0120.github.io/vz-research-studio/?lang=bi#paper=1d9003b6ce73d3b3~figure2.webp) | [Hetero-Designer: Automated Design of Multi-Agent Systems with Heterogeneous LLMs](https://aclanthology.org/2026.acl-long.1272/) · ACL 2026 | Zhiheng Zhang et al. · Figure 2 |
+| 3 · [评测流程 / Evaluation](https://vince0120.github.io/vz-research-studio/?lang=bi#paper=03ee7e5ee6b8d8eb~figure2.webp) | [PrefIx: Understand and Adapt to User Preference in Human-Agent Interaction](https://aclanthology.org/2026.findings-acl.1506/) · Findings of ACL 2026 | Jialin Li et al. · Figure 2 |
+| 4 · [可视化 / Visualization](https://vince0120.github.io/vz-research-studio/?lang=bi#paper=0526034895f8b39a~figure5.webp) | [Bringing Real-World Relations into Video Generation with Graph-Structured Knowledge](https://aclanthology.org/2026.acl-long.172/) · ACL 2026 | Joonhyung Park et al. · Figure 5 |
+| 5 · [数据分布 / Dataset](https://vince0120.github.io/vz-research-studio/?lang=bi#paper=b4f59873ceb9e971~figure2.webp) | [FineState-Bench: Benchmarking State-Conditioned Grounding for Fine-grained GUI State Setting](https://aclanthology.org/2026.findings-acl.2136/) · Findings of ACL 2026 | Fengxian Ji et al. · Figure 2 |
+| 6 · [实验主表 / Main results](https://vince0120.github.io/vz-research-studio/?lang=bi#paper=4b8f9f891f50c08e~table1.webp) | [Waking Up Blind: Cold-Start Optimization of Supervision-Free Agentic Trajectories for Grounded Visual Perception](https://aclanthology.org/2026.findings-acl.538/) · Findings of ACL 2026 | Ashutosh Bajpai et al. · Table 1 |
+| 7 · [消融实验 / Ablations](https://vince0120.github.io/vz-research-studio/?lang=bi#paper=c98bfe2ae5f0aa18~figure4.webp) | [Beyond Length Scaling: Synergizing Breadth and Depth for Generative Reward Models](https://aclanthology.org/2026.findings-acl.709/) · Findings of ACL 2026 | Qiyuan Zhang et al. · Figure 4 |
+| 8 · [扰动分析 / Robustness](https://vince0120.github.io/vz-research-studio/?lang=bi#paper=22458a18f79cca20~figure1.webp) | [How Robust is OCR-Reasoning? Evaluating OCR-Reasoning Robustness of Vision-Language Models under Visual Perturbations](https://aclanthology.org/2026.emnlp-main.226/) · EMNLP 2026 | Yuxing Cheng et al. · Figure 1 |
 
 ### 页面截图 · Interface screenshots
 
